@@ -396,12 +396,50 @@ function ParkMapCard() {
   );
 }
 
-const RIDES: { name: string; zone: string; icon: IconName; wait: number; open: boolean; note?: string }[] = [
-  { name: "Thunder Loop", zone: "Skyline Plaza", icon: "roller-coaster", wait: 45, open: true },
-  { name: "Lantern River Rapids", zone: "Adventure Bay", icon: "waves", wait: 25, open: true },
-  { name: "Skyfall Tower", zone: "Skyline Plaza", icon: "castle", wait: 0, open: false, note: "Brake inspection" },
-  { name: "Sunrise Carousel", zone: "Kids' Cove", icon: "tent", wait: 5, open: true },
-  { name: "Gravity Drift", zone: "Lantern Gardens", icon: "ferris-wheel", wait: 60, open: true },
+const RIDES: {
+  name: string;
+  zone: string;
+  icon: IconName;
+  wait: number;
+  open: boolean;
+  note?: string;
+}[] = [
+  {
+    name: "Thunder Loop",
+    zone: "Skyline Plaza",
+    icon: "roller-coaster",
+    wait: 45,
+    open: true,
+  },
+  {
+    name: "Lantern River Rapids",
+    zone: "Adventure Bay",
+    icon: "waves",
+    wait: 25,
+    open: true,
+  },
+  {
+    name: "Skyfall Tower",
+    zone: "Skyline Plaza",
+    icon: "castle",
+    wait: 0,
+    open: false,
+    note: "Brake inspection",
+  },
+  {
+    name: "Sunrise Carousel",
+    zone: "Kids' Cove",
+    icon: "tent",
+    wait: 5,
+    open: true,
+  },
+  {
+    name: "Gravity Drift",
+    zone: "Lantern Gardens",
+    icon: "ferris-wheel",
+    wait: 60,
+    open: true,
+  },
 ];
 
 function RideStatusCard() {
@@ -545,7 +583,7 @@ function StaffCard() {
       }
     >
       <Tabs defaultValue="morning">
-        <TabsList >
+        <TabsList>
           <TabsTab value="morning">Morning</TabsTab>
           <TabsTab value="evening">Evening</TabsTab>
           <TabsIndicator />
@@ -626,7 +664,13 @@ function MaintenanceCard() {
 }
 
 const REQUESTS = [
-  { id: 1, name: "Rina Alvarez", initials: "RA", text: "Stroller left at Kids' Cove entrance", time: "2 min ago" },
+  {
+    id: 1,
+    name: "Rina Alvarez",
+    initials: "RA",
+    text: "Stroller left at Kids' Cove entrance",
+    time: "2 min ago",
+  },
   {
     id: 2,
     name: "Ben Whitfield",
@@ -634,7 +678,13 @@ const REQUESTS = [
     text: "Wheelchair-accessible route to Skyline Plaza?",
     time: "9 min ago",
   },
-  { id: 3, name: "Aiko Tanaka", initials: "AT", text: "Phone charger lost near the carousel", time: "21 min ago" },
+  {
+    id: 3,
+    name: "Aiko Tanaka",
+    initials: "AT",
+    text: "Phone charger lost near the carousel",
+    time: "21 min ago",
+  },
 ];
 
 function GuestRequestsCard() {
@@ -761,6 +811,42 @@ function GuestFaqCard() {
   );
 }
 
+/** The surface roles, in nesting order, each shown as a card nested inside the one before it. */
+const SURFACE_LEVELS: { label: string; className: string }[] = [
+  { label: "Surface", className: "bg-surface" },
+  { label: "Surface container lowest", className: "bg-surfacecontainerlowest" },
+  { label: "Surface container low", className: "bg-surfacecontainerlow" },
+  { label: "Surface container", className: "bg-surfacecontainer" },
+  { label: "Surface container high", className: "bg-surfacecontainerhigh" },
+  {
+    label: "Surface container highest",
+    className: "bg-surfacecontainerhighest",
+  },
+];
+
+/** One surface level and, inside it, the levels after it. Each card is inset by its own padding, on every side. */
+function SurfaceLevel({ level = 0 }: { level?: number }) {
+  const { label, className } = SURFACE_LEVELS[level];
+  const hasNext = level < SURFACE_LEVELS.length - 1;
+  return (
+    <Card scaleFactor="label" className={className}>
+      <p className={`caption-bold color-onsurfacelowest ${hasNext ? "mb-md" : "pb-2xl"}`}>{label}</p>
+      {hasNext && <SurfaceLevel level={level + 1} />}
+    </Card>
+  );
+}
+
+function SurfaceLevelsCard() {
+  return (
+    <MosaicCard
+      title="Surface + Surface containers"
+      description="High/Low terminology refers to emphasis, NOT elevation!"
+    >
+      <SurfaceLevel />
+    </MosaicCard>
+  );
+}
+
 /**
  * A showcase of LiftKit components arranged as an amusement park operations dashboard: live ride status, crowding,
  * weather, staffing, maintenance, and guest requests. Cards flow into balanced columns that collapse as the space
@@ -779,6 +865,7 @@ export function ComponentMosaicV2() {
         <WeatherCard />
         <StaffCard />
         <MaintenanceCard />
+        <SurfaceLevelsCard />
         <GuestRequestsCard />
         <PromoCard />
         <GuestFaqCard />

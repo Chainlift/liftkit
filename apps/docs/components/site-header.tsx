@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { LiftKitLogo } from "@/components/liftkit-logo";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
+import { NavbarSlogan } from "@/components/random-slogan";
 import {
   IconButton,
   NavigationMenu,
@@ -51,7 +52,11 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="p-md flex-h items-center justify-between">
+    // A grid (links, slogan, actions): the slogan takes the middle and the actions sit at the right edge
+    <div
+      className="p-md display-grid items-center gap-md"
+      style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
+    >
       <NavigationMenu>
         <NavigationMenuList className="gap-sm">
           <NavigationMenuItem>
@@ -76,7 +81,14 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           ))}
         </NavigationMenuList>
       </NavigationMenu>
-      <div className="flex-h items-center gap-xs">
+      {/* The home page shows the slogan large, so only the other pages put it here */}
+      <div className="text-align-center" style={{ minWidth: 0 }}>
+        {pathname !== "/" && <NavbarSlogan />}
+      </div>
+      <div
+        className="flex-h items-center gap-xs"
+        style={{ justifySelf: "end" }}
+      >
         {children}
         <RandomThemeButton />
         <ColorModeSwitch />
@@ -85,7 +97,9 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
             key={href}
             variant="text"
             iconName={iconName}
-            style={{ "--lk-btn-fg": "var(--lk-onsurface)" } as React.CSSProperties}
+            style={
+              { "--lk-btn-fg": "var(--lk-onsurface)" } as React.CSSProperties
+            }
             aria-label={label}
             nativeButton={false}
             render={<a href={href} target="_blank" rel="noopener noreferrer" />}

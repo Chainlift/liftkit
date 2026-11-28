@@ -1,5 +1,6 @@
 /**
- * Slogans for the home page. One is picked at random on every page load; add, remove or edit lines freely.
+ * Slogans for the home page. One is shown on every page load, and every slogan is shown once before any repeats (see
+ * components/random-slogan.tsx); add, remove or edit lines freely.
  * Any length works, and the wave adapts to it.
  */
 export const SLOGANS: string[] = [
@@ -8,18 +9,39 @@ export const SLOGANS: string[] = [
   "I CAN believe it's not Tailwind!",
   "Hard to learn AND hard to master!",
   '"I thought this was an unhinged parody of a design site"',
-  "Kinda surprised to see it's a real thing",
-  "Only a human could conceive of something so bizarre",
+  '"Kinda surprised to see it\'s a real thing"',
+  "AI could never make a system this stupid",
   "Genius or pointless? You decide.",
   "The design system for people who want to suffer",
   "For when the padding is 0.3827211223px too high!",
   "Why do it the easy way when you could use LiftKit?",
   "The right way to do it the wrong way",
-  "More tokens than you body can handle",
+  "More tokens than your body can handle",
   "Organized chaos: the design system.",
-  "\"We have Tailwind at home.\"",
+  '"We have Tailwind at home."',
   "MY EYES!",
   "It's nonsense, but it's readable!",
   "Official design system of Floptropica",
-
+  "The fastest way to make your own design system",
+  "The most customizable design system around",
+  "Minimalism is for cowards",
+  "The design system that won't let you hurt yourself",
+  "The only UI kit with native rainbow vomit support",
+  "Because it's time to bring color back to the internet",
+  "As-trashed on Hacker News!",
+  "Proof that being weird and wrong sometimes works out",
+  "The design system nobody asked for",
+  "Colorful insanity built on Base UI",
+  "Warning: Very unhelpful in a job interview.",
+  "The one with the golden ratio",
+  "As seen on YouTube!",
+  "Updated sometimes!",
+  "This is your brain on OKLCH",
+  "Inject some joy into your work",
+  "Personality with utility classes",
+  "The character creation screen for your app",
+  "Must be this deranged to ride",
+  "More accessible than you'd think!",
+  "Use at your own risk!",
+  "We're really putting the 'vibe' in vibe-coding.",
 ];
