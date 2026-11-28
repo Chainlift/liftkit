@@ -64,14 +64,6 @@
   border-color: var(--lk-onerrorcontainer);
 }
 
-.border-color-background {
-  border-color: var(--lk-background);
-}
-
-.border-color-onbackground {
-  border-color: var(--lk-onbackground);
-}
-
 .border-color-surface {
   border-color: var(--lk-surface);
 }

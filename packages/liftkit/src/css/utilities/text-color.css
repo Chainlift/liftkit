@@ -64,14 +64,6 @@
   color: var(--lk-light-onerrorcontainer) !important;
 }
 
-.color-light__background {
-  color: var(--lk-light-background) !important;
-}
-
-.color-light__onbackground {
-  color: var(--lk-light-onbackground) !important;
-}
-
 .color-light__surface {
   color: var(--lk-light-surface) !important;
 }
@@ -304,14 +296,6 @@
   color: var(--lk-dark-onerrorcontainer) !important;
 }
 
-.color-dark__background {
-  color: var(--lk-dark-background) !important;
-}
-
-.color-dark__onbackground {
-  color: var(--lk-dark-onbackground) !important;
-}
-
 .color-dark__surface {
   color: var(--lk-dark-surface) !important;
 }
@@ -542,14 +526,6 @@
 
 .color-onerrorcontainer {
   color: var(--lk-onerrorcontainer);
-}
-
-.color-background {
-  color: var(--lk-background);
-}
-
-.color-onbackground {
-  color: var(--lk-onbackground);
 }
 
 .color-surface {

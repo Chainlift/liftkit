@@ -46,7 +46,7 @@
   box-sizing: border-box;
   padding: var(--lk-base-md);
   border-radius: var(--lk-base-md);
-  background-color: var(--lk-surfacecontainerlowest);
+  background-color: var(--lk-surface);
   color: var(--lk-onsurface);
   transform-origin: var(--transform-origin);
   transition:
@@ -101,7 +101,7 @@
 }
 
 :where(.ArrowFill) {
-  fill: var(--lk-surfacecontainerlowest);
+  fill: var(--lk-surface);
 }
 
 :where(.ArrowOuterStroke) {

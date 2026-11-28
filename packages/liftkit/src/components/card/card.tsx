@@ -57,7 +57,7 @@ const Card = React.forwardRef<HTMLDivElement, LkCardProps>(function Card(
     opticalCorrection,
     noPadding,
     children,
-    color = "surface",
+    color = "surfacecontainerlowest",
     className,
     showStateLayer = false,
     ...props

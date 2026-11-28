@@ -71,7 +71,7 @@
   right: 0;
   margin: 0 auto;
   box-sizing: border-box;
-  background: var(--lk-surfacecontainerlowest);
+  background: var(--lk-surface);
   color: var(--lk-onsurface);
   /* border: 1px solid var(--lk-outlinevariant); */
   padding: var(--lk-base-md);

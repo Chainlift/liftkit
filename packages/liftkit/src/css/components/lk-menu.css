@@ -60,7 +60,7 @@
   padding-block: var(--lk-base-2xs);
   scroll-padding-block: var(--lk-base-sm);
   border-radius: var(--lk-base-xs);
-  background-color: var(--lk-surface);
+  background-color: var(--lk-surfacecontainerlowest);
   scrollbar-color: var(--lk-outline) transparent;
   scrollbar-width: thin;
   color: var(--lk-onsurface);

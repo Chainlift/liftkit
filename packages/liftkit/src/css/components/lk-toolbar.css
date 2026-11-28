@@ -99,7 +99,7 @@
     /* border-radius: var(--lk-base-2xs); */
     min-width: var(--lk-base-4xl);
 
-    background-color: var(--lk-surface);
+    background-color: var(--lk-surfacecontainerlowest);
     font-family: inherit;
 
     line-height: var(--lk-halfstep);
@@ -206,7 +206,7 @@
   box-sizing: border-box;
   padding-block: var(--lk-base-xs);
   border-radius: var(--lk-base-xs);
-  background-color: var(--lk-surface);
+  background-color: var(--lk-surfacecontainerlowest);
   color: var(--lk-onsurface);
   transform-origin: var(--transform-origin);
   transition:

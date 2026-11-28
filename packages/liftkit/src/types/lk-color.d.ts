@@ -21,8 +21,6 @@ declare global {
     | "onerror"
     | "errorcontainer"
     | "onerrorcontainer"
-    | "background"
-    | "onbackground"
     | "surface"
     | "onsurface"
     | "onsurfacelow"
@@ -92,7 +90,6 @@ declare global {
     | "warningcontainer"
     | "info"
     | "infocontainer"
-    | "background"
     | "surface"
     | "surfacevariant"
     | "surfacecontainerlowest" //todo: make sure component assigns "onsurface" to text when these are present
@@ -120,7 +117,6 @@ declare global {
     | "onwarningcontainer"
     | "oninfo"
     | "oninfocontainer"
-    | "onbackground"
     | "onsurface"
     | "onsurfacevariant"
     | "inverseonsurface";
@@ -141,7 +137,6 @@ export const LkColorSchemeClassMap = {
   warningcontainer: "lk-colorgroup--warningcontainer",
   info: "lk-colorgroup--info",
   infocontainer: "lk-colorgroup--infocontainer",
-  background: "lk-colorgroup--background",
   surface: "lk-colorgroup--surface",
   surfacevariant: "lk-colorgroup--surfacevariant",
   surfacecontainerlowest: "lk-colorgroup--surfacecontainerlowest",

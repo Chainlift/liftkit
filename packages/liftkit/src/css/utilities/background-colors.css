@@ -20,9 +20,6 @@ if there are any.
 
 */
 
-
-
-
 .bg-primary {
   background-color: var(--lk-primary);
   color: var(--lk-onprimary);
@@ -101,16 +98,6 @@ if there are any.
 .bg-onerrorcontainer {
   background-color: var(--lk-onerrorcontainer);
   color: var(--lk-errorcontainer);
-}
-
-.bg-background {
-  background-color: var(--lk-background);
-  color: var(--lk-onbackground);
-}
-
-.bg-onbackground {
-  background-color: var(--lk-onbackground);
-  color: var(--lk-background);
 }
 
 .bg-surface {
@@ -334,9 +321,6 @@ if there are any.
   color: var(--lk-onsurface);
 }
 
-
-
-
 /** DEPRECATED: EXPLICIT LIGHT/DARK FLAGS. Commenting out for now but may remove in future versions.
 
 /* 
@@ -418,16 +402,6 @@ if there are any.
 .bg-light__onerrorcontainer {
   background-color: var(--lk-light-onerrorcontainer);
   color: var(--lk-light-errorcontainer);
-}
-
-.bg-light__background {
-  background-color: var(--lk-light-background);
-  color: var(--lk-light-onbackground);
-}
-
-.bg-light__onbackground {
-  background-color: var(--lk-light-onbackground);
-  color: var(--lk-light-background);
 }
 
 .bg-light__surface {
@@ -718,16 +692,6 @@ if there are any.
 .bg-dark__onerrorcontainer {
   background-color: var(--lk-dark-onerrorcontainer);
   color: var(--lk-dark-errorcontainer);
-}
-
-.bg-dark__background {
-  background-color: var(--lk-dark-background);
-  color: var(--lk-dark-onbackground);
-}
-
-.bg-dark__onbackground {
-  background-color: var(--lk-dark-onbackground);
-  color: var(--lk-dark-background);
 }
 
 .bg-dark__surface {

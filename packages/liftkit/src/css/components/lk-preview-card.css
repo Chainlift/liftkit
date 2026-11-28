@@ -14,7 +14,7 @@
   width: var(--popup-width, auto);
   height: var(--popup-height, auto);
   border-radius: 0.5rem;
-  background-color: var(--lk-surface);
+  background-color: var(--lk-surfacecontainerlowest);
   transform-origin: var(--transform-origin);
   transition:
     transform 150ms,

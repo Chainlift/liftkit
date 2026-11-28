@@ -105,7 +105,7 @@ and I'm not contradicting it right now.
 :where([data-slot="combobox-popup"]) {
   box-sizing: border-box;
   border-radius: var(--lk-base-xs);
-  background-color: var(--lk-surface);
+  background-color: var(--lk-surfacecontainerlowest);
   scrollbar-color: var(--lk-outline) transparent;
   scrollbar-width: thin;
   color: var(--lk-onsurface);

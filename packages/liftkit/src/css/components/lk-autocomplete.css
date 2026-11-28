@@ -55,7 +55,7 @@
 :where([data-slot="autocomplete-popup"]) {
   box-sizing: border-box;
   border-radius: var(--lk-base-2xs);
-  background-color: var(--lk-surface);
+  background-color: var(--lk-surfacecontainerlowest);
   color: var(--lk-onsurface);
   width: var(--anchor-width);
   max-height: var(--lk-base-5xl);

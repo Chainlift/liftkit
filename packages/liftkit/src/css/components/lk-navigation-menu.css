@@ -122,7 +122,7 @@
   position: relative;
   box-sizing: border-box;
   border-radius: var(--lk-base-sm);
-  background-color: var(--lk-surfacecontainerlowest);
+  background-color: var(--lk-surface);
   color: var(--lk-onsurface);
   transform-origin: var(--transform-origin);
   transition-property: opacity, transform, width, height;

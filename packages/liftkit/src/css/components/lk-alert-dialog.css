@@ -118,7 +118,7 @@
   margin-top: -2rem;
   border-radius: 0.5rem;
   outline: 1px solid var(--lk-outlinevariant);
-  background-color: var(--lk-surfacecontainerlowest);
+  background-color: var(--lk-surface);
   color: var(--lk-onsurface);
   transition: all 150ms;
 

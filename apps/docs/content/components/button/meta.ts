@@ -35,7 +35,6 @@ const meta: ComponentDocMeta = {
         { label: "Warning Container", value: "warningcontainer" },
         { label: "Info", value: "info" },
         { label: "Info Container", value: "infocontainer" },
-        { label: "Background", value: "background" },
         { label: "Surface", value: "surface" },
         { label: "Surface Variant", value: "surfacevariant" },
         { label: "Surface Container Lowest", value: "surfacecontainerlowest" },
