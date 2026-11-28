@@ -3,8 +3,10 @@
 import React from "react";
 import { cn } from "../../lib/cn";
 import { Button as BaseButton } from "@base-ui/react/button";
+import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { Icon } from "../icon/icon";
 import { StateLayer } from "../state-layer/state-layer";
+import { Tooltip, TooltipContent } from "../tooltip/tooltip";
 import { LkStateLayerProps } from "../state-layer/state-layer";
 import { IconName } from "lucide-react/dynamic";
 import "../../css/components/lk-icon-button.css";
@@ -48,10 +50,24 @@ export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> 
   stateLayerOverride?: LkStateLayerProps; // Optional override for state layer properties
   variant?: "fill" | "outline" | "text";
   color?: LkColorWithOnToken;
+  /** Shows a tooltip on hover and focus. Off by default. Needs `tooltipContent` to show anything. */
+  showTooltip?: boolean;
+  /** What the tooltip says. Ignored unless `showTooltip` is true. */
+  tooltipContent?: React.ReactNode;
 };
 
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { className, variant = "fill", color = "primary", iconName, fontClass = "body", stateLayerOverride, ...props },
+  {
+    className,
+    variant = "fill",
+    color = "primary",
+    iconName,
+    fontClass = "body",
+    stateLayerOverride,
+    showTooltip = false,
+    tooltipContent,
+    ...props
+  },
   ref,
 ) {
   function getIconStrokeWidth(fontClass: LkFontClass) {
@@ -79,17 +95,31 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
     return cn("lk-icon-btn-variant--" + variant, "lk-colorgroup--" + color, fontClass && fontClass, className);
   }
 
-  return (
+  const button = (
     <BaseButton
       ref={ref}
       className={buttonClasses({ variant, color, fontClass, className })}
-      data-slot="icon-button"
       {...props}
+      // After the spread, so a host that renders the button (MenuTrigger, TooltipTrigger) can't replace it and unstyle it
+      data-slot="icon-button"
     >
       <div>
         <Icon name={iconName} strokeWidth={getIconStrokeWidth(fontClass)}></Icon>
       </div>
       <StateLayer></StateLayer>
     </BaseButton>
+  );
+
+  // No tooltip unless it's turned on and has something to say
+  if (!showTooltip || tooltipContent === undefined || tooltipContent === null || tooltipContent === false) {
+    return button;
+  }
+
+  // Base UI's trigger directly, not LiftKit's TooltipTrigger, which would replace the button's data-slot
+  return (
+    <Tooltip>
+      <TooltipPrimitive.Trigger render={button} />
+      <TooltipContent>{tooltipContent}</TooltipContent>
+    </Tooltip>
   );
 });

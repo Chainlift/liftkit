@@ -54,6 +54,21 @@
     outline: 2px solid var(--lk-info);
     outline-offset: -1px;
   }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+:where([data-slot="select-value"]) {
+  /* Left-aligned and on one line: a long value is cut off with an ellipsis instead of wrapping, and the icon stays put. */
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 :where([data-slot="select-icon"]) {
@@ -70,7 +85,7 @@
 :where([data-slot="select-popup"]) {
   box-sizing: border-box;
   border-radius: var(--lk-base-xs);
-  background-color: var(--lk-surface);
+  background-color: var(--lk-surfacecontainerlowest);
   background-clip: padding-box;
   color: var(--lk-onsurface);
   min-width: var(--anchor-width);

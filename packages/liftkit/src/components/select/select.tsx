@@ -3,6 +3,7 @@
 import { createContext, useContext } from "react";
 import { cn } from "../../lib/cn";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
+import { Icon } from "../icon/icon";
 import "../../css/components/lk-select.css";
 
 type SelectFontClass = Extract<
@@ -55,8 +56,13 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return <SelectPrimitive.Value data-slot="select-value" className={cn(className)} {...props} />;
 }
 
-function SelectIcon({ className, ...props }: SelectPrimitive.Icon.Props) {
-  return <SelectPrimitive.Icon data-slot="select-icon" className={cn(className)} {...props} />;
+/** The trigger's indicator. Shows a down chevron unless you pass your own children. */
+function SelectIcon({ className, children, ...props }: SelectPrimitive.Icon.Props) {
+  return (
+    <SelectPrimitive.Icon data-slot="select-icon" className={cn(className)} {...props}>
+      {children ?? <Icon name="chevron-down" aria-hidden="true" />}
+    </SelectPrimitive.Icon>
+  );
 }
 
 function SelectPortal({ ...props }: SelectPrimitive.Portal.Props) {
