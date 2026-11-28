@@ -114,7 +114,6 @@ export const PRESETS: ThemePreset[] = [
     // From an export of the Theme panel (floptropica.json). Its color mode (Light at export) isn't part of a preset.
     toneOverrides: {
       light: {
-        background: 50,
         surface: 50,
         surfaceContainerLowest: 55,
         primary: 95,
@@ -150,12 +149,50 @@ export const PRESETS: ThemePreset[] = [
         scrim: 0,
       },
       dark: {
-        background: 50,
-        onBackground: 10,
         surface: 50,
         onSurface: 100,
         surfaceContainerLowest: 55,
         primary: 90,
+      },
+    },
+  },
+  {
+    id: "lime-time",
+    name: "Lime Time",
+    masterSeed: "#2a8f6e",
+    seedColors: {
+      primary: "#006c50",
+      secondary: "#436557",
+      tertiary: "#974541",
+      error: "#ba1a1a",
+      neutral: "#016a24",
+      neutralVariant: "#56615b",
+      success: "#006b55",
+      warning: "#7d5800",
+      info: "#004ee7",
+    },
+    schemeVariant: "fidelity",
+    scaleFactor: 1.618,
+    fontFamilies: ["Manrope", "", ""],
+    fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
+    // From an export of the Theme panel (lime time.json). Its color mode (Light at export) isn't part of a preset.
+    toneOverrides: {
+      light: {
+        surfaceContainerLowest: 99,
+        surfaceContainerLow: 97,
+        surfaceContainer: 96,
+        surfaceContainerHigh: 95,
+        surfaceContainerHighest: 90,
+        surfaceBright: 99,
+        onSurfaceLowest: 40,
+        onSurfaceLow: 30,
+      },
+      dark: {
+        surfaceContainerLowest: 10,
+        surfaceContainerLow: 12,
+        surfaceContainer: 14,
+        surface: 6,
+        onSurface: 80,
       },
     },
   },

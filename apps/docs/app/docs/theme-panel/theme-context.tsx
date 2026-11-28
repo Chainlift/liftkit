@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import type { ThemeState, ThemeAction } from "./types";
-import { DEFAULT_FONT_FAMILY, DEFAULT_THEME_STATE } from "./defaults";
+import { DEFAULT_THEME_STATE } from "./defaults";
 import { loadTheme, saveTheme } from "./theme-persistence";
 import { deriveSeedColors } from "./theme-engine";
 import { applyPreset, findPreset } from "./presets";
@@ -87,13 +87,15 @@ function themeReducer(state: ThemeState, action: ThemeAction): ThemeState {
       };
     case "SET_SCALE_FACTOR":
       return { ...state, scaleFactor: action.value };
+    case "SET_BASE_FONT_SIZE":
+      return { ...state, baseFontSize: action.value };
+    case "SET_MIN_FONT_SIZE":
+      return { ...state, minFontSizePx: action.value };
+    case "SET_MAX_FONT_SIZE":
+      return { ...state, maxFontSizePx: action.value };
     case "SET_FONT_FAMILY_SLOT": {
       const fontFamilies = [...state.fontFamilies] as typeof state.fontFamilies;
-      // Clearing the Default slot puts Inter back
-      fontFamilies[action.slot - 1] =
-        action.slot === 1 && !action.family
-          ? DEFAULT_FONT_FAMILY
-          : action.family;
+      fontFamilies[action.slot - 1] = action.family;
       return { ...state, fontFamilies };
     }
     case "ADD_FONT_SIZE_STEP":
@@ -207,6 +209,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     state.colorMode,
     state.schemeVariant,
     state.scaleFactor,
+    state.baseFontSize,
+    state.minFontSizePx,
+    state.maxFontSizePx,
     state.fontFamilies,
     state.fontAssignments,
     state.activePresetId,

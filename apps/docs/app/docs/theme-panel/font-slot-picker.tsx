@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "liftkit";
+import { FONT_SLOTS } from "./font-assignment-select";
 import { FONT_CATALOG } from "./font-catalog";
 import { buildFontsHref, slotValue } from "./theme-css";
 import type { FontSlot } from "./types";
@@ -42,8 +43,8 @@ function loadFontPreviews() {
 }
 
 /**
- * A Select over every Google Fonts family in the build-time catalog, each shown in its own typeface. Slots 2 and 3
- * can be left empty (the first option, worded by `placeholder`); the Default slot always has a family.
+ * A Select over every Google Fonts family in the build-time catalog, each shown in its own typeface. Any slot can be
+ * left empty (the first option, worded by `placeholder`).
  */
 export function FontSlotPicker({
   slot,
@@ -52,14 +53,13 @@ export function FontSlotPicker({
   onChange,
 }: {
   slot: FontSlot;
-  /** What the empty option says, e.g. "Inherit from Default". Not offered for the Default slot. */
+  /** What the empty option says, e.g. "Inherit from Default". */
   placeholder?: string;
   value: string;
   onChange: (family: string) => void;
 }) {
-  const canBeEmpty = slot !== 1;
   const items = [
-    ...(canBeEmpty ? [{ value: NONE, label: placeholder }] : []),
+    { value: NONE, label: placeholder },
     ...FONT_CATALOG.map((entry) => ({
       value: entry.family,
       label: entry.family,
@@ -81,11 +81,11 @@ export function FontSlotPicker({
     >
       <SelectTrigger
         className="w-full"
-        aria-label={`Font family for the ${slot === 1 ? "Default" : slot === 2 ? "Large Text" : "Monospace"} slot`}
+        aria-label={`Typeface for the ${FONT_SLOTS[slot - 1].label} slot`}
       >
         <SelectValue />
         <SelectIcon>
-          <Icon name="chevron-up" />
+          <Icon name="chevron-down" />
         </SelectIcon>
       </SelectTrigger>
       <SelectPortal>
@@ -94,9 +94,6 @@ export function FontSlotPicker({
             <SelectScrollUpArrow />
             <SelectList>
               {items.map((item) => {
-                const category = FONT_CATALOG.find(
-                  (entry) => entry.family === item.value,
-                )?.category;
                 return (
                   <SelectItem key={item.value} value={item.value}>
                     <SelectItemIndicator>
@@ -112,15 +109,6 @@ export function FontSlotPicker({
                     >
                       {item.label}
                     </SelectItemText>
-                    {/* The item is a two-column grid (check, text); the category takes an implicit third column on the same row */}
-                    {category && (
-                      <span
-                        className="caption color-onsurfacevariant"
-                        style={{ gridColumn: 3, gridRow: 1 }}
-                      >
-                        {category}
-                      </span>
-                    )}
                   </SelectItem>
                 );
               })}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import "./theme-panel.css";
 import {
   AlertDialog,
@@ -17,6 +17,12 @@ import {
   GoldenBox,
   Icon,
   IconButton,
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuPortal,
+  MenuPositioner,
+  MenuTrigger,
   ScrollArea,
   ScrollAreaContent,
   ScrollAreaCorner,
@@ -25,9 +31,12 @@ import {
   ScrollAreaViewport,
 } from "liftkit";
 import { ControlListItem } from "@/components/control-list-item";
+import { BaseFontSizeSection } from "./base-font-size-section";
+import { RangeField } from "@/components/range-field";
 import { ResetFieldButton } from "@/components/reset-field-button";
 import {
   DEFAULT_FONT_ASSIGNMENTS,
+  DEFAULT_SCALE_FACTOR,
   DEFAULT_FONT_FAMILIES,
   DEFAULT_THEME_STATE,
 } from "./defaults";
@@ -36,7 +45,7 @@ import { TokenToneList } from "./token-tone-list";
 import {
   FONT_GROUPS,
   FONT_SLOTS,
-  FontAssignmentSelect,
+  FontClassMapSelect,
 } from "./font-assignment-select";
 import { FontClassTokenList } from "./font-class-token-list";
 import { FontSlotPicker } from "./font-slot-picker";
@@ -44,7 +53,11 @@ import { PresetSelect } from "./preset-select";
 import { SchemeVariantSelect } from "./scheme-variant-select";
 import { useTheme } from "./theme-context";
 import type { ResetSection, ThemeSeedColors } from "./types";
-import { downloadThemeFiles } from "./theme-export";
+import {
+  downloadThemeCSS,
+  downloadThemeFiles,
+  downloadThemeJSON,
+} from "./theme-export";
 
 // Structural widths are fixed (rem), not length tokens: length tokens grow with the Scale Factor's powers, so the
 // panel would collapse or balloon while you drag the very sliders it contains. Fonts, spacing, and corners still
@@ -118,9 +131,9 @@ type FontGroup = (typeof FONT_GROUPS)[number];
 
 /** What each typeface slot is for. */
 const FONT_SLOT_DESCRIPTIONS: Record<number, string> = {
-  1: "Used by most font classes.",
-  2: "For large text. Falls back to Default.",
-  3: "For code and the -mono classes.",
+  1: "Used by every font class unless manually mapped to complementary font.",
+  2: "An optional secondary typeface you can map to certain font classes.",
+  3: 'Typeface used in "-mono" font class variants.',
 };
 
 /** The Theme Generator's control panel, shown as a fixed sidebar on the /playground page. */
@@ -132,8 +145,78 @@ export function ThemePanel() {
   const [seedRole, setSeedRole] = useState<SeedRole | null>(null);
   // The font class open inside the Typography subscreen, or null for the Typography subscreen itself
   const [fontClass, setFontClass] = useState<FontGroup | null>(null);
+  // The scrolling viewport, sent back to the top whenever a different subscreen opens
+  const viewportRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    viewportRef.current?.scrollTo({ top: 0 });
+  }, [screen?.id, seedRole?.key, fontClass?.key]);
   const [confirmingReset, setConfirmingReset] = useState(false);
   // What the Reset button at the bottom of a subscreen resets: the innermost screen that's open
+  /** One typeface item: its name, what it's for, a reset button and the font picker. */
+  const typefaceItem = ({
+    value: slot,
+    label,
+  }: (typeof FONT_SLOTS)[number]) => (
+    <ControlListItem
+      key={slot}
+      goldenBoxProps={{
+        className:
+          slot < 2 ? "border-b border-color-outlinevariant" : undefined,
+      }}
+      title={label}
+      description={FONT_SLOT_DESCRIPTIONS[slot]}
+      titleMeta={
+        <ResetFieldButton
+          label={`${label} typeface`}
+          disabled={
+            state.fontFamilies[slot - 1] === DEFAULT_FONT_FAMILIES[slot - 1]
+          }
+          onReset={() =>
+            dispatch({
+              type: "SET_FONT_FAMILY_SLOT",
+              slot,
+              family: DEFAULT_FONT_FAMILIES[slot - 1],
+            })
+          }
+        />
+      }
+    >
+      <div className="flex-v gap-md">
+        <FontSlotPicker
+          slot={slot}
+          placeholder={
+            slot === 1
+              ? "Inherit from page"
+              : slot === 2
+                ? "Inherit from Default"
+                : "Falls back to monospace"
+          }
+          value={state.fontFamilies[slot - 1]}
+          onChange={(family) =>
+            dispatch({
+              type: "SET_FONT_FAMILY_SLOT",
+              slot,
+              family,
+            })
+          }
+        />
+        {slot === 2 && (
+          <FontClassMapSelect
+            assignments={state.fontAssignments}
+            // Mapping only matters once Complementary is set to something (even the same family as Default)
+            disabled={!state.fontFamilies[1]}
+            onChange={({ add, remove }) => {
+              for (const group of add)
+                dispatch({ type: "SET_FONT_ASSIGNMENT", group, slot: 2 });
+              for (const group of remove)
+                dispatch({ type: "SET_FONT_ASSIGNMENT", group, slot: 1 });
+            }}
+          />
+        )}
+      </div>
+    </ControlListItem>
+  );
+
   const resetTarget: { label: string; section: ResetSection } | null = fontClass
     ? {
         label: fontClass.label,
@@ -154,7 +237,8 @@ export function ThemePanel() {
 
   return (
     <aside
-      className="flex-v flex-none h-full overflow-hidden bg-surface shadow-2xs rounded-sm "
+      // lk-panel-pinned (see PanelScaleStyle) keeps the scale factor from resizing the panel as you drag its slider
+      className="lk-panel-pinned flex-v flex-none h-full overflow-hidden bg-surfacecontainerlowest shadow-2xs rounded-sm "
       style={PANEL_WIDTH}
     >
       <PanelHeader
@@ -194,18 +278,39 @@ export function ThemePanel() {
             onClick={() => setConfirmingReset(true)}
           />
         )}
-        <IconButton
-          iconName="download"
-          fontClass="heading"
-          aria-label="Export theme as CSS and JSON"
-          title="Export CSS and JSON"
-          onClick={() => downloadThemeFiles(state)}
-        />
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                iconName="download"
+                fontClass="heading"
+                aria-label="Export theme"
+                title="Export"
+              />
+            }
+          />
+          <MenuPortal>
+            <MenuPositioner align="end" sideOffset={8}>
+              <MenuPopup>
+                <MenuItem onClick={() => downloadThemeCSS(state)}>
+                  Download CSS
+                </MenuItem>
+                <MenuItem onClick={() => downloadThemeJSON(state)}>
+                  Download JSON
+                </MenuItem>
+                <MenuItem onClick={() => downloadThemeFiles(state)}>
+                  Download both
+                </MenuItem>
+              </MenuPopup>
+            </MenuPositioner>
+          </MenuPortal>
+        </Menu>
       </PanelHeader>
 
       <ScrollArea className="w-full max-w-full fill-container overflow-hidden">
-        <ScrollAreaViewport>
-          <ScrollAreaContent className="p-0" style={{ gap: 0 }}>
+        <ScrollAreaViewport ref={viewportRef}>
+          {/* minWidth 0 so a long, unwrapped value can't widen the panel: the content defaults to min-width: fit-content */}
+          <ScrollAreaContent className="p-0" style={{ gap: 0, minWidth: 0 }}>
             {/* The main screen's rows run edge to edge; the subscreens keep the padding */}
             <GoldenBox
               scaleFactor="heading"
@@ -405,61 +510,23 @@ export function ThemePanel() {
                       scaleFactor="label"
                       className="bg-surfacecontainerlow border border-color-outlinevariant"
                     >
-                      {FONT_SLOTS.map(({ value: slot, label }) => (
-                        <ControlListItem
-                          key={slot}
-                          goldenBoxProps={{
-                            className:
-                              slot < FONT_SLOTS.length
-                                ? "border-b border-color-outlinevariant"
-                                : undefined,
-                          }}
-                          title={label}
-                          description={FONT_SLOT_DESCRIPTIONS[slot]}
-                          titleMeta={
-                            <ResetFieldButton
-                              label={`${label} typeface`}
-                              disabled={
-                                state.fontFamilies[slot - 1] ===
-                                DEFAULT_FONT_FAMILIES[slot - 1]
-                              }
-                              onReset={() =>
-                                dispatch({
-                                  type: "SET_FONT_FAMILY_SLOT",
-                                  slot,
-                                  family: DEFAULT_FONT_FAMILIES[slot - 1],
-                                })
-                              }
-                            />
-                          }
-                        >
-                          <FontSlotPicker
-                            slot={slot}
-                            placeholder={
-                              slot === 1
-                                ? "Inherit from page"
-                                : slot === 2
-                                  ? "Inherit from Default"
-                                  : "Falls back to monospace"
-                            }
-                            value={state.fontFamilies[slot - 1]}
-                            onChange={(family) =>
-                              dispatch({
-                                type: "SET_FONT_FAMILY_SLOT",
-                                slot,
-                                family,
-                              })
-                            }
-                          />
-                        </ControlListItem>
-                      ))}
+                      {FONT_SLOTS.slice(0, 2).map(typefaceItem)}
+                    </Card>
+                  </div>
+                  <div>
+                    <Card
+                      noPadding="all"
+                      scaleFactor="label"
+                      className="bg-surfacecontainerlow border border-color-outlinevariant"
+                    >
+                      {FONT_SLOTS.slice(2).map(typefaceItem)}
                     </Card>
                   </div>
                   <div>
                     <div>
-                      <h3 className="body-bold mb-xs">Map to font classes</h3>
+                      <h3 className="body-bold mb-xs">Font classes</h3>
                       <p className="subheading color-onsurfacelowest mb-md">
-                        Choose which typeface each font class uses.
+                        Customize provided font classes.
                       </p>
                     </div>
                     <Card
@@ -497,27 +564,6 @@ export function ThemePanel() {
                           }
                           trailingMeta={
                             <div className="flex-h items-center gap-sm">
-                              {/* Above the item's stretched button and state layer, so it stays usable. A fixed rem
-                                  width, like the panel itself. */}
-                              <div
-                                style={{
-                                  position: "relative",
-                                  zIndex: 2,
-                                  width: "9rem",
-                                }}
-                              >
-                                <FontAssignmentSelect
-                                  label={group.label}
-                                  slot={state.fontAssignments[group.key]}
-                                  onChange={(slot) =>
-                                    dispatch({
-                                      type: "SET_FONT_ASSIGNMENT",
-                                      group: group.key,
-                                      slot,
-                                    })
-                                  }
-                                />
-                              </div>
                               <Icon name="chevron-right" />
                             </div>
                           }
@@ -537,6 +583,40 @@ export function ThemePanel() {
                     </p>
                   </div>
                   <FontClassTokenList group={fontClass.key} />
+                </div>
+              )}
+              {screen?.id === "scaling" && (
+                <div className="flex-v gap-lg">
+                  <div>
+                    <h3 className="body-bold mb-md">Scale factor</h3>
+                    <Card
+                      noPadding="all"
+                      scaleFactor="label"
+                      className="bg-surfacecontainerlow border border-color-outlinevariant"
+                    >
+                      <RangeField
+                        title="Global scale factor"
+                        description="Lower = Flatter."
+                        value={state.scaleFactor}
+                        min={1.25}
+                        max={2}
+                        step={0.001}
+                        onValueChange={(value) =>
+                          dispatch({ type: "SET_SCALE_FACTOR", value })
+                        }
+                        resetDisabled={
+                          state.scaleFactor === DEFAULT_SCALE_FACTOR
+                        }
+                        onReset={() =>
+                          dispatch({
+                            type: "SET_SCALE_FACTOR",
+                            value: DEFAULT_SCALE_FACTOR,
+                          })
+                        }
+                      />
+                    </Card>
+                  </div>
+                  <BaseFontSizeSection />
                 </div>
               )}
               {seedRole && (

@@ -48,7 +48,7 @@ export function SchemeVariantSelect() {
         <SelectTrigger className="w-full" aria-label="Scheme variant">
           <SelectValue />
           <SelectIcon>
-            <Icon name="chevron-up" />
+            <Icon name="chevron-down" />
           </SelectIcon>
         </SelectTrigger>
         <SelectPortal>

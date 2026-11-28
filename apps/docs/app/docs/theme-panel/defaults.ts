@@ -25,21 +25,26 @@ export const DEFAULT_MASTER_SEED = "#0051e0";
 
 export const DEFAULT_SCALE_FACTOR = 1.618;
 
-/** What the Monospace slot (slot 3) resolves to while it's empty, matching liftkit-core.css. */
+/** The fluid base font size's limits, matching --lk-font-size-min and --lk-font-size-max in liftkit-core.css. */
+export const DEFAULT_MIN_FONT_SIZE_PX = 14;
+export const DEFAULT_MAX_FONT_SIZE_PX = 17;
+
+/** What the Monospace typeface resolves to while it's empty, matching liftkit-core.css. */
 export const MONOSPACE_FALLBACK =
   "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
-/** The Default font slot is never empty: it starts as Inter, and falls back to Inter when cleared. */
-export const DEFAULT_FONT_FAMILY = "Inter";
+/** What the Complementary typeface resolves to while it's empty, matching liftkit-core.css. */
+export const FAMILY_2_FALLBACK = "var(--lk-font-family-1)";
 
-/** Empty strings resolve to `inherit`, so Large Text and Monospace follow the Default slot. */
+/** All three start empty, like liftkit-core.css: an empty Default inherits from the page, Complementary follows
+ * Default (see FAMILY_2_FALLBACK), and Monospace is a monospace stack. */
 export const DEFAULT_FONT_FAMILIES: FontFamilies = [
-  DEFAULT_FONT_FAMILY,
+  "",
   "",
   "",
 ];
 
-/** Every group points at slot 1 by default, matching liftkit-core.css. */
+/** Every group points at the Default typeface by default, matching liftkit-core.css. */
 export const DEFAULT_FONT_ASSIGNMENTS: FontAssignments = {
   display1: 1,
   display2: 1,
@@ -63,6 +68,9 @@ export const DEFAULT_THEME_STATE: ThemeState = {
   colorMode: "system",
   schemeVariant: "tonalSpot",
   scaleFactor: DEFAULT_SCALE_FACTOR,
+  baseFontSize: "1rem",
+  minFontSizePx: DEFAULT_MIN_FONT_SIZE_PX,
+  maxFontSizePx: DEFAULT_MAX_FONT_SIZE_PX,
   fontFamilies: DEFAULT_FONT_FAMILIES,
   fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
   fontClassOverrides: {},

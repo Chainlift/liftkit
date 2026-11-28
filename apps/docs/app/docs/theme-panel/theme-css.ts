@@ -1,10 +1,11 @@
-import { getCategoryFor } from "./font-catalog";
-import { MONOSPACE_FALLBACK } from "./defaults";
+import { getCategoryFor, googleFamilyParam } from "./font-catalog";
+import { FAMILY_2_FALLBACK, MONOSPACE_FALLBACK } from "./defaults";
 import {
   buildFontClassOverrideRules,
   buildFontSizeRules,
 } from "./font-class-tokens";
 import type {
+  BaseFontSize,
   ColorMode,
   FontAssignments,
   FontClassOverrides,
@@ -24,13 +25,35 @@ export function buildCssBlock(
     .join("\n");
 }
 
-/** Colors and scale factor, for the selected color mode. */
+/** The scale factor and base font size settings that become CSS. */
+export interface ScaleSettings {
+  scaleFactor: number;
+  baseFontSize: BaseFontSize;
+  minFontSizePx: number;
+  maxFontSizePx: number;
+}
+
+/**
+ * The scale factor, plus the fluid font size when it's chosen: liftkit-core.css has --lk-fluid-font-size (1vw between
+ * --lk-font-size-min and --lk-font-size-max), and --lk-base-font-size picks it.
+ */
+export function buildScaleRules(scale: ScaleSettings, indent: string = "  "): string {
+  const rules = [`${indent}--lk-scalefactor: ${scale.scaleFactor};`];
+  if (scale.baseFontSize === "1vw") {
+    rules.push(`${indent}--lk-font-size-min: ${scale.minFontSizePx}px;`);
+    rules.push(`${indent}--lk-font-size-max: ${scale.maxFontSizePx}px;`);
+    rules.push(`${indent}--lk-base-font-size: var(--lk-fluid-font-size);`);
+  }
+  return rules.join("\n");
+}
+
+/** Colors and scale settings, for the selected color mode. */
 export function buildThemeCss(
   resolved: ResolvedTheme,
   colorMode: ColorMode,
-  scaleFactor: number,
+  scale: ScaleSettings,
 ): string {
-  const scaleRule = `  --lk-scalefactor: ${scaleFactor};`;
+  const scaleRule = buildScaleRules(scale);
   if (colorMode === "system") {
     // Inject both schemes; let the browser pick via media query
     return `:root {\n${scaleRule}\n${buildCssBlock(resolved.light)}\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}\n  }\n}`;
@@ -78,10 +101,7 @@ export function buildFontsHref(fontFamilies: readonly string[]): string | null {
   const unique = Array.from(new Set(fontFamilies.filter((f) => f.length > 0)));
   if (unique.length === 0) return null;
   const params = unique
-    .map(
-      (f) =>
-        `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@400;500;600;700`,
-    )
+    .map(googleFamilyParam)
     .join("&");
   return `https://fonts.googleapis.com/css2?${params}&display=swap`;
 }
@@ -95,7 +115,7 @@ export function buildFontCss(
 ): string {
   const slotRules = [
     `  --lk-font-family-1: ${slotValue(fontFamilies[0])};`,
-    `  --lk-font-family-2: ${slotValue(fontFamilies[1])};`,
+    `  --lk-font-family-2: ${slotValue(fontFamilies[1], FAMILY_2_FALLBACK)};`,
     `  --lk-font-family-3: ${slotValue(fontFamilies[2], MONOSPACE_FALLBACK)};`,
   ].join("\n");
   const assignmentRules = Object.entries(fontAssignments)

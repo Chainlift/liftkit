@@ -10,8 +10,9 @@ import type {
   ToneOverrides,
 } from "./types";
 import { resolveTheme } from "./theme-engine";
-import { getCategoryFor } from "./font-catalog";
-import { MONOSPACE_FALLBACK } from "./defaults";
+import { getCategoryFor, googleFamilyParam } from "./font-catalog";
+import { buildScaleRules } from "./theme-css";
+import { FAMILY_2_FALLBACK, MONOSPACE_FALLBACK } from "./defaults";
 import {
   buildFontClassOverrideRules,
   buildFontSizeRules,
@@ -49,10 +50,7 @@ function buildFontsImport(fontFamilies: FontFamilies): string {
   const unique = Array.from(new Set(fontFamilies.filter((f) => f.length > 0)));
   if (unique.length === 0) return "";
   const params = unique
-    .map(
-      (f) =>
-        `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@400;500;600;700`,
-    )
+    .map(googleFamilyParam)
     .join("&");
   return `@import url("https://fonts.googleapis.com/css2?${params}&display=swap");\n\n`;
 }
@@ -66,7 +64,7 @@ function buildFontRules(
 ): string {
   const slots = [
     `${indent}--lk-font-family-1: ${slotValue(fontFamilies[0])};`,
-    `${indent}--lk-font-family-2: ${slotValue(fontFamilies[1])};`,
+    `${indent}--lk-font-family-2: ${slotValue(fontFamilies[1], FAMILY_2_FALLBACK)};`,
     `${indent}--lk-font-family-3: ${slotValue(fontFamilies[2], MONOSPACE_FALLBACK)};`,
   ];
   const assignments = Object.entries(fontAssignments).map(
@@ -99,7 +97,7 @@ export function exportThemeCSS(state: ThemeState): string {
     state.fontSizeSteps,
     "  ",
   );
-  css += `:root {\n  --lk-scalefactor: ${state.scaleFactor};\n${buildCssBlock(resolved.light, "  ")}\n${fontRules}\n}\n\n`;
+  css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}\n${fontRules}\n}\n\n`;
   css += `@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}\n  }\n}\n`;
 
   return css;
@@ -118,6 +116,9 @@ export interface ThemeExportJSON {
   colorMode: ColorMode;
   schemeVariant: SchemeVariant;
   scaleFactor: number;
+  baseFontSize: ThemeState["baseFontSize"];
+  minFontSizePx: number;
+  maxFontSizePx: number;
   masterSeed: string;
   seedColors: ThemeSeedColors;
   toneOverrides: ToneOverrides;
@@ -138,6 +139,9 @@ export function exportThemeJSON(state: ThemeState): string {
     colorMode: state.colorMode,
     schemeVariant: state.schemeVariant,
     scaleFactor: state.scaleFactor,
+    baseFontSize: state.baseFontSize,
+    minFontSizePx: state.minFontSizePx,
+    maxFontSizePx: state.maxFontSizePx,
     masterSeed: state.masterSeed,
     seedColors: state.seedColors,
     toneOverrides: state.toneOverrides,

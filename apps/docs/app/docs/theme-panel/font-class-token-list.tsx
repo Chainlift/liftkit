@@ -7,6 +7,17 @@ import {
   GoldenBox,
   IconButton,
   Input,
+  Select,
+  SelectIcon,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectList,
+  SelectPopup,
+  SelectPortal,
+  SelectPositioner,
+  SelectTrigger,
+  SelectValue,
   Tooltip,
   TooltipContent,
   TooltipProvider,
@@ -20,6 +31,9 @@ import {
   defaultFontClassToken,
   scaleSteps,
 } from "./font-class-tokens";
+import { FontAssignmentSelect } from "./font-assignment-select";
+import { DEFAULT_FONT_ASSIGNMENTS } from "./defaults";
+import { getWeightsFor } from "./font-catalog";
 import { useTheme } from "./theme-context";
 import type { FontClassGroup, FontClassTokenKey } from "./types";
 
@@ -51,7 +65,7 @@ function TokenInput({
       inputMode="decimal"
       aria-label={`${group} ${label}`}
       // A fixed rem width, like the panel itself
-      style={{ width: "var(--lk-base-2xl)" }}
+      style={{ width: "var(--lk-base-3xl)" }}
       value={draft ?? value}
       onChange={(event) => {
         const text = event.target.value;
@@ -69,6 +83,82 @@ function TokenInput({
       }}
       onBlur={() => setDraft(null)}
     />
+  );
+}
+
+/** The three weight tokens, which are picked from the weights the class's typeface ships instead of typed in. */
+const WEIGHT_TOKENS: FontClassTokenKey[] = ["fontWeight", "boldFontWeight", "monoFontWeight"];
+
+/** The weight in `weights` closest to `target` (the lower one on a tie). */
+function nearestWeight(weights: number[], target: number): number {
+  return weights.reduce((best, weight) =>
+    Math.abs(weight - target) < Math.abs(best - target) ? weight : best,
+  );
+}
+
+/**
+ * A Select for one of the weight tokens. It lists only the weights the class's typeface has, found through the class's
+ * font slot (the mono weight uses the monospace slot). If the stored weight isn't one of them, the closest is shown.
+ * Sized like TokenInput.
+ */
+function WeightSelect({
+  group,
+  token,
+  label,
+}: {
+  group: FontClassGroup;
+  token: FontClassTokenKey;
+  label: string;
+}) {
+  const { state, dispatch } = useTheme();
+  const overrides = state.fontClassOverrides[group];
+  const fallback =
+    token === "monoFontWeight" && overrides?.fontWeight !== undefined
+      ? overrides.fontWeight
+      : defaultFontClassToken(group, token, state.scaleFactor);
+  const slot = token === "monoFontWeight" ? 3 : state.fontAssignments[group];
+  // An empty Complementary typeface follows the Default one, so it has the same weights
+  const family = state.fontFamilies[slot - 1] || (slot === 2 ? state.fontFamilies[0] : "");
+  const weights = getWeightsFor(family);
+  const value = nearestWeight(weights, overrides?.[token] ?? fallback);
+  const items = weights.map((weight) => ({ value: weight, label: String(weight) }));
+
+  return (
+    <Select
+      items={items}
+      value={value}
+      fontClass="label"
+      onValueChange={(next) =>
+        dispatch({ type: "SET_FONT_CLASS_TOKEN", group, token, value: Number(next) })
+      }
+    >
+      <SelectTrigger
+        aria-label={`${group} ${label}`}
+        // A fixed rem width, the same as TokenInput
+        style={{ width: "var(--lk-base-3xl)" }}
+      >
+        <SelectValue />
+        <SelectIcon>
+          <Icon name="chevron-down" />
+        </SelectIcon>
+      </SelectTrigger>
+      <SelectPortal>
+        <SelectPositioner sideOffset={8}>
+          <SelectPopup>
+            <SelectList>
+              {items.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  <SelectItemIndicator>
+                    <Icon name="check" />
+                  </SelectItemIndicator>
+                  <SelectItemText>{item.label}</SelectItemText>
+                </SelectItem>
+              ))}
+            </SelectList>
+          </SelectPopup>
+        </SelectPositioner>
+      </SelectPortal>
+    </Select>
   );
 }
 
@@ -169,7 +259,7 @@ function FontSizeStepper({ group }: { group: FontClassGroup }) {
   );
 }
 
-/** One item per editable token of a font class, in a Card. Letter spacing is a RangeField (number and slider). */
+/** One item per editable property of a font class, in a Card: which font family it uses, then its tokens. Letter spacing is a RangeField (number and slider). */
 export function FontClassTokenList({ group }: { group: FontClassGroup }) {
   const { state, dispatch } = useTheme();
   return (
@@ -178,6 +268,30 @@ export function FontClassTokenList({ group }: { group: FontClassGroup }) {
       scaleFactor="label"
       className="bg-surfacecontainerlow border border-color-outlinevariant"
     >
+      <ControlListItem
+        goldenBoxProps={{ className: "border-b border-color-outlinevariant" }}
+        title="Font Family"
+        description="Which of the three typefaces this class uses."
+        titleMeta={
+          <ResetFieldButton
+            label={`${group} font family`}
+            disabled={state.fontAssignments[group] === DEFAULT_FONT_ASSIGNMENTS[group]}
+            onReset={() =>
+              dispatch({
+                type: "SET_FONT_ASSIGNMENT",
+                group,
+                slot: DEFAULT_FONT_ASSIGNMENTS[group],
+              })
+            }
+          />
+        }
+      >
+        <FontAssignmentSelect
+          label={group}
+          slot={state.fontAssignments[group]}
+          onChange={(slot) => dispatch({ type: "SET_FONT_ASSIGNMENT", group, slot })}
+        />
+      </ControlListItem>
       {FONT_CLASS_TOKENS.map((def, index) => {
         const goldenBoxProps = {
           className:
@@ -267,7 +381,11 @@ export function FontClassTokenList({ group }: { group: FontClassGroup }) {
             }
             trailingMeta={
               <div className="flex-h flex-row items-center gap-sm">
-                <TokenInput group={group} token={def.key} label={def.label} />
+                {WEIGHT_TOKENS.includes(def.key) ? (
+                  <WeightSelect group={group} token={def.key} label={def.label} />
+                ) : (
+                  <TokenInput group={group} token={def.key} label={def.label} />
+                )}
               </div>
             }
           />

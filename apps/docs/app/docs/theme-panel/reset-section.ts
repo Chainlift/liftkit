@@ -78,6 +78,12 @@ export function resetSection(
         fontSizeSteps: without(state.fontSizeSteps, section.group),
       };
     case "scaling":
-      return { ...state, scaleFactor: defaults.scaleFactor };
+      return {
+        ...state,
+        scaleFactor: defaults.scaleFactor,
+        baseFontSize: defaults.baseFontSize,
+        minFontSizePx: defaults.minFontSizePx,
+        maxFontSizePx: defaults.maxFontSizePx,
+      };
   }
 }

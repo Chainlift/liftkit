@@ -65,7 +65,7 @@ export function PresetSelect() {
         <SelectTrigger className="w-full" aria-label="Preset">
           <SelectValue />
           <SelectIcon>
-            <Icon name="chevron-up" />
+            <Icon name="chevron-down" />
           </SelectIcon>
         </SelectTrigger>
         <SelectPortal>

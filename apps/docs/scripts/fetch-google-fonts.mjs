@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Fetches the Google Fonts catalog (keyless public metadata endpoint) and
- * writes a slim JSON of `{ family, category }` entries into `content/`.
+ * writes a slim JSON of `{ family, category, weights }` entries into `content/`. `weights` are the upright weights the
+ * family ships (italics are left out), which the theme panel's weight Selects and the font loader use.
  * Run with `pnpm -F @liftkit/docs fonts:fetch` (or directly with node).
  */
 import { writeFile } from "node:fs/promises";
@@ -33,7 +34,18 @@ if (!res.ok) {
   process.exit(1);
 }
 const data = await res.json();
-const all = data.familyMetadataList.map((f) => ({ family: f.family, category: f.category }));
+/** The upright weights in a family's `fonts` map: keys look like "400" (upright) and "400i" (italic). */
+const uprightWeights = (fonts) =>
+  Object.keys(fonts)
+    .filter((key) => /^\d+$/.test(key))
+    .map(Number)
+    .sort((a, b) => a - b);
+
+const all = data.familyMetadataList.map((f) => ({
+  family: f.family,
+  category: f.category,
+  weights: uprightWeights(f.fonts),
+}));
 if (ALLOWED) {
   const missing = ALLOWED.filter((name) => !all.some((f) => f.family === name));
   if (missing.length) {

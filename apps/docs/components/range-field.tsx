@@ -71,7 +71,7 @@ export function RangeField({
             inputMode="decimal"
             aria-label={`${title} value`}
             // A fixed rem width, like the panel itself
-            style={{ width: "var(--lk-base-2xl" }}
+            style={{ width: "var(--lk-base-3xl)" }}
             value={draft ?? value}
             onChange={(event) => {
               const text = event.target.value;

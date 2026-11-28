@@ -80,6 +80,9 @@ export interface FontSizeStep {
 /** The clicks made on each class's font size, in order. Empty or missing means liftkit-core.css's own formula. */
 export type FontSizeSteps = Partial<Record<FontClassGroup, FontSizeStep[]>>;
 
+/** The choices for the root font size. */
+export type BaseFontSize = "1rem" | "1vw";
+
 export interface ThemeState {
   masterSeed: string;
   seedColors: ThemeSeedColors;
@@ -89,6 +92,11 @@ export interface ThemeState {
   colorMode: ColorMode;
   schemeVariant: SchemeVariant;
   scaleFactor: number;
+  /** The root font size: "1rem" (the browser's) or "1vw" (fluid, held between the min and max below). */
+  baseFontSize: BaseFontSize;
+  /** The fluid base font size's limits, in px. Only used while `baseFontSize` is "1vw". */
+  minFontSizePx: number;
+  maxFontSizePx: number;
   fontFamilies: FontFamilies;
   fontAssignments: FontAssignments;
   fontClassOverrides: FontClassOverrides;
@@ -121,6 +129,9 @@ export type ThemeAction =
   | { type: "SET_COLOR_MODE"; mode: ColorMode }
   | { type: "SET_SCHEME_VARIANT"; variant: SchemeVariant }
   | { type: "SET_SCALE_FACTOR"; value: number }
+  | { type: "SET_BASE_FONT_SIZE"; value: BaseFontSize }
+  | { type: "SET_MIN_FONT_SIZE"; value: number }
+  | { type: "SET_MAX_FONT_SIZE"; value: number }
   | { type: "SET_FONT_FAMILY_SLOT"; slot: FontSlot; family: string }
   | { type: "SET_FONT_ASSIGNMENT"; group: FontClassGroup; slot: FontSlot }
   | { type: "ADD_FONT_SIZE_STEP"; group: FontClassGroup; stepOp: FontSizeStep }

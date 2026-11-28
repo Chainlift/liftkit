@@ -30,6 +30,12 @@ const SCHEMES: { value: Scheme; label: string }[] = [
   { value: "dark", label: "Dark" },
 ];
 
+/**
+ * The switch for the same-tones setting is hidden for now. The setting itself still works (state, saving, Export and
+ * the single-list layout), so turning this on brings it back.
+ */
+const SHOW_SAME_TONES_SWITCH = false;
+
 const CARD_CLASS = "bg-surfacecontainerlow border border-color-outlinevariant";
 
 /**
@@ -117,22 +123,24 @@ export function TokenToneList({
 
   return (
     <>
-      <Card noPadding="all" scaleFactor="label" className={CARD_CLASS}>
-        <ControlListItem
-          title="Use same tones for light and dark modes."
-          trailingMeta={
-            <Switch
-              aria-label="Use same tones for light and dark modes"
-              checked={same}
-              onCheckedChange={(value) =>
-                dispatch({ type: "SET_SAME_TONES", value })
-              }
-            >
-              <SwitchThumb />
-            </Switch>
-          }
-        />
-      </Card>
+      {SHOW_SAME_TONES_SWITCH && (
+        <Card noPadding="all" scaleFactor="label" className={CARD_CLASS}>
+          <ControlListItem
+            title="Use same tones for light and dark modes."
+            trailingMeta={
+              <Switch
+                aria-label="Use same tones for light and dark modes"
+                checked={same}
+                onCheckedChange={(value) =>
+                  dispatch({ type: "SET_SAME_TONES", value })
+                }
+              >
+                <SwitchThumb />
+              </Switch>
+            }
+          />
+        </Card>
+      )}
       {same ? (
         <Card noPadding="all" scaleFactor="label" className={CARD_CLASS}>
           {tokenList("light")}

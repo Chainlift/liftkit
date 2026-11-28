@@ -12,7 +12,6 @@ import {
 import {
   DEFAULT_FONT_ASSIGNMENTS,
   DEFAULT_FONT_FAMILIES,
-  DEFAULT_FONT_FAMILY,
   DEFAULT_THEME_STATE,
 } from "./defaults";
 import { THEME_STORAGE_KEY } from "./theme-boot";
@@ -26,6 +25,9 @@ interface PersistedTheme {
   colorMode: ThemeState["colorMode"];
   schemeVariant: ThemeState["schemeVariant"];
   scaleFactor?: number;
+  baseFontSize?: ThemeState["baseFontSize"];
+  minFontSizePx?: number;
+  maxFontSizePx?: number;
   fontFamilies?: FontFamilies;
   fontAssignments?: FontAssignments;
   fontClassOverrides?: FontClassOverrides;
@@ -44,6 +46,9 @@ export function saveTheme(state: ThemeState): void {
       colorMode: state.colorMode,
       schemeVariant: state.schemeVariant,
       scaleFactor: state.scaleFactor,
+      baseFontSize: state.baseFontSize,
+      minFontSizePx: state.minFontSizePx,
+      maxFontSizePx: state.maxFontSizePx,
       fontFamilies: state.fontFamilies,
       fontAssignments: state.fontAssignments,
       fontClassOverrides: state.fontClassOverrides,
@@ -76,7 +81,7 @@ function loadFontFamilies(saved: unknown): FontFamilies {
   if (!Array.isArray(saved)) return DEFAULT_FONT_FAMILIES;
   const [a, b, c] = saved as unknown[];
   return [
-    typeof a === "string" && a ? a : DEFAULT_FONT_FAMILY,
+    typeof a === "string" ? a : "",
     typeof b === "string" ? b : "",
     typeof c === "string" ? c : "",
   ];
@@ -107,6 +112,9 @@ export function loadTheme(): Partial<ThemeState> | null {
       colorMode: parsed.colorMode ?? "system",
       schemeVariant: parsed.schemeVariant ?? "tonalSpot",
       scaleFactor: parsed.scaleFactor ?? DEFAULT_THEME_STATE.scaleFactor,
+      baseFontSize: parsed.baseFontSize === "1vw" ? "1vw" : "1rem",
+      minFontSizePx: parsed.minFontSizePx ?? DEFAULT_THEME_STATE.minFontSizePx,
+      maxFontSizePx: parsed.maxFontSizePx ?? DEFAULT_THEME_STATE.maxFontSizePx,
       fontFamilies: loadFontFamilies(parsed.fontFamilies),
       fontAssignments: loadFontAssignments(parsed.fontAssignments),
       fontClassOverrides: sanitizeFontClassOverrides(parsed.fontClassOverrides),

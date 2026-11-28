@@ -31,8 +31,21 @@ export function ThemeCSSInjector() {
     [state.seedColors, state.toneOverrides, state.schemeVariant],
   );
   const themeCss = useMemo(
-    () => buildThemeCss(resolved, state.colorMode, state.scaleFactor),
-    [resolved, state.colorMode, state.scaleFactor],
+    () =>
+      buildThemeCss(resolved, state.colorMode, {
+        scaleFactor: state.scaleFactor,
+        baseFontSize: state.baseFontSize,
+        minFontSizePx: state.minFontSizePx,
+        maxFontSizePx: state.maxFontSizePx,
+      }),
+    [
+      resolved,
+      state.colorMode,
+      state.scaleFactor,
+      state.baseFontSize,
+      state.minFontSizePx,
+      state.maxFontSizePx,
+    ],
   );
   const fontCss = useMemo(
     () =>
