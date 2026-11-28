@@ -52,9 +52,9 @@ export function RichCodeBlock({
   }
 
   return (
-    <div className="w-full relative h-full bg-surfacecontainerlowest">
+    <div className="w-full relative h-full bg-surface">
       <div data-instance="code-block-copy-button" data-vert-center-button={vertCenterButton} >
-        <IconButton iconName={copied ? "check" : "copy"} variant="fill" onClick={handleCopy} color="surfacecontainerlowest" />
+        <IconButton iconName={copied ? "check" : "copy"} variant="fill" onClick={handleCopy} color="surface" />
       </div>
       <ScrollArea style={{ width: "100%", height: "100%" }}>
         <ScrollAreaViewport>

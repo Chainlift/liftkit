@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./docs/theme-panel/theme-context";
 import { ThemeCSSInjector } from "./docs/theme-panel/theme-css-injector";
 import { THEME_BOOT_SCRIPT } from "./docs/theme-panel/theme-boot";
+
+/** The docs site's own page font: the theme's Default typeface inherits it until a typeface is picked. Self-hosted at build time. */
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <head>
         {/* Puts a returning visitor's saved theme on the page before first paint, so a full page load doesn't flash the default one */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />

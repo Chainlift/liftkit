@@ -69,8 +69,14 @@ interface ComponentPreviewProps {
   docsLink?: string;
 }
 
-export function ComponentPreview({ slug, demoSource, initial_TS, initial_CSS, knobs, docsLink }: ComponentPreviewProps) {
-
+export function ComponentPreview({
+  slug,
+  demoSource,
+  initial_TS,
+  initial_CSS,
+  knobs,
+  docsLink,
+}: ComponentPreviewProps) {
   // Initialize state from defaults
   const [knobValues, setKnobValues] = useState<Record<string, any>>(() => {
     const initial: Record<string, any> = {};
@@ -106,7 +112,7 @@ export function ComponentPreview({ slug, demoSource, initial_TS, initial_CSS, kn
                 <SelectTrigger className="w-full">
                   <SelectValue />
                   <SelectIcon>
-                    <Icon name="chevron-up" />
+                    <Icon name="chevron-down" />
                   </SelectIcon>
                 </SelectTrigger>
                 <SelectPortal>
@@ -248,19 +254,19 @@ export function ComponentPreview({ slug, demoSource, initial_TS, initial_CSS, kn
       <GoldenBox
         opticalCorrection="y"
         scaleFactor="caption"
-        className="bg-surface fill-container border-b border-color-outlinevariant"
+        className="bg-surfacecontainerlowest fill-container border-b border-color-outlinevariant"
       >
         <h2 className="capline color-onsurface">Demo</h2>
       </GoldenBox>
       <div
-        className="flex flex-grow p-xl items-center justify-center border-b border-color-outlinevariant bg-background"
+        className="flex flex-grow p-xl items-center justify-center border-b border-color-outlinevariant bg-surfacecontainerlowest"
         style={{ height: "400px" }}
       >
         {demo}
       </div>
 
       {/* Controls Panel */}
-      <div className="flex bg-background">
+      <div className="flex bg-surfacecontainerlowest">
         <ScrollArea style={{ width: "27.2%", height: "533px" }} className="border-r border-color-outlinevariant">
           <ScrollAreaViewport>
             <ScrollAreaContent className="p-0">
@@ -268,7 +274,7 @@ export function ComponentPreview({ slug, demoSource, initial_TS, initial_CSS, kn
                 <GoldenBox
                   opticalCorrection="y"
                   scaleFactor="caption"
-                  className="bg-surface border-b border-color-outlinevariant relative"
+                  className="bg-surfacecontainerlowest border-b border-color-outlinevariant relative"
                 >
                   <div className="">
                     <h2 className="capline color-onsurface">Demo Props</h2>
@@ -337,10 +343,10 @@ export function ComponentPreview({ slug, demoSource, initial_TS, initial_CSS, kn
 
         <Tabs
           defaultValue="typescript"
-          className="fill-container  bg-background overflow-hidden"
+          className="fill-container  bg-surfacecontainerlowest overflow-hidden"
           style={{ minWidth: "0" }}
         >
-          <TabsList className="bg-surface shadow-2xs z-1">
+          <TabsList className="bg-surfacecontainerlowest shadow-2xs z-1">
             <TabsTab value="typescript" className="p-0 ">
               <GoldenBox scaleFactor="caption" opticalCorrection="y">
                 <div className="capline ">TS</div>
@@ -365,10 +371,7 @@ export function ComponentPreview({ slug, demoSource, initial_TS, initial_CSS, kn
             </RichCodeBlock>
           </TabsPanel>
           <TabsPanel value="css" style={{ height: "500px" }}>
-            <RichCodeBlock
-              preHighlightedCode={initial_CSS ?? undefined}
-              lang="css"
-            ></RichCodeBlock>
+            <RichCodeBlock preHighlightedCode={initial_CSS ?? undefined} lang="css"></RichCodeBlock>
           </TabsPanel>
           <TabsPanel value="account">Account</TabsPanel>
         </Tabs>

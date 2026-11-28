@@ -17,6 +17,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteSearch } from "@/components/site-search";
 import { ComponentMosaicV2 } from "@/app/docs/lib/component-mosaic-v2";
 import { ThemePanel } from "@/app/docs/theme-panel/theme-panel";
+import { PanelScaleStyle } from "@/app/docs/theme-panel/panel-scale-style";
 import { AllComponents } from "@/app/docs/lib/all-components";
 import { SystemSheet } from "@/app/docs/lib/system-sheet/system-sheet";
 import { ColorTones } from "./color-tones";
@@ -81,18 +82,19 @@ function fontClassName(fontClass: string): string {
 
 export default function PlayGround() {
   return (
-    <div className="fixed top-0 right-0 bottom-0 left-0 flex-v overflow-hidden bg-surfacecontainerlowest">
+    <div className="fixed top-0 right-0 bottom-0 left-0 flex-v overflow-hidden bg-surface">
       <SiteHeader>
         <SiteSearch />
       </SiteHeader>
       <div className="flex flex-row items-start flex-grow  px-md pb-md gap-md ">
         <div className="flex flex-column h-full">
+          <PanelScaleStyle />
           <ThemePanel />
         </div>
         <div className="overflow-hidden h-full flex flex-col flex-grow ">
           <Tabs
             defaultValue="components"
-            className="flex-v w-full h-full bg-surface rounded-sm border border-color-outlinevariant"
+            className="flex-v w-full h-full bg-surfacecontainerlowest rounded-sm border border-color-outlinevariant"
           >
             <TabsList className="border-b border-color-outlinevariant ">
               <TabsTab value="components">Sample layout</TabsTab>
