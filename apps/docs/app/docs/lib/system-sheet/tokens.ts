@@ -56,7 +56,11 @@ export function readSheetCategories(): SheetCategory[] {
   }
 
   // The foundation everything else derives from: the root font size, then the scale factor (as its declared default)
-  const rootFontSize = css.match(/:root\s*\{[^}]*?\bfont-size:\s*([^;]+);/)?.[1].trim() ?? "1rem";
+  const declaredRootFontSize = css.match(/:root\s*\{[^}]*?(?<![\w-])font-size:\s*([^;]+);/)?.[1].trim() ?? "1rem";
+  // The root font size points at --lk-base-font-size, whose own value (1rem) is the one to show
+  const rootFontSize = declaredRootFontSize.startsWith("var(")
+    ? (declarations.get(declaredRootFontSize.match(/var\((--[\w-]+)/)![1]) ?? "1rem")
+    : declaredRootFontSize;
   const constants: SheetCategory = {
     title: "Constants",
     tokens: [

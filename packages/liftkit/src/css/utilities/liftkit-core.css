@@ -5,7 +5,14 @@
 :root {
   --font-aspect: 0.545;
   font-size-adjust: var(--font-aspect);
-  font-size: 1rem;
+  /* The root font size, which every em and rem in LiftKit is measured from. It's 1rem (the browser's size) by default.
+     For a fluid size, set --lk-base-font-size to var(--lk-fluid-font-size): 1vw of the viewport width,
+     held between a minimum and a maximum. */
+  --lk-font-size-min: 14px;
+  --lk-font-size-max: 17px;
+  --lk-fluid-font-size: clamp(var(--lk-font-size-min), 1vw, var(--lk-font-size-max));
+  --lk-base-font-size: 1rem;
+  font-size: var(--lk-base-font-size);
   --lk-scalefactor: 1.618;
   /* these are the only two you set manually */
 
@@ -76,8 +83,6 @@
   --lk-light-onerror: #ffffff;
   --lk-light-errorcontainer: #ffdad5;
   --lk-light-onerrorcontainer: #410002;
-  --lk-light-background: #ffffff;
-  --lk-light-onbackground: #1b1b1b;
   --lk-light-surface: #f9f9f9;
   --lk-light-onsurface: #1b1b1b;
   --lk-light-surfacevariant: #e2e2e2;
@@ -124,8 +129,6 @@
   --lk-dark-onerror: #690004;
   --lk-dark-errorcontainer: #930009;
   --lk-dark-onerrorcontainer: #ffdad5;
-  --lk-dark-background: #040404;
-  --lk-dark-onbackground: #e2e2e2;
   --lk-dark-surface: #131313;
   --lk-dark-onsurface: #e2e2e2;
   --lk-dark-surfacevariant: #474747;
@@ -195,8 +198,6 @@
   --lk-onerror: var(--lk-light-onerror);
   --lk-errorcontainer: var(--lk-light-errorcontainer);
   --lk-onerrorcontainer: var(--lk-light-onerrorcontainer);
-  --lk-background: var(--lk-light-background);
-  --lk-onbackground: var(--lk-light-onbackground);
   --lk-surface: var(--lk-light-surface);
   --lk-onsurface: var(--lk-light-onsurface);
   --lk-onsurfacevariant: var(--lk-light-onsurfacevariant);
@@ -274,14 +275,18 @@
   --lk-caption-font-size: calc(1em / var(--lk-halfstep));
   --lk-capline-font-size: calc(1em / var(--lk-halfstep));
 
-  /* Three generic font-family slots. Slots 1 and 2 resolve to `inherit` by default,
-     so the typography classes fall back to whatever the page is using. Slot 3 is the
-     Monospace slot (used by the -mono classes) and defaults to a monospace stack.
-     Override --lk-font-family-1/2/3 to point a slot at a real stack
-     (for example `"Inter", sans-serif`), then assign a group to that slot
+  /* Three font-family tokens.
+       --lk-font-family-1  Default: used by every font class unless manually mapped to the complementary font.
+       --lk-font-family-2  Complementary: an optional secondary typeface you can map to certain font classes.
+       --lk-font-family-3  Monospace: typeface used in "-mono" font class variants.
+     Default inherits from the page. Complementary is left unspecified, so it follows Default
+     until you set it. Monospace defaults to a monospace stack.
+     Override --lk-font-family-1/2/3 to point one at a real stack
+     (for example `"Inter", sans-serif`), then assign a group to it
      by changing --lk-<group>-font-family below. */
+
   --lk-font-family-1: inherit;
-  --lk-font-family-2: inherit;
+  --lk-font-family-2: var(--lk-font-family-1);
   --lk-font-family-3: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --lk-display1-font-family:   var(--lk-font-family-1);
@@ -539,8 +544,6 @@
     --lk-onerror: var(--lk-dark-onerror);
     --lk-errorcontainer: var(--lk-dark-errorcontainer);
     --lk-onerrorcontainer: var(--lk-dark-onerrorcontainer);
-    --lk-background: var(--lk-dark-background);
-    --lk-onbackground: var(--lk-dark-onbackground);
     --lk-surface: var(--lk-dark-surface);
     --lk-onsurface: var(--lk-dark-onsurface);
     --lk-onsurfacevariant: var(--lk-dark-onsurfacevariant);
@@ -597,8 +600,8 @@
 html,
 body {
   max-width: 100vw;
-  color: var(--lk-onbackground);
-  background: var(--lk-background);
+  color: var(--lk-onsurface);
+  background: var(--lk-surface);
 }
 
 /* input:focus-visible {
@@ -607,12 +610,12 @@ body {
 
 body {
   margin: 0; /* normalize.css leaves the browser's default 8px body margin in place */
-  color: var(--lk-onbackground);
-  background: var(--lk-background);
+  color: var(--lk-onsurface);
+  background: var(--lk-surface);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: var(--lk-onbackground);
-  background-color: var(--lk-background);
+  color: var(--lk-onsurface);
+  background-color: var(--lk-surface);
   letter-spacing: var(--lk-body-letter-spacing);
 }
 
@@ -753,11 +756,6 @@ li {
 .lk-colorgroup--infocontainer {
   --lk-color-token: var(--lk-infocontainer);
   --lk-color-ontoken: var(--lk-oninfocontainer);
-}
-
-.lk-colorgroup--background {
-  --lk-color-token: var(--lk-background);
-  --lk-color-ontoken: var(--lk-onbackground);
 }
 
 .lk-colorgroup--surface {
