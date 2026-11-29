@@ -71,6 +71,8 @@ import sliderMeta from "./slider/meta";
 import SliderDemo from "./slider/demo";
 import switchMeta from "./switch/meta";
 import SwitchDemo from "./switch/demo";
+import tableMeta from "./table/meta";
+import TableDemo from "./table/demo";
 import tabsMeta from "./tabs/meta";
 import TabsDemo from "./tabs/demo";
 import textareaMeta from "./textarea/meta";
@@ -133,6 +135,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   separator: { meta: separatorMeta, Demo: SeparatorDemo },
   slider: { meta: sliderMeta, Demo: SliderDemo },
   switch: { meta: switchMeta, Demo: SwitchDemo },
+  table: { meta: tableMeta, Demo: TableDemo },
   tabs: { meta: tabsMeta, Demo: TabsDemo },
   textarea: { meta: textareaMeta, Demo: TextareaDemo },
   toast: { meta: toastMeta, Demo: ToastDemo },

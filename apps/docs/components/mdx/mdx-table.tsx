@@ -1,22 +1,22 @@
 import type { ComponentProps } from "react";
-import "./mdx-table.css";
+import { Table, TableCell, TableHead } from "liftkit";
 
 /**
- * Docs-only (not LiftKit) elements for Markdown tables, mapped in mdx-components.tsx. The table is wrapped so
- * it scrolls sideways on narrow screens instead of squeezing its columns. Styles live in mdx-table.css.
+ * Docs-only mappings of Markdown table elements (see mdx-components.tsx) onto LiftKit's Table parts. They only add
+ * the docs' spacing and type classes.
  */
 export function MdxTable(props: ComponentProps<"table">) {
   return (
-    <div data-docs-table-scroll="">
-      <table data-docs-table="" {...props} />
+    <div className="my-md">
+      <Table {...props} />
     </div>
   );
 }
 
 export function MdxTh(props: ComponentProps<"th">) {
-  return <th className="label-bold color-onsurfacelow" {...props} />;
+  return <TableHead className="subheading-bold" {...props} />;
 }
 
 export function MdxTd(props: ComponentProps<"td">) {
-  return <td className="body" {...props} />;
+  return <TableCell className="body" {...props} />;
 }
