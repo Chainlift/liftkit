@@ -20,8 +20,7 @@ export function NavSidebar({ nav }: { nav: NavSections }) {
           {nav.map((section) => (
             <AccordionItem key={section.title} value={section.title} className="border-none">
               <AccordionTrigger className="p-0">
-                {/* The trigger's own button padding is cleared (p-0; AccordionTrigger also puts its className on its icon,
-                    where that is harmless). The wrapper's padding matches the links below. */}
+                {/* The trigger's own button padding is cleared (p-0). The wrapper's padding matches the links below. */}
                 <div className="px-sm py-xs">
                   <span className="heading-bold">{section.title}</span>
                 </div>

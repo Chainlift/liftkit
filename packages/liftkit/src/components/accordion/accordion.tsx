@@ -19,7 +19,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
     <AccordionPrimitive.Header className={"Header"}>
       <AccordionPrimitive.Trigger data-slot="accordion-trigger" className={cn(className)} {...props}>
         {children}
-        <Icon name="plus" data-slot="accordion-trigger-icon" className={cn(className)} />
+        <Icon name="plus" data-slot="accordion-trigger-icon" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
