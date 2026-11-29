@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 import { cn } from "../../lib/cn";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { Icon } from "../icon/icon";
-import "../../css/components/lk-select.css";
+import "./lk-select.css";
 
 type SelectFontClass = Extract<
   LkFontClass,

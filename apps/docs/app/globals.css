@@ -1,6 +1,6 @@
 /* layer order means that utility classes will override component styles */
 
-@import "liftkit/css/utilities/index.css";
+@import "liftkit/css/index.css";
 
 :root {
   font-family: var(--font-inter), "Inter", sans-serif;

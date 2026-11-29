@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import "../../css/components/lk-goldenbox.css";
+import "./lk-goldenbox.css";
 
 export interface LkGoldenBoxProps extends React.HTMLAttributes<HTMLDivElement> {
   scaleFactor?: LkFontClass | "none";

@@ -2,7 +2,7 @@
 
 import { cn } from "../../lib/cn";
 import { Input as InputPrimitive } from "@base-ui/react/input";
-import "../../css/components/lk-input.css";
+import "./lk-input.css";
 
 export type InputProps = InputPrimitive.Props & {
   /**

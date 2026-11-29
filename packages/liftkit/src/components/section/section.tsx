@@ -1,5 +1,5 @@
 import { Children, type ComponentProps } from "react";
-import "../../css/components/lk-section.css";
+import "./lk-section.css";
 import { Placeholder } from "../placeholder/placeholder";
 
 export type LkSectionProps = ComponentProps<"div"> & {

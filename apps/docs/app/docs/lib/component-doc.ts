@@ -68,7 +68,7 @@ export type ComponentDocMeta = {
   description: string;
   /** This component's page in the Base UI docs. */
   baseUiUrl?: string;
-  /** Stylesheet shown in the CSS tab, from packages/liftkit/src/css/components. Defaults to lk-<slug>.css. */
+  /** Stylesheet shown in the CSS tab, from packages/liftkit/src/components, relative to that folder. Defaults to <slug>/lk-<slug>.css. */
   cssFile?: string;
   /** Props exposed as interactive controls on the live demo. */
   knobs?: Record<string, Control>;

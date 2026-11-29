@@ -4,7 +4,7 @@ import { cssToLatex, simplifiedLatex } from "./to-latex";
 
 /** Docs-only: reads liftkit-core.css and lists the tokens that compute to a length. */
 
-const CORE_CSS = path.join(process.cwd(), "node_modules", "liftkit", "src", "css", "utilities", "liftkit-core.css");
+const CORE_CSS = path.join(process.cwd(), "node_modules", "liftkit", "src", "css", "liftkit-core.css");
 
 /** `width` is the CSS that draws the token's line. Unitless tokens (`unitlessVar`) are drawn as that many em, and read out as a plain number. */
 export type SheetToken = { name: string; latex: string; width: string; unitlessVar?: string };

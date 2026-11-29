@@ -3,7 +3,7 @@
 import { cn } from "../../lib/cn";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Icon } from "../icon/icon";
-import "../../css/components/lk-menu.css";
+import "./lk-menu.css";
 
 function Menu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="menu" {...props} />;

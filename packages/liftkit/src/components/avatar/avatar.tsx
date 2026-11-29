@@ -2,7 +2,7 @@
 
 import { cn } from "../../lib/cn";
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
-import "../../css/components/lk-avatar.css";
+import "./lk-avatar.css";
 
 export type AvatarProps = AvatarPrimitive.Root.Props & {
   /**

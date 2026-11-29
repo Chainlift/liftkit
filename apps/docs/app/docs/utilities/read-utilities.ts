@@ -6,7 +6,7 @@ import path from "node:path";
  * reads liftkit-core.css, so there is no hand-written data to keep in sync.
  */
 
-const UTILITIES_DIR = path.join(process.cwd(), "node_modules", "liftkit", "src", "css", "utilities");
+const UTILITIES_DIR = path.join(process.cwd(), "node_modules", "liftkit", "src", "css");
 /** liftkit-core.css holds the tokens (shown in the System tab) and index.css only imports the others. */
 const SKIPPED_FILES = new Set(["liftkit-core.css", "index.css"]);
 

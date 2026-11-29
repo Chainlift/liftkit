@@ -1,4 +1,4 @@
-import "../../css/components/lk-placeholder.css";
+import "./lk-placeholder.css";
 
 /**
  * Internal. A labeled box that fills its parent, marking where content goes.

@@ -10,7 +10,6 @@ const CORE_CSS = path.join(
   "liftkit",
   "src",
   "css",
-  "utilities",
   "liftkit-core.css",
 );
 

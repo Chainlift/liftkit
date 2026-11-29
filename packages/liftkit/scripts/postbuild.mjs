@@ -20,9 +20,9 @@ function inline(file, skip = []) {
 
 const out = [
   inline(require.resolve("@csstools/normalize.css")),
-  inline(css("utilities/liftkit-core.css")),
-  inline(css("components/index.css")),
-  inline(css("utilities/index.css"), ["@csstools/normalize.css", "./liftkit-core.css"]),
+  inline(css("liftkit-core.css")),
+  inline(resolve(root, "src/components/index.css")),
+  inline(css("index.css"), ["@csstools/normalize.css", "./liftkit-core.css"]),
 ].join("\n");
 
 mkdirSync(resolve(root, "dist"), { recursive: true });

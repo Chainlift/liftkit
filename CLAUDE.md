@@ -29,7 +29,7 @@ Run from the repo root (pnpm 10, Node >= 22):
 - **Next.js 16** (App Router) with React 19, TypeScript
 - **MDX** for docs pages — configured via `@next/mdx` with remark-gfm, rehype-slug, rehype-autolink-headings, rehype-pretty-code (Shiki)
 - **@base-ui/react** — unstyled primitives that LiftKit wraps
-- **CSS custom properties** — LiftKit's design system uses golden-ratio-based spacing/sizing tokens (`--lk-base-*`, `--lk-scalefactor`) defined in `packages/liftkit/src/css/utilities/liftkit-core.css`
+- **CSS custom properties** — LiftKit's design system uses golden-ratio-based spacing/sizing tokens (`--lk-base-*`, `--lk-scalefactor`) defined in `packages/liftkit/src/css/liftkit-core.css`
 - **lucide-react** for icons
 - Path alias (docs only): `@/*` maps to `apps/docs/`
 
@@ -40,10 +40,10 @@ Run from the repo root (pnpm 10, Node >= 22):
 This is the library being documented, not the docs site itself.
 
 - **`index.ts`** — the package entry point. Re-exports `components/index.ts` and references the global type declarations in `types/`.
-- **`components/`** — Each component in its own folder (e.g., `button/button.tsx`). Components wrap Base UI primitives, add LiftKit-specific props (variant, color, material, etc.), and import their CSS from `css/components/`. Barrel-exported via `index.ts`.
-- **`css/components/`** — One CSS file per component (`lk-button.css`, etc.). Uses `data-lk-component` and `data-lk-*` attribute selectors, not class-based styling.
+- **`components/`** — Each component in its own folder (e.g., `button/button.tsx`). Components wrap Base UI primitives, add LiftKit-specific props (variant, color, material, etc.), and import their own stylesheet from their folder (`./lk-button.css`). Barrel-exported via `index.ts`.
+- **`components/{name}/lk-{name}.css`** — One CSS file per component, next to its `.tsx` (`components/index.css` only lists them for the bundled `styles.css`). Uses `data-lk-component` and `data-lk-*` attribute selectors, not class-based styling.
 - **`types/`** — TypeScript type definitions for the design system (colors, typography, shapes, units, utilities).
-- **`css/utilities/`** — CSS utility classes (flexbox, spacing, typography, colors, etc.) imported globally.
+- **`css/`** — CSS utility classes (flexbox, spacing, typography, colors, etc.) imported globally.
 
 ### `apps/docs/` — The Documentation Site
 
@@ -67,7 +67,7 @@ This is the library being documented, not the docs site itself.
 
 Every component page is rendered by one shared template, `apps/docs/app/docs/components/[slug]/page.tsx`. To add a component page:
 
-1. Library: the component in `packages/liftkit/src/components/{name}/` (exported from `components/index.ts`), its CSS in `packages/liftkit/src/css/components/lk-{name}.css`. Interactive components need `"use client"`.
+1. Library: the component in `packages/liftkit/src/components/{name}/` (exported from `components/index.ts`), its CSS in `packages/liftkit/src/components/{name}/lk-{name}.css` (add it to `components/index.css` too). Interactive components need `"use client"`.
 2. Docs content in `apps/docs/content/components/{name}/`:
    - `demo.tsx`: a default-exported component (add `"use client"` only if it uses hooks; it's shown in the sample) taking `knobs` as its only parameter and spreading `{...knobs}` onto the controlled element, after any plain props (on its own line, inside `return (...)`). Components without knobs take no parameter. This file IS the TS code sample: `app/docs/lib/demo-source.ts` strips the parameter and fills in the current knob values.
    - `meta.ts`: default-exported `ComponentDocMeta` (title, description, `baseUiUrl`, `knobs`, `subComponents`, optional `cssFile`).

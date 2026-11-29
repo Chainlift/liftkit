@@ -76,7 +76,7 @@ Changing `--lk-scalefactor` at the top therefore changes everything underneath i
 
 LiftKit gives you two ways to style things, and they're meant to be mixed.
 
-**Component classes** come with the components. Each component imports its own stylesheet from `css/components/`, and that stylesheet targets attributes such as `data-lk-component` and `data-slot`, plus a few modifier classes such as `lk-btn-variant--fill` and `lk-colorgroup--primary`. You normally never write these yourself. You pass props, and the component adds the right classes.
+**Component classes** come with the components. Each component imports its own stylesheet from its folder, and that stylesheet targets attributes such as `data-lk-component` and `data-slot`, plus a few modifier classes such as `lk-btn-variant--fill` and `lk-colorgroup--primary`. You normally never write these yourself. You pass props, and the component adds the right classes.
 
 ```tsx
 <Button variant="outline" color="secondary" fontClass="label">
@@ -86,7 +86,7 @@ LiftKit gives you two ways to style things, and they're meant to be mixed.
 
 Component styles are written with `:where()`, which gives them zero specificity, so any utility class you add will win without needing `!important`.
 
-**Utility classes** are small, single-purpose classes imported globally from `css/utilities/`. Their names follow the token ladder: `p-sm`, `mt-lg`, `gap-md`, `w-3xl`, `rounded-xs`, `bg-surfacecontainer`, `color-onsurfacevariant`, and the type classes `body`, `title2-bold` and so on.
+**Utility classes** are small, single-purpose classes imported globally from `css/`. Their names follow the token ladder: `p-sm`, `mt-lg`, `gap-md`, `w-3xl`, `rounded-xs`, `bg-surfacecontainer`, `color-onsurfacevariant`, and the type classes `body`, `title2-bold` and so on.
 
 ```tsx
 <div className="flex items-center gap-md p-lg bg-surfacecontainer rounded-sm">

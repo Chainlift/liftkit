@@ -7,7 +7,7 @@ import { IconName } from "lucide-react/dynamic";
 import { LkStateLayerProps } from "../state-layer/state-layer";
 import { Icon } from "../icon/icon";
 
-import "../../css/components/lk-button.css";
+import "./lk-button.css";
 import { StateLayer } from "../state-layer/state-layer";
 
 //define the type

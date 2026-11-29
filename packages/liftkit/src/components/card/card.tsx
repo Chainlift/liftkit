@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import "../../css/components/lk-card.css";
+import "./lk-card.css";
 import React from "react";
 import { StateLayer } from "../state-layer/state-layer";
 import { cn } from "../../lib/cn";

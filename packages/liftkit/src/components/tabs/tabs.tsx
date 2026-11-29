@@ -2,7 +2,7 @@
 
 import { cn } from "../../lib/cn";
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
-import "../../css/components/lk-tabs.css";
+import "./lk-tabs.css";
 
 export type TabsProps = TabsPrimitive.Root.Props & {
   /** "open" is the default look. "contained" restyles the tab list and indicator (rules in lk-tabs.css). */

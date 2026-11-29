@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ComponentProps } from "react";
-import "../../css/components/lk-color-input.css";
+import "./lk-color-input.css";
 import { Input } from "../input/input";
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;

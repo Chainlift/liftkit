@@ -9,7 +9,7 @@ import { StateLayer } from "../state-layer/state-layer";
 import { Tooltip, TooltipContent } from "../tooltip/tooltip";
 import { LkStateLayerProps } from "../state-layer/state-layer";
 import { IconName } from "lucide-react/dynamic";
-import "../../css/components/lk-icon-button.css";
+import "./lk-icon-button.css";
 
 // declare global {
 //   type LkIconButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
