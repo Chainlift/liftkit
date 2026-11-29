@@ -8,8 +8,8 @@ import { RandomThemeButton } from "@/components/random-theme-button";
 import { NavbarSlogan } from "@/components/random-slogan";
 import {
   Badge,
+  Button,
   Separator,
-  IconButton,
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
@@ -82,13 +82,12 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           <RandomThemeButton />
           <ColorModeSwitch />
 
-          <IconButton
-            iconName="github"
+          <Button
+            variant="text"
+            startIcon="github"
+            label="GitHub"
             render={<a href="https://github.com/Chainlift/liftkit" />}
             nativeButton={false}
-            showTooltip
-            tooltipContent="GitHub"
-            aria-label={"GitHub"}
           />
         </div>
       </div>
