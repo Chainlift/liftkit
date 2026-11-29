@@ -28,6 +28,23 @@
   background: var(--lk-btn-bg, transparent);
 }
 
+/* iconSizeModifier: a transform scales the icon without changing the button's size, which a larger width would */
+[data-slot="icon-button"][data-lk-icon-size-modifier="wholestep"] [data-lk-component="icon"] {
+  transform: scale(var(--lk-wholestep));
+}
+
+[data-slot="icon-button"][data-lk-icon-size-modifier="halfstep"] [data-lk-component="icon"] {
+  transform: scale(var(--lk-halfstep));
+}
+
+[data-slot="icon-button"][data-lk-icon-size-modifier="quarterstep"] [data-lk-component="icon"] {
+  transform: scale(var(--lk-quarterstep));
+}
+
+[data-slot="icon-button"][data-lk-icon-size-modifier="eighthstep"] [data-lk-component="icon"] {
+  transform: scale(var(--lk-eighthstep));
+}
+
 :where([data-lk-component="icon-button"] > [data-lk-button-content-wrap]) {
   display: flex;
   justify-content: center;

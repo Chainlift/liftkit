@@ -8,7 +8,14 @@ const meta: ComponentDocMeta = {
     Root: {
       description: "An icon-only button with support for variants, colors, and a state layer.",
       renders: "<button>",
-      props: [],
+      props: [
+        {
+          name: "iconSizeModifier",
+          type: '"wholestep" | "halfstep" | "quarterstep" | "eighthstep"',
+          description:
+            "Multiplies the size of the icon by a step of the scale factor, without changing the size of the button.",
+        },
+      ],
     },
   },
 };

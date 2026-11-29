@@ -48,6 +48,11 @@ export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> 
     | "capline"
   >;
   stateLayerOverride?: LkStateLayerProps; // Optional override for state layer properties
+  /**
+   * Multiplies the size of the icon by a step of the scale factor, without changing the size of the button.
+   * The icon is scaled from its center, so a large step can crowd the button's edge.
+   */
+  iconSizeModifier?: "wholestep" | "halfstep" | "quarterstep" | "eighthstep";
   variant?: "fill" | "outline" | "text";
   color?: LkColorWithOnToken;
   /** Shows a tooltip on hover and focus. Off by default. Needs `tooltipContent` to show anything. */
@@ -64,6 +69,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
     iconName,
     fontClass = "body",
     stateLayerOverride,
+    iconSizeModifier,
     showTooltip = false,
     tooltipContent,
     ...props
@@ -99,6 +105,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
     <BaseButton
       ref={ref}
       className={buttonClasses({ variant, color, fontClass, className })}
+      data-lk-icon-size-modifier={iconSizeModifier}
       {...props}
       // After the spread, so a host that renders the button (MenuTrigger, TooltipTrigger) can't replace it and unstyle it
       data-slot="icon-button"
