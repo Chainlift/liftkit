@@ -84,7 +84,11 @@ export function SiteMobileMenu({
             {actions}
           </div>
           <div className="p-md">
-            {search && <div className="mb-lg">{search}</div>}
+            {search && (
+              <div className="mb-lg" style={{ "--site-search-width": "100%" } as React.CSSProperties}>
+                {search}
+              </div>
+            )}
             <nav>
               {pages.map(({ label, href }) => (
                 <DialogClose
