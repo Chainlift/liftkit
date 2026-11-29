@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
 import {
   Autocomplete,
   AutocompletePopup,
@@ -11,15 +11,16 @@ import {
   AutocompleteItem,
   AutocompleteInput,
 } from "liftkit";
-import { GoldenBox } from "liftkit";
+import { Field, FieldLabel, GoldenBox } from "liftkit";
 
 export default function AutocompleteDemo(knobs: ComponentProps<typeof Autocomplete>) {
+  const id = useId();
   return (
     <Autocomplete items={tags} {...knobs}>
-      <label className="flex-v gap-xs">
-        <span>Sample Autocomplete</span>
-        <AutocompleteInput placeholder="e.g. feature" />
-      </label>
+      <Field>
+        <FieldLabel htmlFor={id}>Sample Autocomplete</FieldLabel>
+        <AutocompleteInput id={id} placeholder="e.g. feature" />
+      </Field>
       <AutocompletePortal>
         <AutocompletePositioner >
           <AutocompletePopup>

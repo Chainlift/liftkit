@@ -13,16 +13,15 @@ import {
   ComboboxItem,
   ComboboxItemIndicator,
 } from "liftkit";
-import { Icon } from "liftkit";
+import { Field, FieldLabel, Icon } from "liftkit";
 
 export default function ComboboxDemo() {
-  const id = React.useId();
   return (
     <Combobox items={fruits}>
-      <div className="flex-v gap-xs">
-        <label htmlFor={id}>Choose a fruit</label>
-        <div>
-          <ComboboxInputGroup placeholder="e.g. Apple" id={id} />
+      <Field>
+        <FieldLabel>Choose a fruit</FieldLabel>
+        <div className="w-full">
+          <ComboboxInputGroup placeholder="e.g. Apple" />
           <div data-slot="action-buttons">
             <ComboboxClear aria-label="Clear selection">
               <ClearIcon />
@@ -32,7 +31,7 @@ export default function ComboboxDemo() {
             </ComboboxTrigger>
           </div>
         </div>
-      </div>
+      </Field>
 
       <ComboboxPortal>
         <ComboboxPositioner sideOffset={4}>

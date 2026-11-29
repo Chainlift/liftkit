@@ -1,10 +1,10 @@
-import { Input, type InputProps } from "liftkit";
+import { Field, FieldLabel, Input, type InputProps } from "liftkit";
 
 export default function InputDemo(knobs: InputProps) {
   return (
-    <div>
-      <label htmlFor="name">Name</label>
-      <Input id="name" placeholder="Enter your name" {...knobs} />
-    </div>
+    <Field>
+      <FieldLabel>Name</FieldLabel>
+      <Input placeholder="Enter your name" {...knobs} />
+    </Field>
   );
 }

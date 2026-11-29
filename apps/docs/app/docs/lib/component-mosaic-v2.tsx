@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -86,6 +86,89 @@ import {
   TooltipProvider,
   TooltipTrigger,
   useToastManager,
+} from "liftkit";
+import {
+  Autocomplete,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+  AutocompletePopup,
+  AutocompletePortal,
+  AutocompletePositioner,
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+  ColorInput,
+  Combobox,
+  ComboboxClear,
+  ComboboxEmpty,
+  ComboboxInputGroup,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxList,
+  ComboboxPopup,
+  ComboboxPortal,
+  ComboboxPositioner,
+  ComboboxTrigger,
+  Container,
+  ContextMenu,
+  ContextMenuItem,
+  ContextMenuPopup,
+  ContextMenuPortal,
+  ContextMenuPositioner,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogDescription,
+  DialogPopup,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+  Fieldset,
+  FieldsetLegend,
+  Form,
+  Menubar,
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NumberField,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  Popover,
+  PopoverArrow,
+  PopoverDescription,
+  PopoverPopup,
+  PopoverPortal,
+  PopoverPositioner,
+  PopoverTitle,
+  PopoverTrigger,
+  PreviewCard,
+  PreviewCardPopup,
+  PreviewCardPortal,
+  PreviewCardPositioner,
+  PreviewCardTrigger,
+  Radio,
+  RadioGroup,
+  RadioIndicator,
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+  Section,
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarLink,
+  ToolbarSeparator,
 } from "liftkit";
 import "./component-mosaic-v2.css";
 
@@ -847,6 +930,498 @@ function SurfaceLevelsCard() {
   );
 }
 
+// ─── Park banner ────────────────────────────────────────
+
+/** The night's headline: the largest and smallest font classes, on inverse colors. */
+function ParkBanner() {
+  return (
+    <Section padding="xl" className="bg-inversesurface color-inverseonsurface rounded-sm mb-lg">
+      <Container maxWidth="none" className="gap-sm">
+        <span className="capline color-inverseprimary">Saturday special</span>
+        <h2 className="display1-bold">Lantern Night</h2>
+        <p className="title1">Glowing parades, late rides, and fireworks at 9.</p>
+        <div className="flex items-center gap-sm flex-wrap mt-sm">
+          <Button startIcon="ticket">Plan your visit</Button>
+          <IconButton
+            iconName="calendar-days"
+            variant="outline"
+            color="primarycontainer"
+            aria-label="Show the full schedule"
+            showTooltip
+            tooltipContent="Full schedule"
+          />
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+// ─── Plan a visit ───────────────────────────────────────
+
+const ZONES = [
+  { label: "Skyline Plaza", value: "skyline" },
+  { label: "Adventure Bay", value: "bay" },
+  { label: "Kids' Cove", value: "cove" },
+  { label: "Lantern Gardens", value: "gardens" },
+];
+
+const ATTRACTIONS = [
+  { id: "a1", value: "Thunder Loop" },
+  { id: "a2", value: "Lantern River Rapids" },
+  { id: "a3", value: "Skyfall Tower" },
+  { id: "a4", value: "Sunrise Carousel" },
+  { id: "a5", value: "Gravity Drift" },
+];
+
+function PlanVisitCard() {
+  const [wristband, setWristband] = useState("#0051e0");
+  const [reserved, setReserved] = useState(false);
+  const firstRideId = useId();
+  return (
+    <MosaicCard title="Plan a visit" description="Reserve entry and pick where to start.">
+      <Form
+        onSubmit={(event) => {
+          event.preventDefault();
+          setReserved(true);
+        }}
+      >
+        <Fieldset>
+          <FieldsetLegend className="subheading-bold mb-sm">Party details</FieldsetLegend>
+          <div className="flex-v gap-md mb-lg">
+            <Autocomplete items={ATTRACTIONS}>
+              <Field>
+                <FieldLabel htmlFor={firstRideId}>First ride on your list</FieldLabel>
+                <AutocompleteInput id={firstRideId} placeholder="Search rides" />
+              </Field>
+              <AutocompletePortal>
+                <AutocompletePositioner>
+                  <AutocompletePopup>
+                    <AutocompleteEmpty>No rides found.</AutocompleteEmpty>
+                    <AutocompleteList>
+                      {(ride: (typeof ATTRACTIONS)[number]) => (
+                        <AutocompleteItem key={ride.id} value={ride}>
+                          {ride.value}
+                        </AutocompleteItem>
+                      )}
+                    </AutocompleteList>
+                  </AutocompletePopup>
+                </AutocompletePositioner>
+              </AutocompletePortal>
+            </Autocomplete>
+
+            <Combobox items={ZONES}>
+              <Field>
+                <FieldLabel>Starting zone</FieldLabel>
+                <div className="w-full">
+                  <ComboboxInputGroup placeholder="Pick a zone" />
+                  <div data-slot="action-buttons">
+                    <ComboboxClear aria-label="Clear the zone">
+                      <Icon name="x" />
+                    </ComboboxClear>
+                    <ComboboxTrigger aria-label="Open the zones">
+                      <Icon name="chevron-down" />
+                    </ComboboxTrigger>
+                  </div>
+                </div>
+              </Field>
+              <ComboboxPortal>
+                <ComboboxPositioner sideOffset={4}>
+                  <ComboboxPopup>
+                    <ComboboxEmpty>No zones found.</ComboboxEmpty>
+                    <ComboboxList>
+                      {(zone: (typeof ZONES)[number]) => (
+                        <ComboboxItem key={zone.value} value={zone}>
+                          <ComboboxItemIndicator>
+                            <Icon name="check" />
+                          </ComboboxItemIndicator>
+                          <div>{zone.label}</div>
+                        </ComboboxItem>
+                      )}
+                    </ComboboxList>
+                  </ComboboxPopup>
+                </ComboboxPositioner>
+              </ComboboxPortal>
+            </Combobox>
+
+            <Field>
+              <FieldLabel>Guests in your party</FieldLabel>
+              <NumberField defaultValue={4} min={1} max={12}>
+                <NumberFieldGroup>
+                  <NumberFieldDecrement aria-label="One fewer guest">
+                    <Icon name="minus" />
+                  </NumberFieldDecrement>
+                  <NumberFieldInput />
+                  <NumberFieldIncrement aria-label="One more guest">
+                    <Icon name="plus" />
+                  </NumberFieldIncrement>
+                </NumberFieldGroup>
+              </NumberField>
+            </Field>
+
+            <Field>
+              <FieldLabel nativeLabel={false} render={<div />}>
+                Ticket pickup
+              </FieldLabel>
+              <RadioGroup defaultValue="app" className="flex-v gap-xs">
+                {[
+                  ["app", "Guest app"],
+                  ["gate", "Main gate"],
+                  ["kiosk", "Kiosk"],
+                ].map(([value, text]) => (
+                  <label key={value} className="flex items-center gap-sm callout">
+                    <Radio value={value}>
+                      <RadioIndicator />
+                    </Radio>
+                    {text}
+                  </label>
+                ))}
+              </RadioGroup>
+            </Field>
+
+            <div className="flex items-center justify-between gap-md">
+              <span className="label">Wristband color</span>
+              <ColorInput value={wristband} onValueChange={setWristband} aria-label="Wristband color" />
+            </div>
+          </div>
+        </Fieldset>
+        <Button type="submit" className="w-full">
+          Reserve entry
+        </Button>
+      </Form>
+      {reserved && (
+        <p className="caption color-onsurfacelow mt-sm">
+          Booking ref <span className="caption-mono color-onsurface">WW-4821</span> saved to the guest app.
+        </p>
+      )}
+    </MosaicCard>
+  );
+}
+
+// ─── Announcements ──────────────────────────────────────
+
+const ANNOUNCEMENTS = [
+  ["5:40 PM", "Storm watch lifted for Adventure Bay. Outdoor rides are reopening."],
+  ["4:15 PM", "Lantern parade starts at 7:30 PM on Main Street. Viewing spots fill early."],
+  ["3:05 PM", "Skyfall Tower stays closed tonight for a brake inspection."],
+  ["1:20 PM", "Lost and found moved next to First Aid by the main gate."],
+  ["11:00 AM", "Night passes are on sale in the guest app until 5 PM."],
+];
+
+const EARLIER = [
+  ["9:30 AM", "Gates are open. Kids' Cove is first on the shuttle loop."],
+  ["8:00 AM", "Staff briefing complete. All safety checks passed."],
+];
+
+function AnnouncementRow({ time, text }: { time: string; text: string }) {
+  return (
+    <div className="py-xs">
+      <div className="caption-mono color-onsurfacelow mb-2xs">{time}</div>
+      <div className="body">{text}</div>
+    </div>
+  );
+}
+
+function AnnouncementsCard() {
+  return (
+    <MosaicCard title="Announcements" description="Everything the PA system said today.">
+      <ScrollArea
+        className="w-full bg-surfacecontainerlow border border-color-outlinevariant rounded-xs mb-md"
+        style={{ height: "var(--lk-base-5xl)" }}
+      >
+        <ScrollAreaViewport>
+          <ScrollAreaContent className="px-sm">
+            {ANNOUNCEMENTS.map(([time, text]) => (
+              <AnnouncementRow key={time} time={time} text={text} />
+            ))}
+          </ScrollAreaContent>
+        </ScrollAreaViewport>
+        <ScrollAreaScrollbar>
+          <ScrollAreaThumb />
+        </ScrollAreaScrollbar>
+      </ScrollArea>
+      {/* The collapsible's default size is for its docs demo, so it's set to fill the card */}
+      <Collapsible className="w-full justify-start" style={{ minHeight: 0 }}>
+        <CollapsibleTrigger nativeButton={false} render={<GoldenBox scaleFactor="callout" opticalCorrection="all" />}>
+          <Icon name="chevron-right" data-slot="collapsible-trigger-icon" />
+          <span className="callout font-500">Earlier this morning</span>
+        </CollapsibleTrigger>
+        <CollapsiblePanel>
+          <GoldenBox scaleFactor="callout" opticalCorrection="y">
+            {EARLIER.map(([time, text]) => (
+              <AnnouncementRow key={time} time={time} text={text} />
+            ))}
+          </GoldenBox>
+        </CollapsiblePanel>
+      </Collapsible>
+    </MosaicCard>
+  );
+}
+
+// ─── Control room ───────────────────────────────────────
+
+const MAP_LAYERS: [string, IconName, string][] = [
+  ["crowds", "users", "Crowd levels"],
+  ["food", "utensils", "Restaurants"],
+  ["aid", "life-buoy", "First aid"],
+];
+
+function ControlRoomCard() {
+  return (
+    <MosaicCard title="Control room" description="Menus, layers, and shortcuts for the ops team.">
+      <div className="flex-v gap-md">
+        <Menubar>
+          {[
+            ["Park", ["Open gates", "Close gates", "Send an announcement"]],
+            ["Rides", ["Pause all rides", "Resume all rides", "Log downtime"]],
+            ["Staff", ["Page a lead", "Swap a shift", "Start a briefing"]],
+          ].map(([label, items]) => (
+            <Menu key={label as string}>
+              <MenuTrigger>{label as string}</MenuTrigger>
+              <MenuPortal>
+                <MenuPositioner sideOffset={6}>
+                  <MenuPopup>
+                    {(items as string[]).map((item) => (
+                      <MenuItem key={item}>{item}</MenuItem>
+                    ))}
+                  </MenuPopup>
+                </MenuPositioner>
+              </MenuPortal>
+            </Menu>
+          ))}
+        </Menubar>
+
+        <Toolbar>
+          <ToggleGroup aria-label="Map layers" multiple defaultValue={["crowds"]}>
+            {MAP_LAYERS.map(([value, icon, label]) => (
+              <ToolbarButton key={value} render={<Toggle />} aria-label={label} value={value}>
+                <Icon name={icon} />
+              </ToolbarButton>
+            ))}
+          </ToggleGroup>
+          <ToolbarSeparator />
+          <ToolbarGroup aria-label="Zoom">
+            <ToolbarButton aria-label="Zoom in">
+              <Icon name="zoom-in" />
+            </ToolbarButton>
+            <ToolbarButton aria-label="Zoom out">
+              <Icon name="zoom-out" />
+            </ToolbarButton>
+          </ToolbarGroup>
+          <ToolbarSeparator />
+          <ToolbarLink href="#" onClick={(event) => event.preventDefault()}>
+            2 min ago
+          </ToolbarLink>
+        </Toolbar>
+
+        <NavigationMenu>
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Zones</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul>
+                  {[
+                    ["Adventure Bay", "Water rides and the river walk."],
+                    ["Skyline Plaza", "Coasters, the tower, and the main stage."],
+                    ["Kids' Cove", "Gentle rides and the splash pad."],
+                  ].map(([title, description]) => (
+                    <li key={title}>
+                      <NavigationMenuLink
+                        render={
+                          <a href="#" onClick={(event) => event.preventDefault()}>
+                            <div className="callout font-500 mb-xs">{title}</div>
+                            <div className="subheading color-onsurfacelow">{description}</div>
+                          </a>
+                        }
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                render={
+                  <a href="#" onClick={(event) => event.preventDefault()}>
+                    Shows
+                  </a>
+                }
+              />
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                render={
+                  <a href="#" onClick={(event) => event.preventDefault()}>
+                    Dining
+                  </a>
+                }
+              />
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </div>
+    </MosaicCard>
+  );
+}
+
+// ─── Park map and status key ────────────────────────────
+
+/** Zone tiles use the fixed colors, which stay the same in light and dark mode. */
+const MAP_ZONES = [
+  {
+    name: "Skyline Plaza",
+    note: "Coasters and the tower",
+    fixed: "bg-primaryfixed color-onprimaryfixed",
+    variant: "color-onprimaryfixedvariant",
+    dim: "bg-primaryfixeddim",
+    onFixed: "color-onprimaryfixed",
+  },
+  {
+    name: "Adventure Bay",
+    note: "Water rides",
+    fixed: "bg-secondaryfixed color-onsecondaryfixed",
+    variant: "color-onsecondaryfixedvariant",
+    dim: "bg-secondaryfixeddim",
+    onFixed: "color-onsecondaryfixed",
+  },
+  {
+    name: "Kids' Cove",
+    note: "Gentle rides",
+    fixed: "bg-tertiaryfixed color-ontertiaryfixed",
+    variant: "color-ontertiaryfixedvariant",
+    dim: "bg-tertiaryfixeddim",
+    onFixed: "color-ontertiaryfixed",
+  },
+];
+
+/** The status key: one chip for each solid color role. */
+const STATUS_KEY = [
+  ["Open", "bg-success color-onsuccess"],
+  ["Closed", "bg-error color-onerror"],
+  ["Delayed", "bg-warning color-onwarning"],
+  ["Show time", "bg-info color-oninfo"],
+  ["Group event", "bg-secondary color-onsecondary"],
+  ["VIP", "bg-tertiary color-ontertiary"],
+  ["Free", "bg-primary color-onprimary"],
+];
+
+function MapLegendCard() {
+  return (
+    <MosaicCard title="Park map" description="Right-click a zone for quick actions.">
+      <ContextMenu>
+        <ContextMenuTrigger className="block w-full mb-md">
+          <div className="flex-v gap-xs w-full rounded-xs p-xs bg-surfacedim">
+            {MAP_ZONES.map((zone) => (
+              <div key={zone.name} className={`rounded-xs p-sm ${zone.fixed}`}>
+                <div className="callout font-500">{zone.name}</div>
+                <div className={`caption ${zone.variant}`}>{zone.note}</div>
+                {/* After dark, the lights switch to the dim tone */}
+                <div className={`rounded-2xs mt-xs px-xs ${zone.dim} ${zone.onFixed}`}>
+                  <span className="caption">After dark</span>
+                </div>
+              </div>
+            ))}
+            {/* A closed ride: the scrim dims the tile under its text */}
+            <div className="relative z-0 overflow-hidden rounded-xs p-sm bg-surfacebright border border-color-outline">
+              <div className="scrim" />
+              <div className="callout font-500 color-onsurface">Skyfall Tower</div>
+              <div className="caption color-onsurfacevariant">Closed for inspection</div>
+            </div>
+          </div>
+        </ContextMenuTrigger>
+        <ContextMenuPortal>
+          <ContextMenuPositioner>
+            <ContextMenuPopup>
+              <ContextMenuItem>Mark as crowded</ContextMenuItem>
+              <ContextMenuItem>Send a staff member</ContextMenuItem>
+              <ContextMenuSeparator />
+              <ContextMenuItem>Close this zone</ContextMenuItem>
+            </ContextMenuPopup>
+          </ContextMenuPositioner>
+        </ContextMenuPortal>
+      </ContextMenu>
+
+      <div className="subheading-bold color-onsurfacelowest mb-sm">Status key</div>
+      <div className="flex items-center gap-xs flex-wrap mb-md">
+        {STATUS_KEY.map(([label, classes]) => (
+          <span key={label} className={`caption rounded-2xs px-xs ${classes}`}>
+            {label}
+          </span>
+        ))}
+        <span className="caption rounded-2xs px-xs bg-surfacevariant color-onsurfacevariant">Unknown</span>
+        <span className="rounded-2xs px-xs bg-shadow">
+          <span className="caption color-inverseonsurface">Shaded seating</span>
+        </span>
+      </div>
+      <p className="caption color-onsurfacelow">Colors in the key match the ride and staff cards.</p>
+    </MosaicCard>
+  );
+}
+
+// ─── Safety ─────────────────────────────────────────────
+
+function SafetyCard() {
+  return (
+    <MosaicCard
+      title="Safety and alerts"
+      description="Rules and plans every team lead should know."
+      action={
+        <Popover>
+          <PopoverTrigger aria-label="Show open alerts">
+            <Icon name="bell-ring" />
+          </PopoverTrigger>
+          <PopoverPortal>
+            <PopoverPositioner sideOffset={8}>
+              <PopoverPopup>
+                <PopoverArrow />
+                <PopoverTitle>2 open alerts</PopoverTitle>
+                <PopoverDescription>Storm watch in the west and one closed ride.</PopoverDescription>
+              </PopoverPopup>
+            </PopoverPositioner>
+          </PopoverPortal>
+        </Popover>
+      }
+    >
+      <PreviewCard>
+        <p className="body mb-md">
+          Riders on{" "}
+          <PreviewCardTrigger href="#" onClick={(event) => event.preventDefault()} className="font-600">
+            Thunder Loop
+          </PreviewCardTrigger>{" "}
+          must be at least 48 inches tall and keep loose items in a locker.
+        </p>
+        <PreviewCardPortal>
+          <PreviewCardPositioner sideOffset={8}>
+            <PreviewCardPopup>
+              <div data-slot="popup-content">
+                <p className="callout font-500 mb-xs">Thunder Loop</p>
+                <p className="subheading color-onsurfacelow">
+                  A launched coaster with three inversions. Current wait: 45 minutes.
+                </p>
+              </div>
+            </PreviewCardPopup>
+          </PreviewCardPositioner>
+        </PreviewCardPortal>
+      </PreviewCard>
+      <Dialog>
+        <DialogTrigger>Open the evacuation plan</DialogTrigger>
+        <DialogPortal>
+          <DialogBackdrop />
+          <DialogPopup>
+            <DialogTitle>Evacuation plan</DialogTitle>
+            <DialogDescription>
+              Stop every ride, announce the exits on the PA system, and meet at the main gate. Team leads carry the
+              radios.
+            </DialogDescription>
+            <div className="flex items-center w-full justify-end">
+              <DialogClose>Got it</DialogClose>
+            </div>
+          </DialogPopup>
+        </DialogPortal>
+      </Dialog>
+    </MosaicCard>
+  );
+}
+
 /**
  * A showcase of LiftKit components arranged as an amusement park operations dashboard: live ride status, crowding,
  * weather, staffing, maintenance, and guest requests. Cards flow into balanced columns that collapse as the space
@@ -856,6 +1431,7 @@ export function ComponentMosaicV2() {
   return (
     <div className="w-full">
       <ParkHeader />
+      <ParkBanner />
       <div className="mosaic-v2">
         <TodayCard />
         <CommandCard />
@@ -869,6 +1445,11 @@ export function ComponentMosaicV2() {
         <GuestRequestsCard />
         <PromoCard />
         <GuestFaqCard />
+        <PlanVisitCard />
+        <MapLegendCard />
+        <ControlRoomCard />
+        <AnnouncementsCard />
+        <SafetyCard />
       </div>
     </div>
   );
