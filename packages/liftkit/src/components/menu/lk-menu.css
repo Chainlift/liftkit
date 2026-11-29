@@ -90,11 +90,12 @@
 }
 
 :where([data-slot="menu-arrow"]) {
-  /* The arrow artwork is 20 wide and 8 tall, ending on the popup's edge (its bottom border and fill are drawn past
-     that edge, over the popup's own border). So it's 0.4 as tall as it is wide, and it sits exactly its height out
-     from the edge; rotated to the left or right, its box also shifts by half the difference of its width and height. */
+  /* The arrow's box is the part that sticks out: 20 wide and 6 tall in the SVG's units, ending on the popup's edge
+     (its outline and base fill are drawn past that edge, over the popup's own border). So it's 0.3 as tall as it is
+     wide, and it sits exactly its height out from the edge; rotated to the left or right, its box also shifts by half
+     the difference of its width and height. */
   --arrow-width: var(--lk-base-lg);
-  --arrow-height: calc(var(--arrow-width) * 0.4);
+  --arrow-height: calc(var(--arrow-width) * 0.3);
   --arrow-offset-sideways: calc((var(--arrow-width) + var(--arrow-height)) / 2);
 
   display: flex;
