@@ -144,22 +144,6 @@
   }
 }
 
-@media (prefers-color-scheme: light) {
-  :where(.Popup) {
-    outline: 1px solid var(--lk-outlinevariant);
-    box-shadow:
-      0 10px 15px -3px var(--lk-outlinevariant),
-      0 4px 6px -4px var(--lk-outlinevariant);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .Popup {
-    outline: 1px solid var(--lk-outlinevariant);
-    outline-offset: -1px;
-  }
-}
-
 [data-slot="navigation-menu-content"] {
   box-sizing: border-box;
   transition:
@@ -241,46 +225,5 @@
   }
 
   @media (min-width: 425px) {
-  }
-}
-
-.Arrow {
-  display: flex;
-  transition: left calc(var(--duration)) var(--easing);
-
-  &[data-side="top"] {
-    bottom: -8px;
-    rotate: 180deg;
-  }
-
-  &[data-side="bottom"] {
-    top: -8px;
-    rotate: 0deg;
-  }
-
-  &[data-side="left"] {
-    right: -13px;
-    rotate: 90deg;
-  }
-
-  &[data-side="right"] {
-    left: -13px;
-    rotate: -90deg;
-  }
-}
-
-.ArrowFill {
-  fill: canvas;
-}
-
-.ArrowOuterStroke {
-  @media (prefers-color-scheme: light) {
-    fill: var(--lk-outlinevariant);
-  }
-}
-
-.ArrowInnerStroke {
-  @media (prefers-color-scheme: dark) {
-    fill: var(--lk-outlinevariant);
   }
 }
