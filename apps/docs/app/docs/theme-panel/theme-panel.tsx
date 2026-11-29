@@ -251,6 +251,7 @@ export function ThemePanel() {
                 ? screen.title
                 : "Theme builder"
         }
+        subtitle={!screen ? "Customize and download your theme." : undefined}
         leading={
           screen && (
             <IconButton
