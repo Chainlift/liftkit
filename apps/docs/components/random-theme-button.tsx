@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "liftkit";
+import { Button, IconButton } from "liftkit";
 import { PRESETS } from "@/app/docs/theme-panel/presets";
 import { useTheme } from "@/app/docs/theme-panel/theme-context";
 
@@ -11,10 +11,12 @@ import { useTheme } from "@/app/docs/theme-panel/theme-context";
 export function RandomThemeButton() {
   const { state, dispatch } = useTheme();
   return (
-    <Button
+    <IconButton
       variant="outline"
-      startIcon="dices"
-      label="Random theme"
+      fontClass="body"
+      showTooltip
+      tooltipContent="Random theme"
+      iconName="dices"
       onClick={() => {
         const others = PRESETS.filter((preset) => preset.id !== state.activePresetId);
         const pool = others.length > 0 ? others : PRESETS;

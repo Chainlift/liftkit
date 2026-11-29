@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   color: var(--lk-onsurface);
+  width: auto;
 }
 
 :where([data-slot="collapsible-trigger-icon"]) {
@@ -13,27 +14,27 @@
 :where([data-slot="collapsible-trigger"]) {
   display: flex;
   align-items: center;
-  gap: var(--lk-base-sm);
   margin: 0;
   border: 0;
   outline: 0;
   border-radius: var(--lk-base-xs);
-  background-color: var(--lk-surfacecontainerhigh);
-  color: var(--lk-onsurface);
+  color: inherit;
+  background-color: transparent;
   font-family: inherit;
+  transition: color 0.2s ease;
 
   @media (hover: hover) {
     &:hover {
-      background-color: var(--lk-surfacecontainerhighest);
+      color: var(--lk-primary);
     }
   }
 
   &:active {
-    background-color: var(--lk-surfacecontainerhighest);
+        color: var(--lk-primary);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
   }
 
   &[data-panel-open] [data-slot="collapsible-trigger-icon"] {
@@ -45,6 +46,7 @@
   display: block;
   height: var(--collapsible-panel-height);
   flex-direction: column;
+  background: red;
   justify-content: end;
   overflow: hidden;
   transition: all 150ms ease-out;

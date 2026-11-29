@@ -1,7 +1,6 @@
 :where([data-slot="field"]) {
   display: flex;
   flex-direction: column;
-  align-items: start;
   width: 100%;
   max-width: 100%;
 }
@@ -11,7 +10,6 @@
   line-height: var(--lk-label-line-height);
   letter-spacing: var(--lk-label-letter-spacing);
   font-weight: 500;
-  color: var(--lk-error);
   margin-bottom: var(--lk-base-sm);
 }
 
@@ -32,7 +30,7 @@
   color: var(--lk-onsurface);
 
   &:focus {
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
     outline-offset: -1px;
   }
 }

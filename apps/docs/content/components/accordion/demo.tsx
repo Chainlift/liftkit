@@ -9,13 +9,13 @@ export default function AccordionDemo(knobs: ComponentProps<typeof Accordion>) {
       <AccordionItem>
         <AccordionTrigger>
           <GoldenBox scaleFactor="body" opticalCorrection="all">
-            <span className="body font-500">What is Base UI?</span>
+            <span className="body font-500">What is LiftKit?</span>
           </GoldenBox>
           <StateLayer />
         </AccordionTrigger>
         <AccordionContent>
           <GoldenBox scaleFactor="body" noPadding="top">
-            Base UI is a library of high-quality unstyled React components for design systems and web apps.
+          LiftKit is a highly-customizable design system built on Base UI.
           </GoldenBox>
         </AccordionContent>
       </AccordionItem>
@@ -29,7 +29,7 @@ export default function AccordionDemo(knobs: ComponentProps<typeof Accordion>) {
         </AccordionTrigger>
         <AccordionContent>
           <GoldenBox scaleFactor="body" noPadding="top">
-            Head to the "Quick start" guide in the docs. If you've used unstyled libraries before, you'll feel at home.
+            Head to the "Quick start" guide in the docs. 
           </GoldenBox>
         </AccordionContent>
       </AccordionItem>
@@ -43,7 +43,7 @@ export default function AccordionDemo(knobs: ComponentProps<typeof Accordion>) {
         </AccordionTrigger>
         <AccordionContent>
           <GoldenBox scaleFactor="body" noPadding="top">
-            Of course! Base UI is free and open source.
+            By all accounts, it's probably not a good idea. But yes, you can.
           </GoldenBox>
         </AccordionContent>
       </AccordionItem>

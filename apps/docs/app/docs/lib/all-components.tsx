@@ -14,7 +14,7 @@ export function AllComponents() {
       {Object.entries(componentDocs).map(([slug, { meta, Demo }]) => (
         <div
           key={slug}
-          className="display-grid items-center gap-md py-md border-b border-color-outlinevariant"
+          className="display-grid items-center gap-md py-2xl border-b border-color-outlinevariant"
           style={{ gridTemplateColumns: ROW_COLUMNS }}
         >
           <h3 className="callout-bold">{meta.title}</h3>

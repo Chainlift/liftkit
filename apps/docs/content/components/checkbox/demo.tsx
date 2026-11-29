@@ -3,7 +3,7 @@ import { Checkbox, CheckboxIndicator } from "liftkit";
 
 export default function CheckboxDemo() {
   return (
-    <label className="flex items-center gap-2xs">
+    <label className="flex items-center">
       <Checkbox defaultChecked>
         <CheckboxIndicator>
           <CheckIcon />

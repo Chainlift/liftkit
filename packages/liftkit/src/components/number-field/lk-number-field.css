@@ -47,7 +47,7 @@
 
   &:focus {
     z-index: 1;
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
     outline-offset: -1px;
   }
 }

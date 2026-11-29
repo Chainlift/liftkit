@@ -56,7 +56,7 @@
       position: absolute;
       inset: var(--lk-base-xs) 0;
       border-radius: var(--lk-base-xs);
-      outline: 2px solid var(--lk-info);
+      outline: 2px solid var(--lk-tertiary);
       outline-offset: -1px;
     }
   }
@@ -117,7 +117,7 @@
   outline: 0;
 
   &:focus-visible {
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
     outline-offset: -1px;
     border-radius: var(--lk-base-xs);
   }

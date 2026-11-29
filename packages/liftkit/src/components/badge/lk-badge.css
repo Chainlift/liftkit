@@ -7,15 +7,14 @@
   align-items: center;
   vertical-align: middle;
   padding-block: var(--lk-base-2xs);
-  padding-inline: var(--lk-base-sm);
+  padding-inline: var(--lk-base-xs);
   background: var(--lk-badge-bg);
   color: var(--lk-badge-fg);
   line-height: var(--lk-halfstep);
 
   /* A transparent border keeps fill and outline badges the same height. Borders don't follow the scale factor. */
   border: 1px solid var(--lk-badge-border);
-  border-radius: 100em;
-
+  border-radius: var(--lk-base-xs);
   &[data-lk-badge-variant="outline"] {
     --lk-badge-bg: transparent;
     --lk-badge-fg: var(--lk-color-token);
@@ -25,7 +24,7 @@
 
 :where([data-lk-component="badge"]) {
   /* These can be overridden. A font class sets its own size and weight. */
-  font-size: 1em;
+
   font-weight: var(--lk-label-font-weight);
   font-family: inherit;
   white-space: nowrap;

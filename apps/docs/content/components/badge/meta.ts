@@ -17,7 +17,7 @@ const meta: ComponentDocMeta = {
     color: {
       kind: "select",
       label: "Color",
-      default: "primary",
+      default: "primarycontainer",
       options: [
         { label: "Primary", value: "primary" },
         { label: "Primary Container", value: "primarycontainer" },
@@ -49,7 +49,7 @@ const meta: ComponentDocMeta = {
     fontClass: {
       kind: "select",
       label: "Font Class",
-      default: "",
+      default: "caption-bold",
       options: [
         { label: "None", value: "" },
         { label: "Display 1", value: "display1" },

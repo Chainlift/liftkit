@@ -46,7 +46,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
     outline-offset: -1px;
   }
 }
@@ -60,8 +60,6 @@
   width: calc(var(--lk-base-5xl) * var(--lk-wholestep));
   max-width: calc(100vw - var(--lk-base-3xl));
   margin-top: calc(var(--lk-base-lg) * -1);
-  padding: var(--lk-base-lg);
-  padding-top: var(--lk-base-md);
   border-radius: var(--lk-base-sm);
   outline: 1px solid var(--lk-outlinevariant);
   background-color: var(--lk-surfacecontainerlow);

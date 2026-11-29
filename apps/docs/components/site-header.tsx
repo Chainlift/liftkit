@@ -7,6 +7,8 @@ import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
 import { NavbarSlogan } from "@/components/random-slogan";
 import {
+  Badge,
+  Separator,
   IconButton,
   NavigationMenu,
   NavigationMenuItem,
@@ -23,11 +25,6 @@ const SOCIALS: {
     label: "LiftKit on GitHub",
     href: "https://github.com/Chainlift/liftkit",
     iconName: "github",
-  },
-  {
-    label: "Garrett Mack on LinkedIn",
-    href: "https://www.linkedin.com/in/garrettmack/",
-    iconName: "linkedin",
   },
 ];
 
@@ -53,57 +50,57 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
 
   return (
     // A grid (links, slogan, actions): the slogan takes the middle and the actions sit at the right edge
-    <div
-      className="p-md display-grid items-center gap-md"
-      style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
-    >
-      <NavigationMenu>
-        <NavigationMenuList className="gap-sm">
-          <NavigationMenuItem>
-            <NavigationMenuLink
-              aria-label="LiftKit home"
-              className="flex items-center color-onsurface"
-              render={<NextLink href="/" />}
-            >
-              <LiftKitLogo className="h-md" />
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-          {PAGES.map(({ label, href, isActive }) => (
-            <NavigationMenuItem key={href}>
-              <NavigationMenuLink
-                active={isActive(pathname)}
-                render={<NextLink href={href} />}
-              >
-                {label}
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          ))}
-        </NavigationMenuList>
-      </NavigationMenu>
-      {/* The home page shows the slogan large, so only the other pages put it here */}
-      <div className="text-align-center" style={{ minWidth: 0 }}>
-        {pathname !== "/" && <NavbarSlogan />}
-      </div>
+    <div>
       <div
-        className="flex-h items-center gap-xs"
-        style={{ justifySelf: "end" }}
+        className="p-xs display-grid items-center gap-md "
+        style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
       >
-        {children}
-        <RandomThemeButton />
-        <ColorModeSwitch />
-        {SOCIALS.map(({ label, href, iconName }) => (
+        <div>
+          <NavigationMenu>
+            <NavigationMenuList className="gap-sm justify-between">
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  aria-label="LiftKit home"
+                  className="flex flex-col gap-xs color-onsurface"
+                  render={<NextLink href="/" />}
+                >
+                  <div className="flex items-center gap-md color-onsurface">
+                    <LiftKitLogo className="h-md" />
+                    <Badge color="surfacevariant" startIcon="rocket">
+                      v2.0.0.0-alpha
+                    </Badge>
+                  </div>
+                  <div className="" style={{ minWidth: 0 }}>
+                    {pathname !== "/" && <NavbarSlogan />}
+                  </div>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              {PAGES.map(({ label, href, isActive }) => (
+                <NavigationMenuItem key={href}>
+                  <NavigationMenuLink active={isActive(pathname)} render={<NextLink href={href} />}>
+                    {label}
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
+
+        <div className="flex-h items-center gap-sm" style={{ justifySelf: "end" }}>
+          {children}
+          <RandomThemeButton />
+          <ColorModeSwitch />
+
           <IconButton
-            key={href}
-            variant="text"
-            iconName={iconName}
-            style={
-              { "--lk-btn-fg": "var(--lk-onsurface)" } as React.CSSProperties
-            }
-            aria-label={label}
+            iconName="github"
+            render={<a href="https://github.com/Chainlift/liftkit" />}
             nativeButton={false}
-            render={<a href={href} target="_blank" rel="noopener noreferrer" />}
+            showTooltip
+            tooltipContent="GitHub"
+            aria-label={"GitHub"}
           />
-        ))}
+        </div>
       </div>
     </div>
   );

@@ -16,7 +16,7 @@
   color: var(--lk-onsurface);
 
   &:focus {
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
     outline-offset: -1px;
   }
 }

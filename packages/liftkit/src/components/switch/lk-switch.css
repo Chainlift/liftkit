@@ -54,7 +54,7 @@
       inset: 0;
       position: absolute;
       border-radius: inherit;
-      outline: 2px solid var(--lk-info);
+      outline: 2px solid var(--lk-tertiary);
       outline-offset: 2px;
     }
   }

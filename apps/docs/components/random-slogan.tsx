@@ -98,7 +98,7 @@ export function NavbarSlogan() {
 
   return (
     <span
-      className="display-block subheading-bold color-onsurfacelow nowrap"
+      className="display-block caption color-onsurfacelow nowrap"
       title={slogan ?? undefined}
       style={slogan === null ? { visibility: "hidden" } : undefined}
     >

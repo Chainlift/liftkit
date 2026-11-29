@@ -61,7 +61,7 @@
   box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-block: var(--lk-base-sm);
+  padding-block: var(--lk-base-2xs);
   scroll-padding-block: var(--lk-base-sm);
   outline: 0;
   max-height: min(var(--lk-base-5xl), var(--available-height));

@@ -5,18 +5,16 @@ import { Icon } from "liftkit";
 export default function CollapsibleDemo() {
   return (
     <Collapsible>
-      <CollapsibleTrigger nativeButton={false} render={<GoldenBox scaleFactor="body" opticalCorrection="all" />}>
+      <CollapsibleTrigger nativeButton={false}>
         <CollapsibleIcon />
-        <div className="body">Recovery Keys</div>
+        <div className="body ml-xs">Recovery Keys</div>
       </CollapsibleTrigger>
       <CollapsiblePanel>
-        <GoldenBox opticalCorrection="y" scaleFactor="body">
-          <div className="body">
-            <div>alien-bean-pasta</div>
-            <div>wild-irish-burrito</div>
-            <div>horse-battery-staple</div>
-          </div>
-        </GoldenBox>
+        <div className="body">
+          <div>alien-bean-pasta</div>
+          <div>wild-irish-burrito</div>
+          <div>horse-battery-staple</div>
+        </div>
       </CollapsiblePanel>
     </Collapsible>
   );

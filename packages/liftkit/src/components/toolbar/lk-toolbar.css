@@ -49,7 +49,7 @@
 
   &:focus-visible {
     background-color: transparent;
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
     outline-offset: -1px;
   }
 
@@ -118,7 +118,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--lk-info);
+      outline: 2px solid var(--lk-tertiary);
       outline-offset: -1px;
     }
   }
@@ -141,7 +141,7 @@
   margin-inline: auto 0.875rem;
 
   &:focus-visible {
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
     outline-offset: -2px;
     border-radius: var(--radius-sm);
   }

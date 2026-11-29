@@ -194,7 +194,7 @@ function MosaicCard({
   children: ReactNode;
 }) {
   return (
-    <Card className="shadow-xs bg-surfacecontainer" scaleFactor="heading" color={color}>
+    <Card className="shadow-xs bg-surfacecontainer" scaleFactor="heading" color={color} opticalCorrection="top">
       {title && (
         <div className="flex items-start justify-between gap-md mb-md">
           <div>
@@ -345,15 +345,9 @@ function ParkHeader() {
             if (next[0]) setRange(next[0]);
           }}
         >
-          <Toggle value="today">
-            Today
-          </Toggle>
-          <Toggle value="week">
-            Week
-          </Toggle>
-          <Toggle value="season">
-            Season
-          </Toggle>
+          <Toggle value="today">Today</Toggle>
+          <Toggle value="week">Week</Toggle>
+          <Toggle value="season">Season</Toggle>
         </ToggleGroup>
         <ToastProvider>
           <AnnounceButton />
@@ -737,7 +731,7 @@ function MaintenanceCard() {
         className="flex flex-col gap-sm"
       >
         {TASKS.map(([id, label]) => (
-          <label key={id} className="flex items-center gap-sm callout">
+          <label key={id} className="flex items-center gap-sm">
             <Checkbox name="task" value={id}>
               <Check />
             </Checkbox>
@@ -989,7 +983,7 @@ function PlanVisitCard() {
         }}
       >
         <Fieldset>
-          <FieldsetLegend className="subheading-bold mb-sm">Party details</FieldsetLegend>
+          <FieldsetLegend >Party details</FieldsetLegend>
           <div className="flex-v gap-md mb-lg">
             <Autocomplete items={ATTRACTIONS}>
               <Field>

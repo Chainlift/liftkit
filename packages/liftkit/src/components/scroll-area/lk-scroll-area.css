@@ -9,7 +9,7 @@
   height: 100%;
 
   &:focus-visible {
-    outline: 2px solid var(--lk-info);
+    outline: 2px solid var(--lk-tertiary);
   }
 }
 

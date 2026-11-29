@@ -57,7 +57,7 @@ export function Badge({
   color = "primary",
   startIcon,
   endIcon,
-  fontClass,
+  fontClass = "caption",
   className,
   children,
   ...props
