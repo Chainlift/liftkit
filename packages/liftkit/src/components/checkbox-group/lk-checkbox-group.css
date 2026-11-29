@@ -3,12 +3,6 @@
 }
 
 
-:where(.Item) {
-  display: flex;
-  align-items: center;
-  gap: var(--lk-base-sm);
-}
-
 :where(label:has([data-slot="checkbox"])) {
   display: flex;
   align-items: center;
