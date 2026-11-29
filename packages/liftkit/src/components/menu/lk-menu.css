@@ -78,9 +78,7 @@
 
   @media (prefers-color-scheme: light) {
     outline: 1px solid var(--lk-outlinevariant);
-    box-shadow:
-      0 10px 15px -3px var(--lk-outlinevariant),
-      0 4px 6px -4px var(--lk-outlinevariant);
+    box-shadow: var(--lk-shadow-md);
   }
 
   @media (prefers-color-scheme: dark) {
