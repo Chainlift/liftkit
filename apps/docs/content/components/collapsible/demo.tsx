@@ -5,7 +5,7 @@ import { Icon } from "liftkit";
 export default function CollapsibleDemo() {
   return (
     <Collapsible>
-      <CollapsibleTrigger nativeButton={false}>
+      <CollapsibleTrigger>
         <CollapsibleIcon />
         <div className="body ml-xs">Recovery Keys</div>
       </CollapsibleTrigger>
