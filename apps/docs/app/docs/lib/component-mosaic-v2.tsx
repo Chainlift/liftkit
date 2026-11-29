@@ -343,13 +343,13 @@ function ParkHeader() {
             if (next[0]) setRange(next[0]);
           }}
         >
-          <Toggle value="today" className="w-max px-sm">
+          <Toggle value="today">
             Today
           </Toggle>
-          <Toggle value="week" className="w-max px-sm">
+          <Toggle value="week">
             Week
           </Toggle>
-          <Toggle value="season" className="w-max px-sm">
+          <Toggle value="season">
             Season
           </Toggle>
         </ToggleGroup>

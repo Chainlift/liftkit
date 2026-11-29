@@ -3,15 +3,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--lk-base-lg) * var(--lk-halfstep));
+  /* A square for a single icon; a label makes it wider */
+  min-width: calc(var(--lk-base-lg) * var(--lk-halfstep));
   height: calc(var(--lk-base-lg) * var(--lk-halfstep));
-  padding: 0;
+  padding: 0 var(--lk-base-sm);
+  white-space: nowrap;
   margin: 0;
   outline: 0;
   border: 0;
   border-radius: var(--lk-base-xs);
   background-color: transparent;
-  color: var(--color-gray-600);
+  color: var(--lk-onsurfacevariant);
   user-select: none;
   transition: background-color 0.2s ease;
   cursor: pointer;
