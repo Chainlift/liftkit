@@ -6,7 +6,6 @@
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
-  gap: var(--lk-base-2xs);
   padding-block: var(--lk-base-2xs);
   padding-inline: var(--lk-base-sm);
   background: var(--lk-badge-bg);
@@ -44,4 +43,13 @@
 
 [data-lk-component="badge"] [data-lk-icon-position] {
   flex: none;
+}
+
+/* The space between an icon and the label is a margin on the label (the text element), so it is relative to the text size */
+[data-lk-component="badge"] [data-lk-icon-position="start"] + [data-lk-badge-child="badge-text"] {
+  margin-inline-start: var(--lk-base-2xs);
+}
+
+[data-lk-component="badge"] [data-lk-badge-child="badge-text"]:has(+ [data-lk-icon-position="end"]) {
+  margin-inline-end: var(--lk-base-2xs);
 }
