@@ -4,9 +4,11 @@ import { cn } from "../../lib/cn";
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import "./lk-autocomplete.css";
 
-function Autocomplete({ ...props }: React.ComponentPropsWithoutRef<typeof AutocompletePrimitive.Root>) {
-  return <AutocompletePrimitive.Root data-slot="autocomplete" {...props} />;
-}
+// Typed as Base UI's Root, which is generic over the item type and has a flat and a grouped overload. A wrapper written
+// out by hand would collapse the item type to unknown.
+const Autocomplete = ((props: React.ComponentProps<typeof AutocompletePrimitive.Root>) => (
+  <AutocompletePrimitive.Root data-slot="autocomplete" {...props} />
+)) as typeof AutocompletePrimitive.Root;
 
 function AutocompleteInput({ className, ...props }: AutocompletePrimitive.Input.Props) {
   return <AutocompletePrimitive.Input data-slot="autocomplete-input" className={cn(className)} {...props} />;

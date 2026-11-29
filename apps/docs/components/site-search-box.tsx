@@ -21,7 +21,7 @@ const SEARCH_WIDTH = { width: "14rem" };
 export function SiteSearchBox({ pages }: { pages: SearchPage[] }) {
   return (
     <div style={SEARCH_WIDTH}>
-      <Autocomplete items={pages} itemToStringValue={(page) => (page as SearchPage).title}>
+      <Autocomplete items={pages} itemToStringValue={(page) => page.title}>
         <AutocompleteInput aria-label="Search pages" placeholder="Search pages" style={{ marginTop: 0 }} />
         <AutocompletePortal>
           <AutocompletePositioner sideOffset={4} align="end">
