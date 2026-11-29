@@ -1,0 +1,47 @@
+[data-lk-component="badge"] {
+  --lk-badge-bg: var(--lk-color-token);
+  --lk-badge-fg: var(--lk-color-ontoken);
+  --lk-badge-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: var(--lk-base-2xs);
+  padding-block: var(--lk-base-2xs);
+  padding-inline: var(--lk-base-sm);
+  background: var(--lk-badge-bg);
+  color: var(--lk-badge-fg);
+  line-height: var(--lk-halfstep);
+
+  /* A transparent border keeps fill and outline badges the same height. Borders don't follow the scale factor. */
+  border: 1px solid var(--lk-badge-border);
+  border-radius: 100em;
+
+  &[data-lk-badge-variant="outline"] {
+    --lk-badge-bg: transparent;
+    --lk-badge-fg: var(--lk-color-token);
+    --lk-badge-border: var(--lk-color-token);
+  }
+}
+
+:where([data-lk-component="badge"]) {
+  /* These can be overridden. A font class sets its own size and weight. */
+  font-size: 1em;
+  font-weight: var(--lk-label-font-weight);
+  font-family: inherit;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* The label shortens with an ellipsis when the badge is too narrow. Icons keep their size. */
+[data-lk-component="badge"] [data-lk-badge-child="badge-text"] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lk-component="badge"] [data-lk-icon-position] {
+  flex: none;
+}

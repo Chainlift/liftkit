@@ -96,6 +96,7 @@ import {
   AutocompletePopup,
   AutocompletePortal,
   AutocompletePositioner,
+  Badge,
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
@@ -1294,14 +1295,14 @@ const MAP_ZONES = [
 ];
 
 /** The status key: one chip for each solid color role. */
-const STATUS_KEY = [
-  ["Open", "bg-success color-onsuccess"],
-  ["Closed", "bg-error color-onerror"],
-  ["Delayed", "bg-warning color-onwarning"],
-  ["Show time", "bg-info color-oninfo"],
-  ["Group event", "bg-secondary color-onsecondary"],
-  ["VIP", "bg-tertiary color-ontertiary"],
-  ["Free", "bg-primary color-onprimary"],
+const STATUS_KEY: [string, LkColorWithOnToken][] = [
+  ["Open", "success"],
+  ["Closed", "error"],
+  ["Delayed", "warning"],
+  ["Show time", "info"],
+  ["Group event", "secondary"],
+  ["VIP", "tertiary"],
+  ["Free", "primary"],
 ];
 
 function MapLegendCard() {
@@ -1342,12 +1343,10 @@ function MapLegendCard() {
 
       <div className="subheading-bold color-onsurfacelowest mb-sm">Status key</div>
       <div className="flex items-center gap-xs flex-wrap mb-md">
-        {STATUS_KEY.map(([label, classes]) => (
-          <span key={label} className={`caption rounded-2xs px-xs ${classes}`}>
-            {label}
-          </span>
+        {STATUS_KEY.map(([label, color]) => (
+          <Badge key={label} fontClass="caption" color={color} label={label} />
         ))}
-        <span className="caption rounded-2xs px-xs bg-surfacevariant color-onsurfacevariant">Unknown</span>
+        <Badge fontClass="caption" color="surfacevariant" label="Unknown" />
         <span className="rounded-2xs px-xs bg-shadow">
           <span className="caption color-inverseonsurface">Shaded seating</span>
         </span>

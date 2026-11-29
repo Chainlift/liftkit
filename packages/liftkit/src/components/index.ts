@@ -2,6 +2,7 @@ export * from "./accordion/accordion";
 export * from "./alert-dialog/alert-dialog";
 export * from "./autocomplete/autocomplete";
 export * from "./avatar/avatar";
+export * from "./badge/badge";
 export * from "./button";
 export * from "./card/card";
 export * from "./checkbox/checkbox";

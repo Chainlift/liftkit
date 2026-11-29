@@ -5,3 +5,5 @@ Best practices for AI agents building with LiftKit.
 ## Rules
 
 - Don't assign raw values for font weight. Use a token from `liftkit-core.css` instead (for example `var(--lk-body-bold-font-weight)`).
+- Don't pass utility classes (`flex`, `p-md`, `rounded-xs`, and so on) to a component's own markup inside its definition. Expose a prop instead. A new prop with a default value is fine, but never default it to a font class: a `fontClass` prop has no default, and the component inherits the surrounding size.
+- A component with no Base UI equivalent starts with a comment at the top of its `.tsx` file saying it is a LiftKit component, not a Base UI one. Keep it in the same folder layout as every other component (no special directory). The exception is a component Base UI does offer that LiftKit adapts: that one is a Base UI component.

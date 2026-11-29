@@ -9,6 +9,8 @@ import autocompleteMeta from "./autocomplete/meta";
 import AutocompleteDemo from "./autocomplete/demo";
 import avatarMeta from "./avatar/meta";
 import AvatarDemo from "./avatar/demo";
+import badgeMeta from "./badge/meta";
+import BadgeDemo from "./badge/demo";
 import buttonMeta from "./button/meta";
 import ButtonDemo from "./button/demo";
 import checkboxMeta from "./checkbox/meta";
@@ -98,6 +100,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   "alert-dialog": { meta: alertDialogMeta, Demo: AlertDialogDemo },
   autocomplete: { meta: autocompleteMeta, Demo: AutocompleteDemo },
   avatar: { meta: avatarMeta, Demo: AvatarDemo },
+  badge: { meta: badgeMeta, Demo: BadgeDemo },
   button: { meta: buttonMeta, Demo: ButtonDemo },
   checkbox: { meta: checkboxMeta, Demo: CheckboxDemo },
   "checkbox-group": { meta: checkboxGroupMeta, Demo: CheckboxGroupDemo },
