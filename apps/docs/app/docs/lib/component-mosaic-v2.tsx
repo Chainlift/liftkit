@@ -1322,7 +1322,7 @@ function MapLegendCard() {
               </div>
             ))}
             {/* A closed ride: the scrim dims the tile under its text */}
-            <div className="relative z-0 overflow-hidden rounded-xs p-sm bg-surfacebright border border-color-outline">
+            <div className="relative isolate overflow-hidden rounded-xs p-sm bg-surfacebright border border-color-outline">
               <div className="scrim" />
               <div className="callout font-500 color-onsurface">Skyfall Tower</div>
               <div className="caption color-onsurfacevariant">Closed for inspection</div>

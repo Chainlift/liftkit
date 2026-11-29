@@ -19,6 +19,11 @@
   bottom: 0;
 }
 
+/* Starts a stacking context, so a child with a negative z-index (like .scrim) stays inside this element */
+.isolate {
+  isolation: isolate;
+}
+
 .top-0 {
   top: 0;
 }
