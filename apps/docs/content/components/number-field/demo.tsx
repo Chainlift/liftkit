@@ -3,16 +3,17 @@ import {
   Field,
   FieldLabel,
   NumberField,
+  type NumberFieldProps,
   NumberFieldGroup,
   NumberFieldInput,
   NumberFieldIncrement,
   NumberFieldDecrement,
 } from "liftkit";
-export default function NumberFieldDemo() {
+export default function NumberFieldDemo(knobs: NumberFieldProps) {
   return (
     <Field>
       <FieldLabel>Amount</FieldLabel>
-      <NumberField defaultValue={100}>
+      <NumberField defaultValue={100} {...knobs}>
         <NumberFieldGroup>
           <NumberFieldDecrement>
             <MinusIcon />

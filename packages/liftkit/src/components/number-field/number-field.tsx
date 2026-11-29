@@ -2,10 +2,19 @@
 
 import { cn } from "../../lib/cn";
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
+import type { InputProps } from "../input/input";
 import "./lk-number-field.css";
 
-function NumberField({ className, ...props }: NumberFieldPrimitive.Root.Props) {
-  return <NumberFieldPrimitive.Root data-slot="number-field" className={cn(className)} {...props} />;
+export type NumberFieldProps = NumberFieldPrimitive.Root.Props & {
+  /**
+   * Sizes the field proportionally: text, padding, and corners all scale from this font class.
+   * Defaults to the size of the surrounding text.
+   */
+  fontClass?: InputProps["fontClass"];
+};
+
+function NumberField({ className, fontClass, ...props }: NumberFieldProps) {
+  return <NumberFieldPrimitive.Root data-slot="number-field" className={cn(fontClass, className)} {...props} />;
 }
 
 function NumberFieldScrubArea({ className, ...props }: NumberFieldPrimitive.ScrubArea.Props) {
