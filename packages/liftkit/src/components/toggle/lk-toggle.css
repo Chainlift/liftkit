@@ -1,12 +1,3 @@
-:where(.Panel) {
-  display: flex;
-  gap: 1px;
-  border: 1px solid var(--lk-outlinevariant);
-  background-color: var(--lk-surfacecontainerlow);
-  border-radius: var(--lk-base-xs);
-  padding: var(--lk-base-2xs);
-}
-
 :where([data-slot="toggle"]) {
   box-sizing: border-box;
   display: flex;
@@ -45,9 +36,4 @@
     color: var(--lk-onsurface);
     background-color: var(--lk-surfacevariant);
   }
-}
-
-:where(.Icon) {
-  width: 1.25rem;
-  height: 1.25rem;
 }
