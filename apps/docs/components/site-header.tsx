@@ -61,7 +61,6 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
         <NavigationMenuList className="gap-sm">
           <NavigationMenuItem>
             <NavigationMenuLink
-              active={pathname === "/"}
               aria-label="LiftKit home"
               className="flex items-center color-onsurface"
               render={<NextLink href="/" />}

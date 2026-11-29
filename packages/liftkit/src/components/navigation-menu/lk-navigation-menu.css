@@ -249,6 +249,12 @@
     }
   }
 
+  /* The current page. Links default to the body font class, so use its bold weight. */
+  &[data-active] {
+    color: var(--lk-primary);
+    font-weight: var(--lk-body-bold-font-weight);
+  }
+
   &:focus-visible {
     position: relative;
     outline: 2px solid var(--lk-info);
