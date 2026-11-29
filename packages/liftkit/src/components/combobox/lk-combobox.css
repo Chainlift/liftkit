@@ -217,11 +217,6 @@ and I'm not contradicting it right now.
   }
 }
 
-:where(.ItemText) {
-  /* grid-column-start: 2; */
-  z-index: 1;
-}
-
 :where([data-slot="combobox-item-indicator"]) {
   position: absolute;
 
