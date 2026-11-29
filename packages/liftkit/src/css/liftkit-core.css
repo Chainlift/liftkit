@@ -16,6 +16,9 @@
   --lk-scalefactor: 1.618;
   /* these are the only two you set manually */
 
+  /* The default border width. Fixed on purpose: borders follow neither the font size nor the scale factor. */
+  --lk-border-width: 1px;
+
   --lk-wholestep: var(--lk-scalefactor);
   /* equals scalefactor */
   /* 1.272 */
