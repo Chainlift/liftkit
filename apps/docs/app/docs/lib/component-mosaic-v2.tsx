@@ -1140,7 +1140,7 @@ function AnnouncementsCard() {
         </ScrollAreaScrollbar>
       </ScrollArea>
       {/* The collapsible's default size is for its docs demo, so it's set to fill the card */}
-      <Collapsible className="w-full justify-start" style={{ minHeight: 0 }}>
+      <Collapsible>
         <CollapsibleTrigger nativeButton={false} render={<GoldenBox scaleFactor="callout" opticalCorrection="all" />}>
           <Icon name="chevron-right" data-slot="collapsible-trigger-icon" />
           <span className="callout font-500">Earlier this morning</span>
