@@ -153,48 +153,6 @@
   }
 }
 
-:where(.Select) {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  height: 2.5rem;
-  padding-left: 0.875rem;
-  padding-right: 0.75rem;
-  margin: 0;
-  outline: 0;
-  border: 1px solid var(--lk-outlinevariant);
-  border-radius: var(--lk-base-xs);
-  font-family: inherit;
-  font-size: 1rem;
-  line-height: 1.5rem;
-  color: var(--lk-onsurface);
-  cursor: default;
-  -webkit-user-select: none;
-  user-select: none;
-  min-width: 9rem;
-
-  @media (hover: hover) {
-    &:hover {
-      background-color: var(--lk-surfacevariant);
-    }
-  }
-
-  &[data-popup-open] {
-    background-color: var(--lk-surfacevariant);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--lk-info);
-    outline-offset: -1px;
-  }
-}
-
-:where(.SelectIcon) {
-  display: flex;
-}
-
 :where(.Positioner) {
   outline: 0;
   -webkit-user-select: none;
@@ -322,18 +280,4 @@
     border-radius: var(--lk-base-xs);
     background-color: var(--lk-onsurface);
   }
-}
-
-.ItemIndicator {
-  grid-column-start: 1;
-}
-
-.ItemIndicatorIcon {
-  display: block;
-  width: 0.75rem;
-  height: 0.75rem;
-}
-
-.ItemText {
-  grid-column-start: 2;
 }
