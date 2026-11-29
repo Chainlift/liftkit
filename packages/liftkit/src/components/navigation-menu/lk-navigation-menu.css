@@ -205,27 +205,6 @@
   height: 100%;
 }
 
-.GridLinkList {
-  display: grid;
-  grid-template-columns: 12rem 12rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  @media (max-width: 500px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.FlexLinkList {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 400px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
 :where(ul:has([data-slot="navigation-menu-link"])) {
   list-style: none;
   padding: 0;
@@ -263,20 +242,6 @@
 
   @media (min-width: 425px) {
   }
-}
-
-.LinkTitle {
-  margin: 0 0 4px;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.25rem;
-}
-
-.LinkDescription {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  color: var(--lk-surfacecontainerlow0);
 }
 
 .Arrow {
