@@ -5,7 +5,7 @@ import { StateLayer } from "liftkit";
 
 export default function AccordionDemo(knobs: ComponentProps<typeof Accordion>) {
   return (
-    <Accordion {...knobs}>
+    <Accordion className="w-full" {...knobs}>
       <AccordionItem>
         <AccordionTrigger>
           <GoldenBox scaleFactor="body" opticalCorrection="all">
