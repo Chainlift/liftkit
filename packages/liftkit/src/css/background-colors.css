@@ -243,12 +243,12 @@ if there are any.
 
 .bg-secondaryfixed {
   background-color: var(--lk-secondaryfixed);
-  color: var(--lk-onsecondary);
+  color: var(--lk-onsecondaryfixed);
 }
 
 .bg-secondaryfixeddim {
   background-color: var(--lk-secondaryfixeddim);
-  color: var(--lk-onsecondaryfixed);
+  color: var(--lk-onsecondaryfixedvariant);
 }
 
 .bg-onsecondaryfixed {

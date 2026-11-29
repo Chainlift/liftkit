@@ -1,18 +1,63 @@
 @import "./liftkit-core.css";
 
-/* Regular families */
-.display1 {
-  --lineHeightInEms: calc(1em * var(--lk-quarterstep));
+/* The font classes' spacing. Each font class sets --lk-fc-line-height to its own line-height token; this one rule turns
+   that into the line-height box (--lineHeightInEms) and rebases the --lk-base-* sizes on it, so inside a font class
+   spacing is measured against the class's line height instead of the plain 1em ladder in liftkit-core.css. */
+:is(
+  .display1,
+  .display2,
+  .title1,
+  .title2,
+  .title3,
+  .heading,
+  .body,
+  .callout,
+  .subheading,
+  .label,
+  [data-slot="field-label"],
+  .caption,
+  .capline,
+  .display1-bold,
+  .display2-bold,
+  .title1-bold,
+  .title2-bold,
+  .title3-bold,
+  .heading-bold,
+  .body-bold,
+  .callout-bold,
+  .subheading-bold,
+  .label-bold,
+  .caption-bold,
+  .capline-bold,
+  .display1-mono,
+  .display2-mono,
+  .title1-mono,
+  .title2-mono,
+  .title3-mono,
+  .heading-mono,
+  .body-mono,
+  .callout-mono,
+  .subheading-mono,
+  .label-mono,
+  .caption-mono,
+  .capline-mono
+) {
+  --lineHeightInEms: calc(1em * var(--lk-fc-line-height));
   --lk-base-md: var(--lineHeightInEms);
 
   --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
   --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
   --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
 
-  --lk-base-sm: calc(var(--lineHeightInEms) * calc(1 / var(--lk-halfstep)));
   --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
   --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
   --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+}
+
+
+/* Regular families */
+.display1 {
+  --lk-fc-line-height: var(--lk-display1-line-height);
 
   letter-spacing: var(--lk-display1-letter-spacing);
   font-size: var(--lk-display1-font-size);
@@ -21,16 +66,7 @@
 }
 
 .display2 {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-display2-line-height);
 
   letter-spacing: var(--lk-display2-letter-spacing);
   font-size: var(--lk-display2-font-size);
@@ -39,16 +75,7 @@
 }
 
 .title1 {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title1-line-height);
 
   letter-spacing: var(--lk-title1-letter-spacing);
   font-size: var(--lk-title1-font-size);
@@ -57,16 +84,7 @@
 }
 
 .title2 {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title2-line-height);
 
   letter-spacing: var(--lk-title2-letter-spacing);
   font-size: var(--lk-title2-font-size);
@@ -75,16 +93,7 @@
 }
 
 .title3 {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title3-line-height);
 
   letter-spacing: var(--lk-title3-letter-spacing);
   font-size: var(--lk-title3-font-size);
@@ -93,16 +102,7 @@
 }
 
 .heading {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-heading-line-height);
 
   letter-spacing: var(--lk-heading-letter-spacing);
   font-size: var(--lk-heading-font-size);
@@ -111,15 +111,10 @@
 }
 
 .body {
-  --lineHeightInEms: var(--lk-title2-font-size);
+  --lk-fc-line-height: var(--lk-body-line-height);
+  /* These two differ from the shared formulas above. Kept as they were. */
   --lk-base-md: 1em;
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
   --lk-base-lg: calc(1em * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
 
   letter-spacing: var(--lk-body-letter-spacing);
   cursor: default;
@@ -129,16 +124,7 @@
 }
 
 .callout {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-callout-line-height);
 
   letter-spacing: var(--lk-callout-letter-spacing);
   font-size: var(--lk-callout-font-size);
@@ -147,16 +133,7 @@
 }
 
 .subheading {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-subheading-line-height);
 
   letter-spacing: var(--lk-subheading-letter-spacing);
   font-size: var(--lk-subheading-font-size);
@@ -164,17 +141,9 @@
   line-height: var(--lk-subheading-line-height);
 }
 
-.label {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+.label,
+[data-slot="field-label"] {
+  --lk-fc-line-height: var(--lk-label-line-height);
 
   letter-spacing: var(--lk-label-letter-spacing);
   font-size: var(--lk-label-font-size);
@@ -183,16 +152,7 @@
 }
 
 .caption {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-caption-line-height);
 
   letter-spacing: var(--lk-caption-letter-spacing);
   font-size: var(--lk-caption-font-size);
@@ -201,16 +161,7 @@
 }
 
 .capline {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-capline-line-height);
 
   letter-spacing: var(--lk-capline-letter-spacing);
   text-transform: uppercase;
@@ -222,15 +173,10 @@
 /* Bold Families */
 
 .display1-bold {
-  --lineHeightInEms: calc(1em * var(--lk-quarterstep));
+  --lk-fc-line-height: var(--lk-display1-line-height);
+  /* These two differ from the shared formulas above. Kept as they were. */
   --lk-base-md: calc(1em / var(--lk-wholestep));
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
   --lk-base-lg: calc(1em * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
 
   letter-spacing: var(--lk-display1-letter-spacing);
   font-size: var(--lk-display1-font-size);
@@ -239,16 +185,7 @@
 }
 
 .display2-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-display2-line-height);
 
   letter-spacing: var(--lk-display2-letter-spacing);
   font-size: var(--lk-display2-font-size);
@@ -257,16 +194,7 @@
 }
 
 .title1-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title1-line-height);
 
   letter-spacing: var(--lk-title1-letter-spacing);
   font-size: var(--lk-title1-font-size);
@@ -275,16 +203,7 @@
 }
 
 .title2-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title2-line-height);
 
   letter-spacing: var(--lk-title2-letter-spacing);
   font-size: var(--lk-title2-font-size);
@@ -293,16 +212,7 @@
 }
 
 .title3-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title3-line-height);
 
   letter-spacing: var(--lk-title3-letter-spacing);
   font-size: var(--lk-title3-font-size);
@@ -311,16 +221,7 @@
 }
 
 .heading-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-heading-line-height);
 
   letter-spacing: var(--lk-heading-letter-spacing);
   font-size: var(--lk-heading-font-size);
@@ -329,15 +230,10 @@
 }
 
 .body-bold {
-  --lineHeightInEms: var(--lk-title2-font-size);
+  --lk-fc-line-height: var(--lk-body-line-height);
+  /* These two differ from the shared formulas above. Kept as they were. */
   --lk-base-md: calc(1em / var(--lk-wholestep));
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
   --lk-base-lg: calc(1em * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
 
   letter-spacing: var(--lk-body-letter-spacing);
   padding: 0;
@@ -348,16 +244,7 @@
 }
 
 .callout-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-callout-line-height);
 
   letter-spacing: var(--lk-callout-letter-spacing);
   font-size: var(--lk-callout-font-size);
@@ -367,16 +254,7 @@
 }
 
 .subheading-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-subheading-line-height);
 
   letter-spacing: var(--lk-subheading-letter-spacing);
   font-size: var(--lk-subheading-font-size);
@@ -385,16 +263,7 @@
 }
 
 .label-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-label-line-height);
 
   letter-spacing: var(--lk-label-letter-spacing);
   font-size: var(--lk-label-font-size);
@@ -403,16 +272,7 @@
 }
 
 .caption-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-caption-line-height);
 
   letter-spacing: var(--lk-caption-letter-spacing);
   font-size: var(--lk-caption-font-size);
@@ -421,16 +281,7 @@
 }
 
 .capline-bold {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-capline-line-height);
 
   letter-spacing: var(--lk-capline-letter-spacing);
   text-transform: uppercase;
@@ -443,17 +294,7 @@
    (--lk-font-family-3). The fallback after the var() covers a slot that was never defined. */
 
 .display1-mono {
-  --lineHeightInEms: calc(1em * var(--lk-quarterstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * calc(1 / var(--lk-halfstep)));
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-display1-line-height);
 
   letter-spacing: var(--lk-display1-letter-spacing);
   font-size: var(--lk-display1-font-size);
@@ -462,16 +303,7 @@
 }
 
 .display2-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-display2-line-height);
 
   letter-spacing: var(--lk-display2-letter-spacing);
   font-size: var(--lk-display2-font-size);
@@ -480,16 +312,7 @@
 }
 
 .title1-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title1-line-height);
 
   letter-spacing: var(--lk-title1-letter-spacing);
   font-size: var(--lk-title1-font-size);
@@ -498,16 +321,7 @@
 }
 
 .title2-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title2-line-height);
 
   letter-spacing: var(--lk-title2-letter-spacing);
   font-size: var(--lk-title2-font-size);
@@ -516,16 +330,7 @@
 }
 
 .title3-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-title3-line-height);
 
   letter-spacing: var(--lk-title3-letter-spacing);
   font-size: var(--lk-title3-font-size);
@@ -534,16 +339,7 @@
 }
 
 .heading-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-heading-line-height);
 
   letter-spacing: var(--lk-heading-letter-spacing);
   font-size: var(--lk-heading-font-size);
@@ -552,15 +348,10 @@
 }
 
 .body-mono {
-  --lineHeightInEms: var(--lk-title2-font-size);
+  --lk-fc-line-height: var(--lk-body-line-height);
+  /* These two differ from the shared formulas above. Kept as they were. */
   --lk-base-md: 1em;
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
   --lk-base-lg: calc(1em * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
 
   letter-spacing: var(--lk-body-letter-spacing);
   cursor: default;
@@ -570,16 +361,7 @@
 }
 
 .callout-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-callout-line-height);
 
   letter-spacing: var(--lk-callout-letter-spacing);
   font-size: var(--lk-callout-font-size);
@@ -588,16 +370,7 @@
 }
 
 .subheading-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-subheading-line-height);
 
   letter-spacing: var(--lk-subheading-letter-spacing);
   font-size: var(--lk-subheading-font-size);
@@ -606,16 +379,7 @@
 }
 
 .label-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-label-line-height);
 
   letter-spacing: var(--lk-label-letter-spacing);
   font-size: var(--lk-label-font-size);
@@ -624,16 +388,7 @@
 }
 
 .caption-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-caption-line-height);
 
   letter-spacing: var(--lk-caption-letter-spacing);
   font-size: var(--lk-caption-font-size);
@@ -642,16 +397,7 @@
 }
 
 .capline-mono {
-  --lineHeightInEms: calc(1em * var(--lk-halfstep));
-  --lk-base-md: var(--lineHeightInEms);
-
-  --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));
-  --lk-base-xs: calc(var(--lineHeightInEms) * var(--lk-halfstep-dec));
-  --lk-base-2xs: calc(var(--lineHeightInEms) * var(--lk-quarterstep-dec));
-
-  --lk-base-lg: calc(var(--lineHeightInEms) * var(--lk-wholestep));
-  --lk-base-xl: calc(var(--lk-base-lg) * var(--lk-wholestep));
-  --lk-base-2xl: calc(var(--lk-base-xl) * var(--lk-wholestep));
+  --lk-fc-line-height: var(--lk-capline-line-height);
 
   letter-spacing: var(--lk-capline-letter-spacing);
   text-transform: uppercase;
@@ -672,7 +418,7 @@
 .body, .body-bold                   { font-family: var(--lk-body-font-family); }
 .callout, .callout-bold          { font-family: var(--lk-callout-font-family); }
 .subheading, .subheading-bold { font-family: var(--lk-subheading-font-family); }
-.label, .label-bold                { font-family: var(--lk-label-font-family); }
+.label, .label-bold, [data-slot="field-label"] { font-family: var(--lk-label-font-family); }
 .caption, .caption-bold          { font-family: var(--lk-caption-font-family); }
 .capline, .capline-bold          { font-family: var(--lk-capline-font-family); }
 

@@ -35,7 +35,7 @@ and I'm not contradicting it right now.
 :where([data-slot="combobox-input-group"]) {
 }
 
-:where(div:has(input[data-slot="combobox-input-group"])) {
+:where(div:has(> input[data-slot="combobox-input-group"])) {
   display: flex;
   flex-direction: column;
   position: relative;
