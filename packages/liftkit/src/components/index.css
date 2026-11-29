@@ -34,6 +34,7 @@
 @import "./state-layer/lk-state-layer.css";
 @import "./switch/lk-switch.css";
 @import "./tabs/lk-tabs.css";
+@import "./textarea/lk-textarea.css";
 @import "./toast/lk-toast.css";
 @import "./toggle-group/lk-toggle-group.css";
 @import "./toggle/lk-toggle.css";

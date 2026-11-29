@@ -73,6 +73,8 @@ import switchMeta from "./switch/meta";
 import SwitchDemo from "./switch/demo";
 import tabsMeta from "./tabs/meta";
 import TabsDemo from "./tabs/demo";
+import textareaMeta from "./textarea/meta";
+import TextareaDemo from "./textarea/demo";
 import toastMeta from "./toast/meta";
 import ToastDemo from "./toast/demo";
 import toggleMeta from "./toggle/meta";
@@ -132,6 +134,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   slider: { meta: sliderMeta, Demo: SliderDemo },
   switch: { meta: switchMeta, Demo: SwitchDemo },
   tabs: { meta: tabsMeta, Demo: TabsDemo },
+  textarea: { meta: textareaMeta, Demo: TextareaDemo },
   toast: { meta: toastMeta, Demo: ToastDemo },
   toggle: { meta: toggleMeta, Demo: ToggleDemo },
   "toggle-group": { meta: toggleGroupMeta, Demo: ToggleGroupDemo },

@@ -37,6 +37,7 @@ export * from "./slider/slider";
 export * from "./state-layer/state-layer";
 export * from "./switch/switch";
 export * from "./tabs/tabs";
+export * from "./textarea/textarea";
 export * from "./toast/toast";
 export * from "./toggle/toggle";
 export * from "./toggle-group/toggle-group";
