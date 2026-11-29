@@ -30,8 +30,24 @@ import "./lk-icon-button.css";
 //   color?: IconButtonColor<T>;
 // }
 
-export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> & {
-  iconName: IconName;
+/** What the button shows: a lucide icon by name, or your own glyph. Pass one. */
+type IconButtonGlyphProps =
+  | {
+      /** The name of a lucide icon. */
+      iconName: IconName;
+      customGlyph?: undefined;
+    }
+  | {
+      /**
+       * A React component, such as an svg, rendered instead of a LiftKit Icon. It receives `width` and `height` of 1em
+       * and `aria-hidden`. Paint it with `currentColor` so it follows the button's color.
+       */
+      customGlyph: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+      iconName?: undefined;
+    };
+
+export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> &
+  IconButtonGlyphProps & {
   fontClass?: Extract<
     LkFontClass,
     | "display1"
@@ -62,6 +78,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
     variant = "fill",
     color = "primary",
     iconName,
+    customGlyph: CustomGlyph,
     fontClass = "body",
     stateLayerOverride,
     showTooltip = false,
@@ -104,7 +121,14 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
       data-slot="icon-button"
     >
       <div>
-        <Icon name={iconName} strokeWidth={getIconStrokeWidth(fontClass)}></Icon>
+        {CustomGlyph ? (
+          // Same wrapper attributes as Icon, so the icon stylesheet sizes and centers it the same way
+          <div data-lk-component="icon" data-slot="icon">
+            <CustomGlyph width="1em" height="1em" aria-hidden="true" focusable="false" />
+          </div>
+        ) : (
+          <Icon name={iconName} strokeWidth={getIconStrokeWidth(fontClass)}></Icon>
+        )}
       </div>
       <StateLayer></StateLayer>
     </BaseButton>
