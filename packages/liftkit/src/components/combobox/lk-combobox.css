@@ -41,16 +41,6 @@ and I'm not contradicting it right now.
   position: relative;
 }
 
-:where(div label:has(+ input[data-slot="combobox-input-group"])) {
-  font-size: var(--lk-label-font-size);
-  line-height: var(--lk-label-line-height);
-  letter-spacing: var(--lk-label-letter-spacing);
-  margin-bottom: var(--lk-base-xs);
-  font-weight: 500;
-  color: var(--lk-onsurface);
-  position: relative;
-}
-
 :where([data-slot="combobox-input-group"]) {
   position: relative;
 

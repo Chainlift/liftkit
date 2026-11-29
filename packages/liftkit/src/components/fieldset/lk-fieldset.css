@@ -9,7 +9,6 @@
 }
 
 :where([data-slot="fieldset-legend"]) {
-  font-weight: 500;
-  font-weight: 600;
+  font-weight: var(--lk-body-bold-font-weight);
   color: var(--lk-onsurface);
 }

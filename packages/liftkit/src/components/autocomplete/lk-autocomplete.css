@@ -32,20 +32,6 @@
   }
 }
 
-:where(label:has([data-slot="autocomplete-input"])) {
-  display: flex;
-  flex-direction: column;
-
-  font-weight: 500;
-  color: var(--lk-onsurface);
-}
-
-:where(label:has([data-slot="autocomplete-input"]) > span) {
-  font-size: var(--lk-label-font-size);
-  line-height: var(--lk-label-line-height);
-  letter-spacing: var(--lk-label-letter-spacing);
-}
-
 :where([data-slot="autocomplete-positioner"]) {
   outline: 0;
   z-index: 1;
