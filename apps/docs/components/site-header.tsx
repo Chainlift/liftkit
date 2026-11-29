@@ -56,37 +56,27 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
         className="p-xs display-grid items-center gap-md "
         style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
       >
-        <div>
-          <NavigationMenu>
-            <NavigationMenuList className="gap-sm justify-between">
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  aria-label="LiftKit home"
-                  className="flex flex-col gap-xs color-onsurface"
-                  render={<NextLink href="/" />}
-                >
-                  <div className="flex items-center gap-md color-onsurface">
-                    <LiftKitLogo className="h-md" />
-                    <Badge color="surfacevariant" startIcon="rocket">
-                      v2.0.0.0-alpha
-                    </Badge>
-                  </div>
-                  <div className="" style={{ minWidth: 0 }}>
-                    {pathname !== "/" && <NavbarSlogan />}
-                  </div>
+        <NavigationMenu>
+          <NavigationMenuList className="gap-sm justify-between">
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                aria-label="LiftKit home"
+                className="flex flex-col gap-xs color-onsurface"
+                render={<NextLink href="/" />}
+              >
+                <LiftKitLogo className="h-md" />
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            {PAGES.map(({ label, href, isActive }) => (
+              <NavigationMenuItem key={href}>
+                <NavigationMenuLink active={isActive(pathname)} render={<NextLink href={href} />}>
+                  {label}
                 </NavigationMenuLink>
               </NavigationMenuItem>
-
-              {PAGES.map(({ label, href, isActive }) => (
-                <NavigationMenuItem key={href}>
-                  <NavigationMenuLink active={isActive(pathname)} render={<NextLink href={href} />}>
-                    {label}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
-        </div>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
 
         <div className="flex-h items-center gap-sm" style={{ justifySelf: "end" }}>
           {children}
@@ -94,7 +84,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           <ColorModeSwitch />
 
           <IconButton
-            customGlyph={GitHubGlyph}
+            customGlyph={<GitHubGlyph width="1em" height="1em" aria-hidden="true" />}
             render={<a href="https://github.com/Chainlift/liftkit" />}
             nativeButton={false}
             showTooltip

@@ -39,10 +39,11 @@ type IconButtonGlyphProps =
     }
   | {
       /**
-       * A React component, such as an svg, rendered instead of a LiftKit Icon. It receives `width` and `height` of 1em
-       * and `aria-hidden`. Paint it with `currentColor` so it follows the button's color.
+       * A React element, such as an svg component, rendered instead of a LiftKit Icon, for example
+       * `customGlyph={<GitHubGlyph width="1em" height="1em" aria-hidden="true" />}`. You set its size. Paint it with
+       * `currentColor` so it follows the button's color.
        */
-      customGlyph: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+      customGlyph: React.ReactElement;
       iconName?: undefined;
     };
 
@@ -78,7 +79,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
     variant = "fill",
     color = "primary",
     iconName,
-    customGlyph: CustomGlyph,
+    customGlyph,
     fontClass = "body",
     stateLayerOverride,
     showTooltip = false,
@@ -121,10 +122,10 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
       data-slot="icon-button"
     >
       <div>
-        {CustomGlyph ? (
-          // Same wrapper attributes as Icon, so the icon stylesheet sizes and centers it the same way
+        {customGlyph ? (
+          // Same wrapper attributes as Icon, so the icon stylesheet centers it the same way
           <div data-lk-component="icon" data-slot="icon">
-            <CustomGlyph width="1em" height="1em" aria-hidden="true" focusable="false" />
+            {customGlyph}
           </div>
         ) : (
           <Icon name={iconName} strokeWidth={getIconStrokeWidth(fontClass)}></Icon>
