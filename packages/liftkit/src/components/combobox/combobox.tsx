@@ -15,6 +15,22 @@ function ComboboxInputGroup({ className, ...props }: ComboboxPrimitive.Input.Pro
   return <ComboboxPrimitive.Input data-slot="combobox-input-group" className={cn(className)} {...props} />;
 }
 
+/**
+ * LIFTKIT COMPONENT (not a Base UI part). Wraps a ComboboxInputGroup and its ComboboxActionButtons: a relative box that
+ * fills its container, so the buttons can sit over the end of the input.
+ */
+function ComboboxInputWrapper({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="combobox-input-wrapper" className={cn(className)} {...props} />;
+}
+
+/**
+ * LIFTKIT COMPONENT (not a Base UI part). Holds the ComboboxClear and ComboboxTrigger buttons over the end of the input.
+ * Put it inside a ComboboxInputWrapper, next to the ComboboxInputGroup, with nothing else beside them.
+ */
+function ComboboxActionButtons({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="action-buttons" className={cn(className)} {...props} />;
+}
+
 function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return <ComboboxPrimitive.Clear data-slot="combobox-clear" className={cn(className)} {...props} />;
 }
@@ -54,6 +70,8 @@ function ComboboxItemIndicator({ className, ...props }: ComboboxPrimitive.ItemIn
 export {
   Combobox,
   ComboboxInputGroup,
+  ComboboxInputWrapper,
+  ComboboxActionButtons,
   ComboboxClear,
   ComboboxTrigger,
   ComboboxPortal,

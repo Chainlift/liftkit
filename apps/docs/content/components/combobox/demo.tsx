@@ -3,6 +3,8 @@ import * as React from "react";
 import {
   Combobox,
   ComboboxInputGroup,
+  ComboboxInputWrapper,
+  ComboboxActionButtons,
   ComboboxClear,
   ComboboxTrigger,
   ComboboxPortal,
@@ -20,17 +22,17 @@ export default function ComboboxDemo() {
     <Combobox items={fruits}>
       <Field>
         <FieldLabel>Choose a fruit</FieldLabel>
-        <div className="w-full">
+        <ComboboxInputWrapper>
           <ComboboxInputGroup placeholder="e.g. Apple" />
-          <div data-slot="action-buttons">
+          <ComboboxActionButtons>
             <ComboboxClear aria-label="Clear selection">
               <ClearIcon />
             </ComboboxClear>
             <ComboboxTrigger aria-label="Open popup">
               <Icon name="chevron-down" />
             </ComboboxTrigger>
-          </div>
-        </div>
+          </ComboboxActionButtons>
+        </ComboboxInputWrapper>
       </Field>
 
       <ComboboxPortal>

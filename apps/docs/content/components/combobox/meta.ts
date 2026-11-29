@@ -14,6 +14,18 @@ const meta: ComponentDocMeta = {
       renders: "<input>",
       props: [],
     },
+    InputWrapper: {
+      description:
+        "A relative box that fills its container and wraps the input and its action buttons. This is a LiftKit part; Base UI has no equivalent.",
+      renders: "<div>",
+      props: [],
+    },
+    ActionButtons: {
+      description:
+        "Holds the Clear and Trigger buttons over the end of the input. This is a LiftKit part; Base UI has no equivalent. Put it next to the input inside an InputWrapper, with nothing else beside them.",
+      renders: "<div>",
+      props: [],
+    },
     Clear: {
       description: "A button that clears the current input value.",
       renders: "<button>",

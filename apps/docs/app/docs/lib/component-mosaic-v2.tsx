@@ -104,7 +104,9 @@ import {
   Combobox,
   ComboboxClear,
   ComboboxEmpty,
+  ComboboxActionButtons,
   ComboboxInputGroup,
+  ComboboxInputWrapper,
   ComboboxItem,
   ComboboxItemIndicator,
   ComboboxList,
@@ -1013,17 +1015,17 @@ function PlanVisitCard() {
             <Combobox items={ZONES}>
               <Field>
                 <FieldLabel>Starting zone</FieldLabel>
-                <div className="w-full">
+                <ComboboxInputWrapper>
                   <ComboboxInputGroup placeholder="Pick a zone" />
-                  <div data-slot="action-buttons">
+                  <ComboboxActionButtons>
                     <ComboboxClear aria-label="Clear the zone">
                       <Icon name="x" />
                     </ComboboxClear>
                     <ComboboxTrigger aria-label="Open the zones">
                       <Icon name="chevron-down" />
                     </ComboboxTrigger>
-                  </div>
-                </div>
+                  </ComboboxActionButtons>
+                </ComboboxInputWrapper>
               </Field>
               <ComboboxPortal>
                 <ComboboxPositioner sideOffset={4}>
