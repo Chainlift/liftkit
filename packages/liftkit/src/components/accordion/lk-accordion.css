@@ -119,7 +119,6 @@
   font-size: var(--lk-body-font-size);
   line-height: var(--lk-body-line-height);
   transition: height 150ms ease-out;
-  padding: var(--lk-body-font-size);
 
   &[data-starting-style],
   &[data-ending-style] {

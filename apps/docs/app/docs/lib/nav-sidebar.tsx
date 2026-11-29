@@ -25,7 +25,7 @@ export function NavSidebar({ nav }: { nav: NavSections }) {
                   <span className="heading-bold">{section.title}</span>
                 </div>
               </AccordionTrigger>
-              <AccordionContent className="p-0">
+              <AccordionContent>
                 <div className="mb-xs pl-md ">
                   {section.items.map((item) => (
                     <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>

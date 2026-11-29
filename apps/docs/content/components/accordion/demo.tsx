@@ -13,7 +13,7 @@ export default function AccordionDemo(knobs: ComponentProps<typeof Accordion>) {
           </GoldenBox>
           <StateLayer />
         </AccordionTrigger>
-        <AccordionContent className="p-0">
+        <AccordionContent>
           <GoldenBox scaleFactor="body" noPadding="top">
             Base UI is a library of high-quality unstyled React components for design systems and web apps.
           </GoldenBox>
@@ -27,7 +27,7 @@ export default function AccordionDemo(knobs: ComponentProps<typeof Accordion>) {
           </GoldenBox>
           <StateLayer />
         </AccordionTrigger>
-        <AccordionContent className="p-0">
+        <AccordionContent>
           <GoldenBox scaleFactor="body" noPadding="top">
             Head to the "Quick start" guide in the docs. If you've used unstyled libraries before, you'll feel at home.
           </GoldenBox>
@@ -41,7 +41,7 @@ export default function AccordionDemo(knobs: ComponentProps<typeof Accordion>) {
           </GoldenBox>
           <StateLayer />
         </AccordionTrigger>
-        <AccordionContent className="p-0">
+        <AccordionContent>
           <GoldenBox scaleFactor="body" noPadding="top">
             Of course! Base UI is free and open source.
           </GoldenBox>

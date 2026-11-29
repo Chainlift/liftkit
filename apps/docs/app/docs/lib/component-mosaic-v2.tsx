@@ -282,7 +282,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         </GoldenBox>
         <StateLayer />
       </AccordionTrigger>
-      <AccordionContent className="p-0">
+      <AccordionContent>
         <GoldenBox scaleFactor="body" noPadding="top">
           {answer}
         </GoldenBox>
