@@ -3,18 +3,6 @@
 }
 
 
-:where(.CheckboxGroup) {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: var(--lk-base-xs);
-  color: var(--lk-onsurface);
-}
-
-:where(.Caption) {
-  font-weight: 500;
-}
-
 :where(.Item) {
   display: flex;
   align-items: center;
@@ -62,9 +50,4 @@
   &[data-unchecked] {
     display: none;
   }
-}
-
-:where(.Icon) {
-  width: 0.75rem;
-  height: 0.75rem;
 }
