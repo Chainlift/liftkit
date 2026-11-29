@@ -104,28 +104,9 @@
 
 :where([data-slot="tooltip-arrow"]) {
   /* Scoped to the tooltip's own arrow: the .Arrow* class names are shared by popover, menu, select, and others, whose
-     zero-specificity rules would otherwise win by stylesheet order (popover's fills the arrow white). */
+     zero-specificity rules would otherwise win by stylesheet order (popover's fills the arrow white). The tooltip has
+     no outline, so its arrow is a fill alone. */
   .ArrowFill {
     fill: var(--lk-inversesurface);
-  }
-
-  .ArrowOuterStroke,
-  .ArrowInnerStroke {
-    fill: none;
-    stroke: none;
-    stroke-width: calc(2 * var(--lk-border-width));
-    vector-effect: non-scaling-stroke;
-  }
-
-  .ArrowOuterStroke {
-    @media (prefers-color-scheme: light) {
-      stroke: var(--lk-inversesurface);
-    }
-  }
-
-  .ArrowInnerStroke {
-    @media (prefers-color-scheme: dark) {
-      stroke: var(--lk-inversesurface);
-    }
   }
 }
