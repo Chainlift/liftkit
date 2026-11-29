@@ -1,13 +1,7 @@
 :where([data-slot="context-menu-trigger"]) {
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  border: 1px solid var(--lk-outlinevariant);
+  display: block;
   color: var(--lk-onsurface);
-  border-radius: var(--lk-base-2xs);
   -webkit-user-select: none;
   user-select: none;
 }

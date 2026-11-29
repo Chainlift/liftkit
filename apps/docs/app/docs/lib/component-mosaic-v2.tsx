@@ -1309,7 +1309,7 @@ function MapLegendCard() {
   return (
     <MosaicCard title="Park map" description="Right-click a zone for quick actions.">
       <ContextMenu>
-        <ContextMenuTrigger className="block w-full mb-md">
+        <ContextMenuTrigger className="mb-md">
           <div className="flex-v gap-xs w-full rounded-xs p-xs bg-surfacedim">
             {MAP_ZONES.map((zone) => (
               <div key={zone.name} className={`rounded-xs p-sm ${zone.fixed}`}>

@@ -11,7 +11,7 @@ import {
 export default function ContextMenuDemo() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="p-xl bg-surfacecontainerlow">Right click here</ContextMenuTrigger>
+      <ContextMenuTrigger className="flex items-center justify-center p-xl border rounded-xs bg-surfacecontainerlow">Right click here</ContextMenuTrigger>
       <ContextMenuPortal>
         <ContextMenuPositioner>
           <ContextMenuPopup>
