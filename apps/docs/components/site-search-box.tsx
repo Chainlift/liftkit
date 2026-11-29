@@ -22,7 +22,7 @@ export function SiteSearchBox({ pages }: { pages: SearchPage[] }) {
   return (
     <div style={SEARCH_WIDTH}>
       <Autocomplete items={pages} itemToStringValue={(page) => page.title}>
-        <AutocompleteInput aria-label="Search pages" placeholder="Search pages" style={{ marginTop: 0 }} />
+        <AutocompleteInput aria-label="Search pages" placeholder="Search pages" />
         <AutocompletePortal>
           <AutocompletePositioner sideOffset={4} align="end">
             <AutocompletePopup style={{ minWidth: "18rem" }}>

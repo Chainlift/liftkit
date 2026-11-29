@@ -15,7 +15,6 @@
   background-color: var(--lk-surfacebright);
   color: var(--lk-onsurface);
   outline: none;
-  margin-top: var(--lk-base-xs);
 
   &:focus {
     border-color: var(--lk-primary);
