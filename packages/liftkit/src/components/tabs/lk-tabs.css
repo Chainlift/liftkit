@@ -126,9 +126,3 @@
     display: none;
   }
 }
-
-:where(.Icon) {
-  /* width: 2.5rem; */
-  /* height: 2.5rem; */
-  color: var(--lk-outlinevariant);
-}
