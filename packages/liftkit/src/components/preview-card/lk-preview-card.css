@@ -42,7 +42,7 @@
 :where([data-slot="preview-card-arrow"]) {
   /* The arrow SVG is 2:1. Its bottom two border widths lie over the popup's border so the two join; the rest sticks
      out. Rotated to the left or right, its box also shifts by half the difference between its width and height. */
-  --arrow-width: var(--lk-base-md);
+  --arrow-width: var(--lk-base-lg);
   --arrow-height: calc(var(--arrow-width) / 2);
   --arrow-offset: calc(var(--arrow-height) - 2 * var(--lk-border-width));
   --arrow-offset-sideways: calc(var(--arrow-offset) + (var(--arrow-width) - var(--arrow-height)) / 2);
