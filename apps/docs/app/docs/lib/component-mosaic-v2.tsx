@@ -1063,7 +1063,7 @@ function PlanVisitCard() {
               <FieldLabel nativeLabel={false} render={<div />}>
                 Ticket pickup
               </FieldLabel>
-              <RadioGroup defaultValue="app" className="flex-v gap-xs">
+              <RadioGroup defaultValue="app">
                 {[
                   ["app", "Guest app"],
                   ["gate", "Main gate"],

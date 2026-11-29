@@ -1,5 +1,9 @@
-:where([data-slot="checkbox-group" ]) {
-
+:where([data-slot="checkbox-group"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--lk-base-xs);
+  color: var(--lk-onsurface);
 }
 
 

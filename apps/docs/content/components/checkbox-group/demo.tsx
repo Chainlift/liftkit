@@ -8,7 +8,7 @@ export default function CheckboxGroupDemo() {
       <FieldLabel nativeLabel={false} render={<div />}>
         Apples
       </FieldLabel>
-      <CheckboxGroup defaultValue={["fuji-apple"]} className="flex-v gap-xs">
+      <CheckboxGroup defaultValue={["fuji-apple"]}>
         <label>
           <Checkbox name="apple" value="fuji-apple">
             <CheckboxIndicator>

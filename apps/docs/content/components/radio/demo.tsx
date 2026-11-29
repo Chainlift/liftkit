@@ -7,7 +7,7 @@ export default function RadioDemo() {
       <FieldLabel nativeLabel={false} render={<div />}>
         Best apple
       </FieldLabel>
-      <RadioGroup defaultValue="fuji-apple" className="flex-v gap-xs">
+      <RadioGroup defaultValue="fuji-apple">
         <label>
           <Radio value="fuji-apple">
             <RadioIndicator />
