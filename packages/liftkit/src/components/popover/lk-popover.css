@@ -79,23 +79,28 @@
 :where([data-slot="popover-arrow"]) {
   display: flex;
 
+  svg {
+    width: var(--lk-base-md);
+    height: var(--lk-base-sm);
+  }
+
   &[data-side="top"] {
-    bottom: -8px;
+    bottom: calc(var(--lk-base-sm) * -1 * var(--lk-wholestep-dec));
     rotate: 180deg;
   }
 
   &[data-side="bottom"] {
-    top: -8px;
+    top: calc(var(--lk-base-sm) * -1 * var(--lk-wholestep-dec));
     rotate: 0deg;
   }
 
   &[data-side="left"] {
-    right: -13px;
+    right: calc(var(--lk-base-sm) * -1 * var(--lk-halfstep));
     rotate: 90deg;
   }
 
   &[data-side="right"] {
-    left: -13px;
+    left: calc(var(--lk-base-sm) * -1 * var(--lk-halfstep));
     rotate: -90deg;
   }
 }
