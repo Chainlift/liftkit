@@ -6,12 +6,6 @@
   color: var(--lk-onsurface);
 }
 
-:where(.Item) {
-  display: flex;
-  align-items: center;
-  gap: var(--lk-base-xs);
-}
-
 :where(label:has([data-slot="radio"])) {
   display: flex;
   align-items: center;
