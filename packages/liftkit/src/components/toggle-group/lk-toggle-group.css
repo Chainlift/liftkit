@@ -44,8 +44,3 @@
     color: var(--lk-onsurface);
   }
 }
-
-:where(.Icon) {
-  width: 1rem;
-  height: 1rem;
-} */
