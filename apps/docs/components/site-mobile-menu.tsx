@@ -1,0 +1,104 @@
+"use client";
+
+import NextLink from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogPopup,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+  IconButton,
+} from "liftkit";
+import { ColorModeSwitch } from "@/components/color-mode-switch";
+import { RandomThemeButton } from "@/components/random-theme-button";
+
+/** The breakpoint where the header's links collapse into this menu (see site-header.css). */
+const WIDE_QUERY = "(min-width: 993px)";
+
+/** The popup fills the screen: these beat the dialog's centered, fixed-width defaults. */
+const FULL_SCREEN = {
+  inset: 0,
+  transform: "none",
+  width: "100%",
+  maxWidth: "none",
+  height: "100%",
+  margin: 0,
+  borderRadius: 0,
+  outline: "none",
+  overflowY: "auto",
+  backgroundColor: "var(--lk-surface)",
+} as const;
+
+/**
+ * Docs-only: the site header on narrow screens. A Menu button opens a full-screen sheet with the page links and the
+ * search; the sheet keeps the header's actions so they stay in reach, and its first button closes it.
+ */
+export function SiteMobileMenu({
+  pages,
+  search,
+}: {
+  pages: { label: string; href: string }[];
+  search?: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+
+  // If the window grows past the breakpoint, the wide header takes over, so close the sheet
+  useEffect(() => {
+    const query = window.matchMedia(WIDE_QUERY);
+    const closeWhenWide = () => {
+      if (query.matches) setOpen(false);
+    };
+    query.addEventListener("change", closeWhenWide);
+    return () => query.removeEventListener("change", closeWhenWide);
+  }, []);
+
+  // The dialog makes the page behind it inert, so the sheet carries its own copy of the actions
+  const actions = (
+    <div className="flex-h items-center gap-sm">
+      <ColorModeSwitch />
+      <RandomThemeButton />
+      <IconButton
+        iconName="github"
+        variant="text"
+        aria-label="LiftKit on GitHub"
+        render={<a href="https://github.com/Chainlift/liftkit" target="_blank" rel="noopener noreferrer" />}
+        nativeButton={false}
+      />
+    </div>
+  );
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <div className="p-xs flex-h items-center justify-between gap-md">
+        <DialogTrigger render={<Button variant="text" startIcon="menu" label="Menu" />} />
+        {actions}
+      </div>
+      <DialogPortal>
+        <DialogPopup style={FULL_SCREEN} className="flex-v">
+          <DialogTitle className="sr-only">Menu</DialogTitle>
+          <div className="p-xs flex-h items-center justify-between gap-md">
+            <DialogClose render={<Button variant="text" startIcon="x" label="Menu" />} />
+            {actions}
+          </div>
+          <div className="p-md">
+            {search && <div className="mb-lg">{search}</div>}
+            <nav>
+              {pages.map(({ label, href }) => (
+                <DialogClose
+                  key={href}
+                  nativeButton={false}
+                  render={<NextLink href={href} className="title2 color-onsurface mb-sm" style={{ display: "block" }} />}
+                >
+                  {label}
+                </DialogClose>
+              ))}
+            </nav>
+          </div>
+        </DialogPopup>
+      </DialogPortal>
+    </Dialog>
+  );
+}

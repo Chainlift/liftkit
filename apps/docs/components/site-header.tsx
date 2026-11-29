@@ -1,6 +1,8 @@
 "use client";
 
 import NextLink from "next/link";
+import { SiteMobileMenu } from "@/components/site-mobile-menu";
+import "./site-header.css";
 import { usePathname } from "next/navigation";
 import { LiftKitLogo } from "@/components/liftkit-logo";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
@@ -52,7 +54,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
     // A grid (links, slogan, actions): the slogan takes the middle and the actions sit at the right edge
     <div>
       <div
-        className="p-xs display-grid items-center gap-md "
+        className="site-header-wide p-xs display-grid items-center gap-md "
         style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
       >
         <NavigationMenu>
@@ -90,6 +92,11 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
             nativeButton={false}
           />
         </div>
+      </div>
+
+      {/* Below 992px the links above are hidden and this menu takes their place */}
+      <div className="site-header-narrow">
+        <SiteMobileMenu pages={PAGES.map(({ label, href }) => ({ label, href }))} search={children} />
       </div>
     </div>
   );

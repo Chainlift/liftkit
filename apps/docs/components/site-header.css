@@ -1,0 +1,13 @@
+/* At 992px and below the header's links collapse into the mobile menu (site-mobile-menu.tsx, WIDE_QUERY). The
+   element in the selector beats the utility class that sets the grid's display. */
+@media (max-width: 992px) {
+  div.site-header-wide {
+    display: none;
+  }
+}
+
+@media (min-width: 993px) {
+  div.site-header-narrow {
+    display: none;
+  }
+}
