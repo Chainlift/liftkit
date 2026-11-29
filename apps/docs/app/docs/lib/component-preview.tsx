@@ -160,11 +160,8 @@ export function ComponentPreview({
       case "slot":
         return (
           <GoldenBox opticalCorrection="y" scaleFactor="capline" className="w-full">
-            <div>
-              <div className="">
-                <label className="display-block subheading mb-sm font-500">{control.label}</label>
-                {/* <p className="caption color-onsurfacelow">{control.description ?? "Description missing."}</p> */}
-              </div>
+            <Field>
+              <FieldLabel className="label mb-2xs">{control.label}</FieldLabel>
               <Input
                 type="text"
                 value={currentValue}
@@ -172,7 +169,7 @@ export function ComponentPreview({
                 placeholder={control.kind === "text" ? control.placeholder : undefined}
                 className="border rounded px-2 py-1 w-full"
               />
-            </div>
+            </Field>
           </GoldenBox>
         );
 
