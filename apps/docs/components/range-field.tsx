@@ -70,7 +70,7 @@ export function RangeField({
             fontClass="label"
             inputMode="decimal"
             aria-label={`${title} value`}
-            // A fixed rem width, like the panel itself
+            // The panel is pinned (see PanelScaleStyle), so this token width stays the same as the scale factor changes
             style={{ width: "var(--lk-base-3xl)" }}
             value={draft ?? value}
             onChange={(event) => {

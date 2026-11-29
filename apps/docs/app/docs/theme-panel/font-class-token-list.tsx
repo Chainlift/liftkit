@@ -64,7 +64,7 @@ function TokenInput({
       fontClass="label"
       inputMode="decimal"
       aria-label={`${group} ${label}`}
-      // A fixed rem width, like the panel itself
+      // The panel is pinned (see PanelScaleStyle), so this token width stays the same as the scale factor changes
       style={{ width: "var(--lk-base-3xl)" }}
       value={draft ?? value}
       onChange={(event) => {
@@ -134,7 +134,7 @@ function WeightSelect({
     >
       <SelectTrigger
         aria-label={`${group} ${label}`}
-        // A fixed rem width, the same as TokenInput
+        // The same width as TokenInput
         style={{ width: "var(--lk-base-3xl)" }}
       >
         <SelectValue />
