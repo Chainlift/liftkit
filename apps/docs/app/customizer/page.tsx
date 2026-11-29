@@ -80,7 +80,7 @@ function fontClassName(fontClass: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
-export default function PlayGround() {
+export default function Customizer() {
   return (
     <div className="fixed top-0 right-0 bottom-0 left-0 flex-v overflow-hidden bg-surface">
       <SiteHeader>

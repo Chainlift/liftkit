@@ -1,7 +1,7 @@
 /*
  * Component mosaic v2 layout: cards flow into as many balanced columns as fit, up to 3. The column width is a fixed rem,
  * not a length token, because length tokens grow with the Scale Factor and the layout would reshuffle while you
- * drag that slider on the Theme Generator. Card styling comes from LiftKit.
+ * drag that slider on the Customizer. Card styling comes from LiftKit.
  */
 .mosaic-v2 {
   column-width: 18rem;

@@ -35,9 +35,9 @@ const PAGES: {
 }[] = [
   { label: "Docs", href: "/docs", isActive: (p) => p.startsWith("/docs") },
   {
-    label: "Theme Generator",
-    href: "/playground",
-    isActive: (p) => p.startsWith("/playground"),
+    label: "Customizer",
+    href: "/customizer",
+    isActive: (p) => p.startsWith("/customizer"),
   },
 ];
 

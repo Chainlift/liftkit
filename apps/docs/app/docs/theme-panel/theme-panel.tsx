@@ -136,7 +136,7 @@ const FONT_SLOT_DESCRIPTIONS: Record<number, string> = {
   3: 'Typeface used in "-mono" font class variants.',
 };
 
-/** The Theme Generator's control panel, shown as a fixed sidebar on the /playground page. */
+/** The Customizer's control panel, shown as a fixed sidebar on the /customizer page. */
 export function ThemePanel() {
   const { state, dispatch } = useTheme();
   // The open subscreen, or null for the main screen
@@ -249,9 +249,8 @@ export function ThemePanel() {
               ? seedRole.label
               : screen
                 ? screen.title
-                : "Theme builder"
+                : "Customizer"
         }
-        subtitle={!screen ? "Customize and download your theme." : undefined}
         leading={
           screen && (
             <IconButton
