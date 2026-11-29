@@ -1,4 +1,5 @@
 /// <reference path="./types/lk-color.d.ts" />
+/// <reference path="./types/lk-icon.d.ts" />
 /// <reference path="./types/lk-material.d.ts" />
 /// <reference path="./types/lk-shape.d.ts" />
 /// <reference path="./types/lk-typography.d.ts" />

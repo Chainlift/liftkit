@@ -3,7 +3,6 @@
 import React from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "../../lib/cn";
-import { IconName } from "lucide-react/dynamic";
 import { LkStateLayerProps } from "../state-layer/state-layer";
 import { Icon } from "../icon/icon";
 
@@ -22,9 +21,9 @@ export type ButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> & {
   /** Some description */
   material?: string;
   /** Some description */
-  startIcon?: IconName;
+  startIcon?: LkIconName;
   /** Some description */
-  endIcon?: IconName;
+  endIcon?: LkIconName;
   /** Some description */
   opticShiftLabelDown?: boolean;
   /** Some description */

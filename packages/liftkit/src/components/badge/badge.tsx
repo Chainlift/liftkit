@@ -2,7 +2,6 @@
  * LIFTKIT COMPONENT. Not a Base UI component: Base UI has no Badge, so LiftKit builds this one itself.
  */
 import type { ComponentProps } from "react";
-import type { IconName } from "lucide-react/dynamic";
 import { cn } from "../../lib/cn";
 import { Icon } from "../icon/icon";
 import "./lk-badge.css";
@@ -15,9 +14,9 @@ export type LkBadgeProps = Omit<ComponentProps<"span">, "color"> & {
   /** The color group the badge is painted with. @default "primary" */
   color?: LkColorWithOnToken;
   /** An icon before the label. */
-  startIcon?: IconName;
+  startIcon?: LkIconName;
   /** An icon after the label. */
-  endIcon?: IconName;
+  endIcon?: LkIconName;
   /**
    * Sizes the badge proportionally: text, padding, and gap all scale from this font class.
    * Defaults to the size of the surrounding text.

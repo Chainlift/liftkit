@@ -1,9 +1,11 @@
-import { DynamicIcon } from "lucide-react/dynamic";
-import type { IconName } from "lucide-react/dynamic";
+"use client";
+
+import { DynamicIcon, type IconName } from "lucide-react/dynamic";
+import { useCustomIcons } from "./icon-provider";
 import "./lk-icon.css";
 
 export interface LkIconProps extends React.HTMLAttributes<HTMLElement> {
-  name?: IconName;
+  name?: LkIconName;
   fontClass?: Exclude<LkFontClass, `${string}-bold` | `${string}-mono`>;
   color?: LkColor | "currentColor";
   display?: "block" | "inline-block" | "inline";
@@ -25,16 +27,31 @@ export function Icon({
   fill,
   ...props
 }: LkIconProps) {
+  // An icon registered with IconProvider wins over a lucide icon of the same name
+  const CustomIcon = useCustomIcons()[name];
+  const paint = color === "currentColor" ? "currentColor" : `var(--lk-${color})`;
   return (
     <div data-lk-component="icon" data-slot="icon" data-lk-icon-offset={opticShift} {...props} data-lk-icon-font-class={fontClass}>
-      <DynamicIcon
-        name={name}
-        width={width}
-        height={height}
-        color={color === "currentColor" ? "currentColor" : `var(--lk-${color})`}
-        strokeWidth={strokeWidth}
-        {...(fill && { fill })}
-      />
+      {CustomIcon ? (
+        <CustomIcon
+          width={width}
+          height={height}
+          color={paint}
+          strokeWidth={strokeWidth}
+          aria-hidden="true"
+          focusable="false"
+          {...(fill && { fill })}
+        />
+      ) : (
+        <DynamicIcon
+          name={name as IconName}
+          width={width}
+          height={height}
+          color={paint}
+          strokeWidth={strokeWidth}
+          {...(fill && { fill })}
+        />
+      )}
     </div>
   );
 }

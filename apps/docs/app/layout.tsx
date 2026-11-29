@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import { AppIconProvider } from "@/components/app-icon-provider";
 import { ThemeProvider } from "./docs/theme-panel/theme-context";
 import { ThemeCSSInjector } from "./docs/theme-panel/theme-css-injector";
 import { THEME_BOOT_SCRIPT } from "./docs/theme-panel/theme-boot";
@@ -39,10 +40,12 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {/* The Theme Generator's theme (saved in localStorage) applies to every page, not just /playground */}
-        <ThemeProvider>
-          <ThemeCSSInjector />
-          {children}
-        </ThemeProvider>
+        <AppIconProvider>
+          <ThemeProvider>
+            <ThemeCSSInjector />
+            {children}
+          </ThemeProvider>
+        </AppIconProvider>
       </body>
     </html>
   );

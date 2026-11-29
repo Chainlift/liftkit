@@ -1,7 +1,6 @@
 "use client";
 
 import NextLink from "next/link";
-import { GitHubGlyph } from "./github-glyph";
 import { usePathname } from "next/navigation";
 import { LiftKitLogo } from "@/components/liftkit-logo";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
@@ -84,7 +83,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           <ColorModeSwitch />
 
           <IconButton
-            customGlyph={<GitHubGlyph width="1em" height="1em" aria-hidden="true" />}
+            iconName="github"
             render={<a href="https://github.com/Chainlift/liftkit" />}
             nativeButton={false}
             showTooltip

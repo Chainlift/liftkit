@@ -8,7 +8,6 @@ import { Icon } from "../icon/icon";
 import { StateLayer } from "../state-layer/state-layer";
 import { Tooltip, TooltipContent } from "../tooltip/tooltip";
 import { LkStateLayerProps } from "../state-layer/state-layer";
-import { IconName } from "lucide-react/dynamic";
 import "./lk-icon-button.css";
 
 // declare global {
@@ -30,25 +29,9 @@ import "./lk-icon-button.css";
 //   color?: IconButtonColor<T>;
 // }
 
-/** What the button shows: a lucide icon by name, or your own glyph. Pass one. */
-type IconButtonGlyphProps =
-  | {
-      /** The name of a lucide icon. */
-      iconName: IconName;
-      customGlyph?: undefined;
-    }
-  | {
-      /**
-       * A React element, such as an svg component, rendered instead of a LiftKit Icon, for example
-       * `customGlyph={<GitHubGlyph width="1em" height="1em" aria-hidden="true" />}`. You set its size. Paint it with
-       * `currentColor` so it follows the button's color.
-       */
-      customGlyph: React.ReactElement;
-      iconName?: undefined;
-    };
-
-export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> &
-  IconButtonGlyphProps & {
+export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> & {
+  /** A lucide icon name, or the name of an icon registered with IconProvider. */
+  iconName: LkIconName;
   fontClass?: Extract<
     LkFontClass,
     | "display1"
@@ -79,7 +62,6 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
     variant = "fill",
     color = "primary",
     iconName,
-    customGlyph,
     fontClass = "body",
     stateLayerOverride,
     showTooltip = false,
@@ -122,14 +104,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
       data-slot="icon-button"
     >
       <div>
-        {customGlyph ? (
-          // Same wrapper attributes as Icon, so the icon stylesheet centers it the same way
-          <div data-lk-component="icon" data-slot="icon">
-            {customGlyph}
-          </div>
-        ) : (
-          <Icon name={iconName} strokeWidth={getIconStrokeWidth(fontClass)}></Icon>
-        )}
+        <Icon name={iconName} strokeWidth={getIconStrokeWidth(fontClass)}></Icon>
       </div>
       <StateLayer></StateLayer>
     </BaseButton>
