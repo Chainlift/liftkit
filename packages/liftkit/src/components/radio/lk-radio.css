@@ -6,10 +6,6 @@
   color: var(--lk-onsurface);
 }
 
-:where(.Caption) {
-  font-weight: 500;
-}
-
 :where(.Item) {
   display: flex;
   align-items: center;
