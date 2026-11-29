@@ -22,13 +22,6 @@
   padding-right: 1.5rem;
 }
 
-:where(.Paragraph) {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.375rem;
-  color: var(--lk-onsurface);
-}
-
 :where([data-slot="scroll-area-scrollbar"]) {
   display: flex;
   justify-content: center;
