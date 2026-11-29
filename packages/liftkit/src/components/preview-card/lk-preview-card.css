@@ -63,22 +63,6 @@
   }
 }
 
-:where(.ArrowFill) {
-  fill: canvas;
-}
-
-:where(.ArrowOuterStroke) {
-  @media (prefers-color-scheme: light) {
-    fill: var(--lk-outlinevariant);
-  }
-}
-
-:where(.ArrowInnerStroke) {
-  @media (prefers-color-scheme: dark) {
-    fill: var(--lk-outlinevariant);
-  }
-}
-
 :where([data-slot="popup-content"]) {
   width: min-content;
   display: flex;
