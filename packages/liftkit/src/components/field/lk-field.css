@@ -2,7 +2,6 @@
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: var(--lk-base-xs);
   width: 100%;
   max-width: 100%;
 }
@@ -12,7 +11,8 @@
   line-height: var(--lk-label-line-height);
   letter-spacing: var(--lk-label-letter-spacing);
   font-weight: 500;
-  color: var(--lk-onsurface);
+  color: var(--lk-error);
+  margin-bottom: var(--lk-base-sm);
 }
 
 :where([data-slot="field"] input) {
