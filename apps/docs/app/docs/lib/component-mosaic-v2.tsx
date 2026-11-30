@@ -1289,9 +1289,7 @@ function MapLegendCard() {
                 <div className="callout font-500">{zone.name}</div>
                 <div className={`caption ${zone.variant}`}>{zone.note}</div>
                 {/* After dark, the lights switch to the dim tone */}
-                <div className={`rounded-2xs mt-xs px-xs ${zone.dim} ${zone.onFixed}`}>
-                  <span className="caption">After dark</span>
-                </div>
+                <Badge fontClass="caption" label="After dark" className={`mt-xs w-full ${zone.dim} ${zone.onFixed}`} />
               </div>
             ))}
             {/* A closed ride: the scrim dims the tile under its text */}
@@ -1320,9 +1318,7 @@ function MapLegendCard() {
           <Badge key={label} fontClass="caption" color={color} label={label} />
         ))}
         <Badge fontClass="caption" color="surfacevariant" label="Unknown" />
-        <span className="rounded-2xs px-xs bg-shadow">
-          <span className="caption color-inverseonsurface">Shaded seating</span>
-        </span>
+        <Badge fontClass="caption" label="Shaded seating" className="bg-shadow color-inverseonsurface" />
       </div>
       <p className="caption color-onsurfacelow">Colors in the key match the ride and staff cards.</p>
     </MosaicCard>

@@ -8,8 +8,6 @@
   vertical-align: middle;
   padding-block: var(--lk-base-2xs);
   padding-inline: var(--lk-base-xs);
-  background: var(--lk-badge-bg);
-  color: var(--lk-badge-fg);
   line-height: var(--lk-halfstep);
 
   /* A transparent border keeps fill and outline badges the same height. Borders don't follow the scale factor. */
@@ -23,7 +21,9 @@
 }
 
 :where([data-lk-component="badge"]) {
-  /* These can be overridden. A font class sets its own size and weight. */
+  /* These can be overridden: a bg-* or color-* class on the badge wins. A font class sets its own size and weight. */
+  background: var(--lk-badge-bg);
+  color: var(--lk-badge-fg);
 
   font-weight: var(--lk-label-font-weight);
   font-family: inherit;
