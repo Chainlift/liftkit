@@ -101,7 +101,7 @@ export default function Customizer() {
               <TabsTab value="all-components">List view</TabsTab>
               <TabsTab value="font-classes">Font Classes</TabsTab>
               <TabsTab value="colors">Colors</TabsTab>
-              <TabsTab value="system">System</TabsTab>
+              <TabsTab value="tokens">Tokens</TabsTab>
               <TabsIndicator />
             </TabsList>
             <ScrollArea className="w-full max-w-full fill-container overflow-hidden">
@@ -151,7 +151,7 @@ export default function Customizer() {
                       <ColorTones />
                     </Section>
                   </TabsPanel>
-                  <TabsPanel value="system" className="flex-grow">
+                  <TabsPanel value="tokens" className="flex-grow">
                     <Section padding="xl" className="w-full self-stretch ">
                       <SystemSheet />
                     </Section>

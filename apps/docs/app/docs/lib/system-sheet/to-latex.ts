@@ -1,6 +1,6 @@
 /**
  * Turns a CSS token value (the `calc()` / `round()` / `pow()` / `var()` subset liftkit-core.css uses) into LaTeX.
- * Docs-only: part of the System tab, not the LiftKit library.
+ * Docs-only: part of the Tokens tab, not the LiftKit library.
  */
 
 type Tex = { tex: string; prec: 0 | 1 | 2 }; // 0 = sum, 1 = product, 2 = atom (never needs parentheses)

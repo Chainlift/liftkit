@@ -1,4 +1,4 @@
-/* Docs-only styles for the System tab (not part of the LiftKit library). Spacing and colors use LiftKit tokens.
+/* Docs-only styles for the Tokens tab (not part of the LiftKit library). Spacing and colors use LiftKit tokens.
    The measurement chrome (1px line, cap height) is fixed on purpose: the instrument must not scale with what it measures. */
 
 .system-sheet {

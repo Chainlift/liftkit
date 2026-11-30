@@ -2,12 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 
 /**
- * Docs-only: reads LiftKit's utility stylesheets at build time and lists their classes. Mirrors how the System tab
+ * Docs-only: reads LiftKit's utility stylesheets at build time and lists their classes. Mirrors how the Tokens tab
  * reads liftkit-core.css, so there is no hand-written data to keep in sync.
  */
 
 const UTILITIES_DIR = path.join(process.cwd(), "node_modules", "liftkit", "src", "css");
-/** liftkit-core.css holds the tokens (shown in the System tab) and index.css only imports the others. */
+/** liftkit-core.css holds the tokens (shown in the Tokens tab) and index.css only imports the others. */
 const SKIPPED_FILES = new Set(["liftkit-core.css", "index.css"]);
 
 export type UtilityClass = { selector: string; declarations: string[] };
