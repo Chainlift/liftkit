@@ -84,7 +84,7 @@ export const TOKEN_MAP: Record<string, TokenGroup> = {
   neutral: {
     seedRole: "neutral",
     tokens: {
-      surface:                 { cssVar: "surface",                 displayName: "Surface",                   description: "Default surface for components",                              defaultTone: { light: 100, dark: 22 } },
+      surface:                 { cssVar: "surface",                 displayName: "Surface",                   description: "Default surface for components",                              defaultTone: { light: 100, dark: 6 } },
       onSurface:               { cssVar: "onsurface",               displayName: "On Surface",                description: "Foreground color when background is Surface",                 defaultTone: { light: 10, dark: 90 } },
       surfaceDim:              { cssVar: "surfacedim",              displayName: "Surface Dim",               description: "A dimmer surface for recessed areas",                         defaultTone: { light: 87, dark: 6 } },
       surfaceBright:           { cssVar: "surfacebright",           displayName: "Surface Bright",            description: "A brighter surface for raised areas and inputs",              defaultTone: { light: 100, dark: 24 } },
