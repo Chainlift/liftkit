@@ -69,7 +69,7 @@ const SCREENS = [
   {
     id: "color",
     title: "Color",
-    description: "Create a color system, or choose from a preset",
+    description: "Create a color system from a source color",
   },
   {
     id: "typography",
@@ -311,29 +311,57 @@ export function ThemePanel() {
         <ScrollAreaViewport ref={viewportRef}>
           {/* minWidth 0 so a long, unwrapped value can't widen the panel: the content defaults to min-width: fit-content */}
           <ScrollAreaContent className="p-0" style={{ gap: 0, minWidth: 0 }}>
-            {/* The main screen's rows run edge to edge; the subscreens keep the padding */}
+            {/* The main screen's cards and the subscreens share the same padding */}
             <GoldenBox
               scaleFactor="heading"
               opticalCorrection="y"
-              noPadding={screen ? "none" : "all"}
+              noPadding="none"
             >
-              {!screen &&
-                SCREENS.map((item, index) => (
-                  <ControlListItem
-                    key={item.id}
-                    isLink
-                    onSelect={() => setScreen(item)}
-                    goldenBoxProps={{
-                      className:
-                        index < SCREENS.length - 1
-                          ? "border-b border-color-outlinevariant"
-                          : undefined,
-                    }}
-                    title={item.title}
-                    description={item.description}
-                    trailingMeta={<Icon name="chevron-right" />}
-                  />
-                ))}
+              {!screen && (
+                <div className="flex-v gap-md">
+                  <Card
+                    noPadding="all"
+                    scaleFactor="label"
+                    className="bg-surfacecontainerlow border border-color-outlinevariant"
+                  >
+                    <ControlListItem
+                      title="Preset"
+                      description="Colors, typography and scaling in one."
+                      titleMeta={
+                        <ResetFieldButton
+                          label="preset"
+                          disabled={state.activePresetId === null}
+                          // Clears the preset binding and leaves everything else as it is, like choosing Custom
+                          onReset={() =>
+                            dispatch({
+                              type: "LOAD",
+                              state: { ...state, activePresetId: null },
+                            })
+                          }
+                        />
+                      }
+                    >
+                      <PresetSelect />
+                    </ControlListItem>
+                  </Card>
+                  {SCREENS.map((item) => (
+                    <Card
+                      key={item.id}
+                      noPadding="all"
+                      scaleFactor="label"
+                      className="bg-surfacecontainerlow border border-color-outlinevariant"
+                    >
+                      <ControlListItem
+                        isLink
+                        onSelect={() => setScreen(item)}
+                        title={item.title}
+                        description={item.description}
+                        trailingMeta={<Icon name="chevron-right" />}
+                      />
+                    </Card>
+                  ))}
+                </div>
+              )}
               {screen?.id === "color" && !seedRole && (
                 <div className="flex-v gap-lg">
                   <div>
@@ -349,28 +377,6 @@ export function ThemePanel() {
                       scaleFactor="label"
                       className="bg-surfacecontainerlow border border-color-outlinevariant"
                     >
-                      <ControlListItem
-                        goldenBoxProps={{
-                          className: "border-b border-color-outlinevariant",
-                        }}
-                        title="Preset"
-                        description="Start from a ready-made theme."
-                        titleMeta={
-                          <ResetFieldButton
-                            label="preset"
-                            disabled={state.activePresetId === null}
-                            // Clears the preset binding and leaves everything else as it is, like choosing Custom
-                            onReset={() =>
-                              dispatch({
-                                type: "LOAD",
-                                state: { ...state, activePresetId: null },
-                              })
-                            }
-                          />
-                        }
-                      >
-                        <PresetSelect />
-                      </ControlListItem>
                       <ControlListItem
                         goldenBoxProps={{
                           className: "border-b border-color-outlinevariant",
