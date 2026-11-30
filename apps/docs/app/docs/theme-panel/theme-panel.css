@@ -11,3 +11,63 @@
   min-width: 0;
   max-width: 10ch;
 }
+
+/* Screen changes in the panel (panel-transition.ts): the old screen slides out and the new one slides in. The group
+   clips to the screen's box, so the slide stays inside the panel. */
+.lk-panel-screen {
+  view-transition-name: lk-panel-screen;
+}
+
+::view-transition-group(lk-panel-screen) {
+  overflow: clip;
+}
+
+::view-transition-old(lk-panel-screen),
+::view-transition-new(lk-panel-screen) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+html[data-panel-nav="forward"]::view-transition-old(lk-panel-screen) {
+  animation-name: lk-panel-out-left;
+}
+
+html[data-panel-nav="forward"]::view-transition-new(lk-panel-screen) {
+  animation-name: lk-panel-in-right;
+}
+
+html[data-panel-nav="back"]::view-transition-old(lk-panel-screen) {
+  animation-name: lk-panel-out-right;
+}
+
+html[data-panel-nav="back"]::view-transition-new(lk-panel-screen) {
+  animation-name: lk-panel-in-left;
+}
+
+@keyframes lk-panel-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes lk-panel-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes lk-panel-out-left {
+  to {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+}
+
+@keyframes lk-panel-out-right {
+  to {
+    transform: translateX(30%);
+    opacity: 0;
+  }
+}

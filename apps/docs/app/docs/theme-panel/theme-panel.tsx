@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import "./theme-panel.css";
+import { navigatePanel } from "./panel-transition";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -260,9 +261,11 @@ export function ThemePanel() {
               aria-label="Back"
               title="Back"
               onClick={() => {
-                if (fontClass) setFontClass(null);
-                else if (seedRole) setSeedRole(null);
-                else setScreen(null);
+                navigatePanel(() => {
+                  if (fontClass) setFontClass(null);
+                  else if (seedRole) setSeedRole(null);
+                  else setScreen(null);
+                }, "back");
               }}
             />
           )
@@ -307,7 +310,7 @@ export function ThemePanel() {
         </Menu>
       </PanelHeader>
 
-      <ScrollArea className="w-full max-w-full fill-container overflow-hidden">
+      <ScrollArea className="lk-panel-screen w-full max-w-full fill-container overflow-hidden">
         <ScrollAreaViewport ref={viewportRef}>
           {/* minWidth 0 so a long, unwrapped value can't widen the panel: the content defaults to min-width: fit-content */}
           <ScrollAreaContent className="p-0" style={{ gap: 0, minWidth: 0 }}>
@@ -353,7 +356,7 @@ export function ThemePanel() {
                     >
                       <ControlListItem
                         isLink
-                        onSelect={() => setScreen(item)}
+                        onSelect={() => navigatePanel(() => setScreen(item), "forward")}
                         title={item.title}
                         description={item.description}
                         trailingMeta={<Icon name="chevron-right" />}
@@ -450,7 +453,7 @@ export function ThemePanel() {
                         <ControlListItem
                           key={role.key}
                           isLink
-                          onSelect={() => setSeedRole(role)}
+                          onSelect={() => navigatePanel(() => setSeedRole(role), "forward")}
                           goldenBoxProps={{
                             className:
                               index < SEED_ROLES.length - 1
@@ -544,7 +547,7 @@ export function ThemePanel() {
                         <ControlListItem
                           key={group.key}
                           isLink
-                          onSelect={() => setFontClass(group)}
+                          onSelect={() => navigatePanel(() => setFontClass(group), "forward")}
                           goldenBoxProps={{
                             className:
                               index < FONT_GROUPS.length - 1
