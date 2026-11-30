@@ -196,6 +196,63 @@ export const PRESETS: ThemePreset[] = [
       },
     },
   },
+  {
+    id: "jelly",
+    name: "Jelly",
+    masterSeed: "#8152a7",
+    seedColors: {
+      primary: "#78499e",
+      secondary: "#724b72",
+      tertiary: "#7a5765",
+      error: "#8f325b",
+      neutral: "#634b68",
+      neutralVariant: "#606476",
+      success: "#3d7166",
+      warning: "#a17145",
+      info: "#004ee7",
+    },
+    schemeVariant: "fidelity",
+    scaleFactor: 1.5,
+    fontFamilies: ["Space Grotesk", "Nunito", ""],
+    fontAssignments: {
+      ...DEFAULT_FONT_ASSIGNMENTS,
+      display1: 1,
+      display2: 2,
+      title1: 2,
+      title2: 2,
+      title3: 2,
+      heading: 2,
+      body: 1,
+      callout: 1,
+      subheading: 1,
+      label: 1,
+      caption: 1,
+      capline: 1,
+    },
+    // From an export of the Customizer (jelly.json). Its color mode (Dark at export), per-class font weights and font
+    // size steps aren't part of a preset.
+    toneOverrides: {
+      light: {
+        surface: 98,
+        surfaceContainerLowest: 98,
+        surfaceBright: 99,
+        onSurface: 30,
+        onSurfaceLow: 35,
+        onSurfaceLowest: 40,
+        scrim: 30,
+        shadow: 35,
+        inverseSurface: 39,
+      },
+      dark: {
+        inverseSurface: 80,
+        surface: 6,
+        surfaceContainerLowest: 6,
+        onSurfaceLowest: 65,
+        onSurfaceLow: 75,
+        onSurface: 84,
+      },
+    },
+  },
 ];
 
 export function findPreset(id: string | null): ThemePreset | undefined {
