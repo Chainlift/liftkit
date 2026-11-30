@@ -24,6 +24,7 @@
   p > code {
     background-color: var(--lk-surfacecontainerhigh);
     padding: 0px var(--lk-base-2xs);
+    border-radius: var(--lk-base-3xs);
   }
 
   .left-sidebar {

@@ -34,8 +34,13 @@ pre.shiki {
   line-height: var(--lk-body-line-height);
 }
 
+/* Inline code is the subheading-mono font class: the theme's monospace typeface (slot 3), its size, weight and
+   letter spacing. A fenced block's code is excluded; it is styled through pre.shiki above. */
 :not(pre) > code {
+  font-family: var(--lk-font-family-3, monospace);
   font-size: var(--lk-subheading-font-size);
+  font-weight: var(--lk-subheading-mono-font-weight);
+  letter-spacing: var(--lk-subheading-letter-spacing);
 }
 
 @media (prefers-color-scheme: dark) {
