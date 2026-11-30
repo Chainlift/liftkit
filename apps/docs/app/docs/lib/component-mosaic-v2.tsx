@@ -185,16 +185,19 @@ function MosaicCard({
   description,
   action,
   color,
+  className = "shadow-xs bg-surfacecontainer",
   children,
 }: {
   title?: string;
   description?: string;
   action?: ReactNode;
   color?: LkColorWithOnToken;
+  /** Replaces the default shadow and background, e.g. so the card's own color group shows. */
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <Card className="shadow-xs bg-surfacecontainer" scaleFactor="heading" color={color} opticalCorrection="top">
+    <Card className={className} scaleFactor="heading" color={color} opticalCorrection="top">
       {title && (
         <div className="flex items-start justify-between gap-md mb-md">
           <div>
@@ -366,10 +369,10 @@ function ParkHeader() {
 
 function TodayCard() {
   return (
-    <MosaicCard color="primarycontainer">
+    <MosaicCard color="inversesurface" className="shadow-xs">
       <div className="subheading mb-2xs">Guests in the park</div>
       <div className="display2-bold mb-xs">18,420</div>
-      <div className="flex items-center gap-2xs callout mb-lg">
+      <div className="flex items-center gap-2xs callout mb-lg color-inverseprimary">
         <Icon name="trending-up" aria-hidden="true" />
         12% above last Saturday
       </div>
@@ -386,7 +389,7 @@ function TodayCard() {
         <LabeledRow label="Group bookings" value="1,870" />
       </div>
       <Separator className="my-md" />
-      <p className="caption color-onsurfacelowest">Capacity cap is 25,000 guests. Gates pause entry at 95%.</p>
+      <p className="caption">Capacity cap is 25,000 guests. Gates pause entry at 95%.</p>
     </MosaicCard>
   );
 }
@@ -927,32 +930,6 @@ function SurfaceLevelsCard() {
   );
 }
 
-// ─── Park banner ────────────────────────────────────────
-
-/** The night's headline: the largest and smallest font classes, on inverse colors. */
-function ParkBanner() {
-  return (
-    <Section padding="xl" className="bg-inversesurface color-inverseonsurface rounded-sm mb-lg">
-      <Container maxWidth="none" className="gap-sm">
-        <span className="capline color-inverseprimary">Saturday special</span>
-        <h2 className="display1-bold">Lantern Night</h2>
-        <p className="title1">Glowing parades, late rides, and fireworks at 9.</p>
-        <div className="flex items-center gap-sm flex-wrap mt-sm">
-          <Button startIcon="ticket">Plan your visit</Button>
-          <IconButton
-            iconName="calendar-days"
-            variant="outline"
-            color="primarycontainer"
-            aria-label="Show the full schedule"
-            showTooltip
-            tooltipContent="Full schedule"
-          />
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
 // ─── Plan a visit ───────────────────────────────────────
 
 const ZONES = [
@@ -1426,7 +1403,6 @@ export function ComponentMosaicV2() {
   return (
     <div className="w-full">
       <ParkHeader />
-      <ParkBanner />
       <div className="mosaic-v2">
         <TodayCard />
         <CommandCard />
