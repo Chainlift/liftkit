@@ -11,3 +11,10 @@
     display: none;
   }
 }
+
+/* Below 600px there is no room for the slogan; it would be a stub of an ellipsis, so it steps aside. */
+@media (max-width: 600px) {
+  .site-header-slogan {
+    display: none;
+  }
+}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SLOGANS } from "@/content/slogans";
+import { WaveText } from "@/components/wave-text";
 import "./random-slogan.css";
 
 const STORAGE_KEY = "lk-slogans-seen-v1";
@@ -46,19 +47,21 @@ function pickSlogan(slogans: string[]): string {
   return choice;
 }
 
+/** The slogan picked for this page load. Module-level, so every component that shows it shares the one pick. */
+let pageSlogan: string | null = null;
+
 /**
- * The slogan for this page load, picked in the browser: null until it's picked (and on the server). Every page that
- * shows a slogan calls this once, so each page load uses up one slogan from the round (see pickSlogan).
+ * The slogan for this page load, picked in the browser: null until it's picked (and on the server). The first call
+ * uses up one slogan from the round (see pickSlogan); every other component, and every page you navigate to, then
+ * shows that same one, so the header and the home page hero always agree.
  */
 export function useSlogan(): string | null {
   const [slogan, setSlogan] = useState<string | null>(null);
-  // React's dev double-mount would otherwise pick twice and use up two slogans
-  const picked = useRef(false);
 
   useEffect(() => {
-    if (picked.current || SLOGANS.length === 0) return;
-    picked.current = true;
-    setSlogan(pickSlogan(SLOGANS));
+    if (SLOGANS.length === 0) return;
+    pageSlogan ??= pickSlogan(SLOGANS);
+    setSlogan(pageSlogan);
   }, []);
 
   return slogan;
@@ -88,7 +91,7 @@ export function RandomSlogan({ className }: { className?: string }) {
 }
 
 /**
- * The slogan in the middle of the navbar on every page but the home page (which shows it large). One line, cut with an
+ * The slogan in the middle of the navbar, on every page: one line, with the wave rolling through it, cut with an
  * ellipsis when the navbar is too narrow. Hidden until picked, like the home one, but it keeps its space.
  */
 export function NavbarSlogan() {
@@ -97,12 +100,12 @@ export function NavbarSlogan() {
   if (SLOGANS.length === 0) return null;
 
   return (
-    <span
-      className="display-block caption color-onsurfacelow nowrap"
+    <div
+      className="navbar-slogan caption color-onsurfacelow"
       title={slogan ?? undefined}
       style={slogan === null ? { visibility: "hidden" } : undefined}
     >
-      {slogan ?? SLOGANS[0]}
-    </span>
+      <WaveText>{slogan ?? SLOGANS[0]}</WaveText>
+    </div>
   );
 }

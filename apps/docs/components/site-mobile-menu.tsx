@@ -14,6 +14,7 @@ import {
 } from "liftkit";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
+import { NavbarSlogan } from "@/components/random-slogan";
 
 /** The breakpoint where the header's links collapse into this menu (see site-header.css). */
 const WIDE_QUERY = "(min-width: 993px)";
@@ -72,8 +73,14 @@ export function SiteMobileMenu({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <div className="p-xs flex-h items-center justify-between gap-md">
+      <div
+        className="p-xs display-grid items-center gap-md"
+        style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
+      >
         <DialogTrigger render={<Button variant="text" startIcon="menu" label="Menu" />} />
+        <div className="site-header-slogan" style={{ minWidth: 0 }}>
+          <NavbarSlogan />
+        </div>
         {actions}
       </div>
       <DialogPortal>

@@ -79,6 +79,11 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           </NavigationMenuList>
         </NavigationMenu>
 
+        {/* The middle column: the slogan, centered in the space the links and actions leave, ellipsized when it's tight */}
+        <div className="site-header-slogan" style={{ minWidth: 0 }}>
+          <NavbarSlogan />
+        </div>
+
         <div className="flex-h items-center gap-sm" style={{ justifySelf: "end" }}>
           {children}
           <RandomThemeButton />

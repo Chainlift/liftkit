@@ -1,0 +1,39 @@
+/* Docs-only: a sine wave that travels along text. One animation moves --wave-phase through a full turn; every letter
+   reads the phase plus its own offset (its index times --wave-step, set by WaveText), so the letters line up on a
+   single sine curve that scrolls forever. Rise and timing are variables on the element. */
+
+@property --wave-phase {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+[data-wave-text] {
+  --wave-rise: 0.18em; /* how far a letter lifts at the crest (and drops at the trough) */
+  --wave-duration: 3.2s; /* one full cycle of the wave passing a letter */
+  animation: wave-text-phase var(--wave-duration) linear infinite;
+}
+
+/* Words stay whole when the line wraps */
+[data-wave-word] {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-wave-letter] {
+  display: inline-block;
+  transform: translateY(calc(sin(var(--wave-phase) + var(--wave-index) * var(--wave-step)) * var(--wave-rise) * -1));
+}
+
+@keyframes wave-text-phase {
+  to {
+    --wave-phase: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wave-text] {
+    --wave-rise: 0em;
+    animation: none;
+  }
+}
