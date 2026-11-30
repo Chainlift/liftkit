@@ -1404,14 +1404,14 @@ export function ComponentMosaicV2() {
     <div className="w-full">
       <ParkHeader />
       <div className="mosaic-v2">
-        <TodayCard />
+        <MaintenanceCard />
         <CommandCard />
         <ParkMapCard />
         <RideStatusCard />
         <CrowdingCard />
         <WeatherCard />
         <StaffCard />
-        <MaintenanceCard />
+        <TodayCard />
         <SurfaceLevelsCard />
         <GuestRequestsCard />
         <PromoCard />
