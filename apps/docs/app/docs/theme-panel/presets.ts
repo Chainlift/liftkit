@@ -206,7 +206,7 @@ export const PRESETS: ThemePreset[] = [
       tertiary: "#7a5765",
       error: "#8f325b",
       neutral: "#634b68",
-      neutralVariant: "#606476",
+      neutralVariant: "#706076",
       success: "#3d7166",
       warning: "#a17145",
       info: "#004ee7",
@@ -229,19 +229,26 @@ export const PRESETS: ThemePreset[] = [
       caption: 1,
       capline: 1,
     },
-    // From an export of the Customizer (jelly.json). Its color mode (Dark at export), per-class font weights and font
+    // From an export of the Customizer (jelly.json). Its color mode (Light at export), per-class font weights and font
     // size steps aren't part of a preset.
     toneOverrides: {
       light: {
-        surface: 98,
-        surfaceContainerLowest: 98,
-        surfaceBright: 99,
+        surface: 94,
+        surfaceContainerLowest: 95,
+        surfaceBright: 95,
         onSurface: 30,
         onSurfaceLow: 35,
         onSurfaceLowest: 40,
         scrim: 30,
         shadow: 35,
         inverseSurface: 39,
+        primary: 45,
+        surfaceContainerLow: 93,
+        surfaceContainer: 91,
+        surfaceContainerHigh: 88,
+        surfaceContainerHighest: 84,
+        outline: 51,
+        outlineVariant: 76,
       },
       dark: {
         inverseSurface: 80,
