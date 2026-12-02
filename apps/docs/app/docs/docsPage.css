@@ -21,8 +21,7 @@
     margin: 0;
   }
 
-  /* Inline code and links in prose: paragraphs, list items (tight lists have no <p>), table cells, quotes and headings */
-  :is(p, li, td, th, blockquote, h2, h3, h4) > code {
+  p > code {
     background-color: var(--lk-surfacecontainerhigh);
     padding: 0px var(--lk-base-2xs);
     border-radius: var(--lk-base-3xs);
@@ -58,7 +57,7 @@
     padding-left: var(--lk-base-md);
   }
 
-  :is(p, li, td, th, blockquote, h2, h3, h4) > a {
+  p > a {
     color: var(--lk-primary);
     font-weight: 500, inherit;
     text-decoration: underline;
