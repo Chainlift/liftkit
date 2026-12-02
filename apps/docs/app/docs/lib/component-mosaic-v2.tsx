@@ -378,9 +378,9 @@ function TodayCard() {
       </div>
       <Meter value={74} className="mb-lg">
         <MeterLabel>Park capacity</MeterLabel>
-        <MeterValue />
+        <MeterValue className="color-inverseonsurface" />
         <MeterTrack>
-          <MeterIndicator />
+          <MeterIndicator className="bg-inverseprimary" />
         </MeterTrack>
       </Meter>
       <div className="flex-v gap-xs">
@@ -960,7 +960,7 @@ function PlanVisitCard() {
         }}
       >
         <Fieldset>
-          <FieldsetLegend >Party details</FieldsetLegend>
+          <FieldsetLegend>Party details</FieldsetLegend>
           <div className="flex-v gap-md mb-lg">
             <Autocomplete items={ATTRACTIONS}>
               <Field>
@@ -1293,11 +1293,6 @@ function MapLegendCard() {
               </div>
             ))}
             {/* A closed ride: the scrim dims the tile under its text */}
-            <div className="relative isolate overflow-hidden rounded-xs p-sm bg-surfacebright border border-color-outline">
-              <div className="scrim" />
-              <div className="callout font-500 color-onsurface">Skyfall Tower</div>
-              <div className="caption color-onsurfacevariant">Closed for inspection</div>
-            </div>
           </div>
         </ContextMenuTrigger>
         <ContextMenuPortal>
@@ -1318,7 +1313,6 @@ function MapLegendCard() {
           <Badge key={label} fontClass="caption" color={color} label={label} />
         ))}
         <Badge fontClass="caption" color="surfacevariant" label="Unknown" />
-        <Badge fontClass="caption" label="Shaded seating" className="bg-shadow color-inverseonsurface" />
       </div>
       <p className="caption color-onsurfacelow">Colors in the key match the ride and staff cards.</p>
     </MosaicCard>
