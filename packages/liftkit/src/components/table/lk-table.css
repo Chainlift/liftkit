@@ -35,6 +35,8 @@
   }
 }
 
-:where([data-lk-component="table-body"] [data-lk-component="table-row"]:last-child [data-lk-component="table-cell"]) {
+/* The last row has no bottom border. It matches the structure (tbody, tr), not the part attributes, so it also
+   works for tables whose rows are plain elements, like the docs' Markdown tables. */
+:where([data-lk-component="table"] tbody tr:last-child [data-lk-component="table-cell"]) {
   border-bottom: none;
 }
