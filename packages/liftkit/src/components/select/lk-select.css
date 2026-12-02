@@ -31,7 +31,7 @@
   margin: 0;
   outline: 0;
   border: 1px solid var(--lk-outlinevariant);
-  border-radius: var(--lk-base-xs);
+  border-radius: var(--lk-input-radius);
   width: 100%;
   background-color: var(--lk-surfacebright);
   font-family: inherit;

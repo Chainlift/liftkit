@@ -8,8 +8,9 @@
 
   margin: 0;
   border: 1px solid var(--lk-outlinevariant);
+  border-radius: var(--lk-input-radius);
   width: 100%;
-  border-radius: var(--lk-base-2xs);
+
   font-family: inherit;
   font-size: 1em;
   background-color: var(--lk-surfacebright);

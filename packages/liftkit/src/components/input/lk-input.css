@@ -9,7 +9,7 @@
   width: 100%;
   line-height: var(--lk-halfstep);
 
-  border-radius: var(--lk-base-xs);
+  border-radius: var(--lk-input-radius);
   font-family: inherit;
 
   background-color: var(--lk-surfacebright);

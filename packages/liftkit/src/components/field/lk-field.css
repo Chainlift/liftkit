@@ -22,7 +22,7 @@
   margin: 0;
   border: 1px solid var(--lk-outlinevariant);
   width: 100%;
-  border-radius: var(--lk-base-xs);
+  border-radius: var(--lk-input-radius);
   font-family: inherit;
   font-size: 1em;
   line-height: var(--lk-halfstep);

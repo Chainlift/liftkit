@@ -20,7 +20,7 @@ and I'm not contradicting it right now.
   padding-inline: var(--lk-base-sm);
   line-height: var(--lk-halfstep);
 
-  border-radius: var(--lk-base-xs);
+  border-radius: var(--lk-input-radius);
   font-family: inherit;
   font-size: 1em;
   background-color: var(--lk-surfacebright);
