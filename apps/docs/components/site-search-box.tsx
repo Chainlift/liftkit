@@ -22,8 +22,8 @@ const SEARCH_WIDTH = { width: "var(--site-search-width, 14rem)" };
 export function SiteSearchBox({ pages }: { pages: SearchPage[] }) {
   return (
     <div style={SEARCH_WIDTH}>
-      <Autocomplete items={pages} itemToStringValue={(page) => page.title}>
-        <AutocompleteInput aria-label="Search pages" placeholder="Search pages" />
+      <Autocomplete  items={pages} itemToStringValue={(page) => page.title}>
+        <AutocompleteInput className="subheading" aria-label="Search documentation" placeholder="Search documentation" />
         <AutocompletePortal>
           <AutocompletePositioner sideOffset={4} align="end">
             <AutocompletePopup style={{ minWidth: "18rem" }}>

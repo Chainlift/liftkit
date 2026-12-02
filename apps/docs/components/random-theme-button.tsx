@@ -12,11 +12,11 @@ export function RandomThemeButton() {
   const { state, dispatch } = useTheme();
   return (
     <IconButton
-      variant="outline"
-      fontClass="body"
+      variant="text"
       showTooltip
       tooltipContent="Random theme"
       iconName="dices"
+      iconSizeModifier="halfstep"
       onClick={() => {
         const others = PRESETS.filter((preset) => preset.id !== state.activePresetId);
         const pool = others.length > 0 ? others : PRESETS;

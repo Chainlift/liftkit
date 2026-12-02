@@ -51,24 +51,34 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    // A grid (links, slogan, actions): the slogan takes the middle and the actions sit at the right edge
+    // A grid (logo, page links, actions): the page links are centered, and the actions sit at the right edge
     <div>
       <div
         className="site-header-wide p-xs display-grid items-center gap-md "
-        style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
+        style={{ gridTemplateColumns: "minmax(auto, 1fr) auto minmax(auto, 1fr)" }}
       >
         <NavigationMenu>
           <NavigationMenuList className="gap-sm justify-between">
             <NavigationMenuItem>
               <NavigationMenuLink
                 aria-label="LiftKit home"
-                className="flex flex-col gap-xs color-onsurface"
+                className="flex flex-col  gap-xs color-onsurface items-start"
                 render={<NextLink href="/" />}
               >
-                <LiftKitLogo className="h-md" />
+                <div className="flex items-center gap-sm">
+                  <LiftKitLogo className="h-md" />{" "}
+                  <Badge fontClass="caption" color="surfacecontainerhighest" startIcon="rocket" label="v2.0.0-alpha" />
+                </div>
+                <NavbarSlogan />
               </NavigationMenuLink>
             </NavigationMenuItem>
 
+          </NavigationMenuList>
+        </NavigationMenu>
+
+        {/* The page links, centered in the middle column */}
+        <NavigationMenu style={{ justifySelf: "center" }}>
+          <NavigationMenuList className="gap-sm justify-between">
             {PAGES.map(({ label, href, isActive }) => (
               <NavigationMenuItem key={href}>
                 <NavigationMenuLink active={isActive(pathname)} render={<NextLink href={href} />}>
@@ -79,21 +89,18 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* The middle column: the slogan, centered in the space the links and actions leave, ellipsized when it's tight */}
-        <div className="site-header-slogan" style={{ minWidth: 0 }}>
-          <NavbarSlogan />
-        </div>
-
-        <div className="flex-h items-center gap-sm" style={{ justifySelf: "end" }}>
+        <div className="flex-h items-center gap-md" style={{ justifySelf: "end" }}>
           {children}
-          <RandomThemeButton />
+          <Separator orientation="vertical" className="h-md" />
           <ColorModeSwitch />
-
+          <RandomThemeButton />
+          <Separator orientation="vertical" className="h-md" />
           <Button
             variant="text"
+            color="primary"
             startIcon="github"
             label="GitHub"
-            render={<a href="https://github.com/Chainlift/liftkit" />}
+            render={<a href="https://github.com/Chainlift/liftkit" target="_blank" rel="noopener noreferrer" />}
             nativeButton={false}
           />
         </div>

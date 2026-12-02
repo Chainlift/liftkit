@@ -67,6 +67,7 @@ export function SiteMobileMenu({
         aria-label="LiftKit on GitHub"
         render={<a href="https://github.com/Chainlift/liftkit" target="_blank" rel="noopener noreferrer" />}
         nativeButton={false}
+        iconSizeModifier="halfstep"
       />
     </div>
   );
