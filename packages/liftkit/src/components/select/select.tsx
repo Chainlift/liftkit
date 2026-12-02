@@ -69,8 +69,17 @@ function SelectPortal({ ...props }: SelectPrimitive.Portal.Props) {
   return <SelectPrimitive.Portal {...props} />;
 }
 
-function SelectPositioner({ className, ...props }: SelectPrimitive.Positioner.Props) {
-  return <SelectPrimitive.Positioner data-slot="select-positioner" className={cn(className)} {...props} />;
+function SelectPositioner({ className, alignItemWithTrigger = false, ...props }: SelectPrimitive.Positioner.Props) {
+  // Off by default: the menu opens below the trigger. Lined up over the trigger, a low selected item put the popup's
+  // scroll-up arrow under the pointer, which scrolled the list to the top on its own.
+  return (
+    <SelectPrimitive.Positioner
+      data-slot="select-positioner"
+      alignItemWithTrigger={alignItemWithTrigger}
+      className={cn(className)}
+      {...props}
+    />
+  );
 }
 
 function SelectPopup({ className, ...props }: SelectPrimitive.Popup.Props) {
