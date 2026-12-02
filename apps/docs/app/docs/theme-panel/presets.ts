@@ -260,6 +260,42 @@ export const PRESETS: ThemePreset[] = [
       },
     },
   },
+  {
+    id: "grayscale",
+    name: "Grayscale",
+    masterSeed: "#000000",
+    seedColors: {
+      primary: "#5e5e5e",
+      secondary: "#5e5e5e",
+      tertiary: "#5e5e5e",
+      error: "#ba1a1a",
+      neutral: "#5e5e5e",
+      neutralVariant: "#5e5e5e",
+      success: "#006b55",
+      warning: "#7d5800",
+      info: "#004ee7",
+    },
+    schemeVariant: "monochrome",
+    scaleFactor: 1.618,
+    fontFamilies: ["", "", ""],
+    fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
+    // From an export of the Customizer (grayscale.json). Its color mode (Light at export) isn't part of a preset.
+    toneOverrides: {
+      light: {
+        primary: 20,
+        success: 90,
+        onSuccess: 10,
+        warning: 90,
+        onWarning: 20,
+        info: 90,
+        onInfo: 20,
+        inverseOnSurface: 100,
+      },
+      dark: {
+        primary: 90,
+      },
+    },
+  },
 ];
 
 export function findPreset(id: string | null): ThemePreset | undefined {
