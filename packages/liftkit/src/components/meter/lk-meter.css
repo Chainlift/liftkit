@@ -11,7 +11,7 @@
   line-height: var(--lk-label-line-height);
   letter-spacing: var(--lk-label-letter-spacing);
   font-weight: 500;
-  color: var(--lk-onsurface);
+
 }
 
 :where([data-slot="meter-value"]) {

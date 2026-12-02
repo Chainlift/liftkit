@@ -26,16 +26,16 @@
 
   @media (hover: hover) {
     &:hover {
-      background-color: var(--lk-surfacevariant);
+      background-color: var(--lk-secondarycontainer);
     }
   }
 
   &:active {
-    background-color: var(--lk-outlinevariant);
+    background-color: var(--lk-secondarycontainer);
   }
 
   &[data-pressed] {
     color: var(--lk-onsurface);
-    background-color: var(--lk-surfacevariant);
+    background-color: var(--lk-secondarycontainer);
   }
 }

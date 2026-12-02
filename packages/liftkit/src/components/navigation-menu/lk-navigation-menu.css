@@ -214,8 +214,9 @@
 
   /* The current page. Links default to the body font class, so use its bold weight. */
   &[data-active] {
-    color: var(--lk-primary);
+    color: var(--lk-secondary);
     font-weight: var(--lk-body-bold-font-weight);
+    background-color: var(--lk-secondarycontainer);
   }
 
   &:focus-visible {
