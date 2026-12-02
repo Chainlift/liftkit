@@ -15,6 +15,9 @@
   .subheading,
   .label,
   [data-slot="field-label"],
+  [data-slot="input"],
+  [data-slot="field-control"],
+  [data-lk-component="textarea"],
   .caption,
   .capline,
   .display1-bold,
@@ -42,7 +45,9 @@
   .caption-mono,
   .capline-mono
 ) {
-  --lineHeightInEms: calc(1em * var(--lk-fc-line-height));
+  /* Text inputs have no font class of their own unless they are given one, so they take the nearest one's line height
+     (the property is inherited), and the body's when there is none. */
+  --lineHeightInEms: calc(1em * var(--lk-fc-line-height, var(--lk-body-line-height)));
   --lk-base-md: var(--lineHeightInEms);
 
   --lk-base-sm: calc(var(--lineHeightInEms) * var(--lk-wholestep-dec));

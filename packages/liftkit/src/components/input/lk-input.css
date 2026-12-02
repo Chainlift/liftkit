@@ -5,7 +5,7 @@
   padding-block: var(--input-padY);
   padding-inline: var(--lk-base-sm);
   margin: 0;
-  border: 1px solid var(--lk-outlinevariant);
+  border: var(--lk-base-5xs) solid var(--lk-outlinevariant);
   width: 100%;
   line-height: var(--lk-halfstep);
 
