@@ -24,6 +24,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     table: MdxTable,
     th: MdxTh,
     td: MdxTd,
+    // .mdx-list scopes docsPage.css's inline code and link styles to Markdown lists, so it doesn't reach lists in demos
+    ul: (props) => <ul className="mdx-list" {...props} />,
+    ol: (props) => <ol className="mdx-list" {...props} />,
     li: (props) => <li className="body" {...props}/>,
     ...components,
   };

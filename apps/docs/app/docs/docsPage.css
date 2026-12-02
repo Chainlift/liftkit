@@ -21,7 +21,9 @@
     margin: 0;
   }
 
-  p > code {
+  /* Markdown lists (mdx-components.tsx adds .mdx-list). A tight list has no <p> around its items' text. */
+  p > code,
+  .mdx-list li > code {
     background-color: var(--lk-surfacecontainerhigh);
     padding: 0px var(--lk-base-2xs);
     border-radius: var(--lk-base-3xs);
@@ -57,7 +59,8 @@
     padding-left: var(--lk-base-md);
   }
 
-  p > a {
+  p > a,
+  .mdx-list li > a {
     color: var(--lk-primary);
     font-weight: 500, inherit;
     text-decoration: underline;
