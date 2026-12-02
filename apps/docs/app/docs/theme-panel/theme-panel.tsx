@@ -35,30 +35,17 @@ import { ControlListItem } from "@/components/control-list-item";
 import { BaseFontSizeSection } from "./base-font-size-section";
 import { RangeField } from "@/components/range-field";
 import { ResetFieldButton } from "@/components/reset-field-button";
-import {
-  DEFAULT_FONT_ASSIGNMENTS,
-  DEFAULT_SCALE_FACTOR,
-  DEFAULT_FONT_FAMILIES,
-  DEFAULT_THEME_STATE,
-} from "./defaults";
+import { DEFAULT_FONT_ASSIGNMENTS, DEFAULT_SCALE_FACTOR, DEFAULT_FONT_FAMILIES, DEFAULT_THEME_STATE } from "./defaults";
 import { PanelHeader } from "./panel-header";
 import { TokenToneList } from "./token-tone-list";
-import {
-  FONT_GROUPS,
-  FONT_SLOTS,
-  FontClassMapSelect,
-} from "./font-assignment-select";
+import { FONT_GROUPS, FONT_SLOTS, FontClassMapSelect } from "./font-assignment-select";
 import { FontClassTokenList } from "./font-class-token-list";
 import { FontSlotPicker } from "./font-slot-picker";
 import { PresetSelect } from "./preset-select";
 import { SchemeVariantSelect } from "./scheme-variant-select";
 import { useTheme } from "./theme-context";
 import type { ResetSection, ThemeSeedColors } from "./types";
-import {
-  downloadThemeCSS,
-  downloadThemeFiles,
-  downloadThemeJSON,
-} from "./theme-export";
+import { downloadThemeCSS, downloadThemeFiles, downloadThemeJSON } from "./theme-export";
 
 // Structural widths are fixed (rem), not length tokens: length tokens grow with the Scale Factor's powers, so the
 // panel would collapse or balloon while you drag the very sliders it contains. Fonts, spacing, and corners still
@@ -154,24 +141,18 @@ export function ThemePanel() {
   const [confirmingReset, setConfirmingReset] = useState(false);
   // What the Reset button at the bottom of a subscreen resets: the innermost screen that's open
   /** One typeface item: its name, what it's for, a reset button and the font picker. */
-  const typefaceItem = ({
-    value: slot,
-    label,
-  }: (typeof FONT_SLOTS)[number]) => (
+  const typefaceItem = ({ value: slot, label }: (typeof FONT_SLOTS)[number]) => (
     <ControlListItem
       key={slot}
       goldenBoxProps={{
-        className:
-          slot < 2 ? "border-b border-color-outlinevariant" : undefined,
+        className: slot < 2 ? "border-b border-color-outlinevariant" : undefined,
       }}
       title={label}
       description={FONT_SLOT_DESCRIPTIONS[slot]}
       titleMeta={
         <ResetFieldButton
           label={`${label} typeface`}
-          disabled={
-            state.fontFamilies[slot - 1] === DEFAULT_FONT_FAMILIES[slot - 1]
-          }
+          disabled={state.fontFamilies[slot - 1] === DEFAULT_FONT_FAMILIES[slot - 1]}
           onReset={() =>
             dispatch({
               type: "SET_FONT_FAMILY_SLOT",
@@ -186,11 +167,7 @@ export function ThemePanel() {
         <FontSlotPicker
           slot={slot}
           placeholder={
-            slot === 1
-              ? "Inherit from page"
-              : slot === 2
-                ? "Inherit from Default"
-                : "Falls back to monospace"
+            slot === 1 ? "Inherit from page" : slot === 2 ? "Inherit from Default" : "Falls back to monospace"
           }
           value={state.fontFamilies[slot - 1]}
           onChange={(family) =>
@@ -207,10 +184,8 @@ export function ThemePanel() {
             // Mapping only matters once Complementary is set to something (even the same family as Default)
             disabled={!state.fontFamilies[1]}
             onChange={({ add, remove }) => {
-              for (const group of add)
-                dispatch({ type: "SET_FONT_ASSIGNMENT", group, slot: 2 });
-              for (const group of remove)
-                dispatch({ type: "SET_FONT_ASSIGNMENT", group, slot: 1 });
+              for (const group of add) dispatch({ type: "SET_FONT_ASSIGNMENT", group, slot: 2 });
+              for (const group of remove) dispatch({ type: "SET_FONT_ASSIGNMENT", group, slot: 1 });
             }}
           />
         )}
@@ -243,15 +218,7 @@ export function ThemePanel() {
       style={PANEL_WIDTH}
     >
       <PanelHeader
-        title={
-          fontClass
-            ? fontClass.label
-            : seedRole
-              ? seedRole.label
-              : screen
-                ? screen.title
-                : "Customizer"
-        }
+        title={fontClass ? fontClass.label : seedRole ? seedRole.label : screen ? screen.title : "Customizer"}
         leading={
           screen && (
             <IconButton
@@ -279,31 +246,18 @@ export function ThemePanel() {
             aria-label="Reset theme"
             title="Reset"
             onClick={() => setConfirmingReset(true)}
+             showTooltip tooltipContent="Reset theme"
           />
         )}
         <Menu>
           <MenuTrigger
-            render={
-              <IconButton
-                iconName="download"
-                fontClass="heading"
-                aria-label="Export theme"
-                title="Export"
-              />
-            }
+            render={<IconButton iconName="download" fontClass="heading" aria-label="Export theme" showTooltip tooltipContent="Export" title="Export" />}
           />
           <MenuPortal>
             <MenuPositioner align="end" sideOffset={8}>
               <MenuPopup>
-                <MenuItem onClick={() => downloadThemeCSS(state)}>
-                  Download CSS
-                </MenuItem>
-                <MenuItem onClick={() => downloadThemeJSON(state)}>
-                  Download JSON
-                </MenuItem>
-                <MenuItem onClick={() => downloadThemeFiles(state)}>
-                  Download both
-                </MenuItem>
+                <MenuItem onClick={() => downloadThemeCSS(state)}>Customized liftkit-core.css</MenuItem>
+                <MenuItem onClick={() => downloadThemeJSON(state)}>Download JSON</MenuItem>
               </MenuPopup>
             </MenuPositioner>
           </MenuPortal>
@@ -315,44 +269,35 @@ export function ThemePanel() {
           {/* minWidth 0 so a long, unwrapped value can't widen the panel: the content defaults to min-width: fit-content */}
           <ScrollAreaContent className="p-0" style={{ gap: 0, minWidth: 0 }}>
             {/* The main screen's cards and the subscreens share the same padding */}
-            <GoldenBox
-              scaleFactor="heading"
-              opticalCorrection="y"
-              noPadding="none"
-            >
+            <GoldenBox scaleFactor="heading" opticalCorrection="y" noPadding="none">
               {!screen && (
                 <div className="flex-v gap-md">
-                  <Card
-                    noPadding="all"
-                    scaleFactor="label"
-                    className="bg-surfacecontainerlow border border-color-outlinevariant"
+                  <ControlListItem goldenBoxProps={{noPadding: 'all'}}
+                    title="Preset"
+                    description="Colors, typography and scaling in one."
+                    titleMeta={
+                      <ResetFieldButton
+                        label="preset"
+                        disabled={state.activePresetId === null}
+                        // Clears the preset binding and leaves everything else as it is, like choosing Custom
+                        onReset={() =>
+                          dispatch({
+                            type: "LOAD",
+                            state: { ...state, activePresetId: null },
+                          })
+                        }
+                      />
+                    }
                   >
-                    <ControlListItem
-                      title="Preset"
-                      description="Colors, typography and scaling in one."
-                      titleMeta={
-                        <ResetFieldButton
-                          label="preset"
-                          disabled={state.activePresetId === null}
-                          // Clears the preset binding and leaves everything else as it is, like choosing Custom
-                          onReset={() =>
-                            dispatch({
-                              type: "LOAD",
-                              state: { ...state, activePresetId: null },
-                            })
-                          }
-                        />
-                      }
-                    >
-                      <PresetSelect />
-                    </ControlListItem>
-                  </Card>
+                    <PresetSelect />
+                  </ControlListItem>
                   {SCREENS.map((item) => (
                     <Card
                       key={item.id}
                       noPadding="all"
                       scaleFactor="label"
                       className="bg-surfacecontainerlow border border-color-outlinevariant"
+     
                     >
                       <ControlListItem
                         isLink
@@ -360,6 +305,7 @@ export function ThemePanel() {
                         title={item.title}
                         description={item.description}
                         trailingMeta={<Icon name="chevron-right" />}
+                        goldenBoxProps={{opticalCorrection: 'y'}}
                       />
                     </Card>
                   ))}
@@ -371,8 +317,7 @@ export function ThemePanel() {
                     <div>
                       <h3 className="body-bold mb-xs">Generate a palette</h3>
                       <p className="subheading color-onsurfacelowest mb-md">
-                        Pick a source color and a scheme variant. LiftKit
-                        derives your key colors from them.
+                        Pick a source color and a scheme variant. LiftKit derives your key colors from them.
                       </p>
                     </div>
                     <Card
@@ -389,10 +334,7 @@ export function ThemePanel() {
                         titleMeta={
                           <ResetFieldButton
                             label="master color"
-                            disabled={
-                              state.masterSeed.toLowerCase() ===
-                              DEFAULT_THEME_STATE.masterSeed.toLowerCase()
-                            }
+                            disabled={state.masterSeed.toLowerCase() === DEFAULT_THEME_STATE.masterSeed.toLowerCase()}
                             onReset={() =>
                               dispatch({
                                 type: "SET_MASTER_SEED",
@@ -406,9 +348,7 @@ export function ThemePanel() {
                             <ColorInput
                               className="theme-panel-color-input label"
                               value={state.masterSeed}
-                              onValueChange={(hex) =>
-                                dispatch({ type: "SET_MASTER_SEED", hex })
-                              }
+                              onValueChange={(hex) => dispatch({ type: "SET_MASTER_SEED", hex })}
                               aria-label="Master color"
                             />
                           </div>
@@ -420,10 +360,7 @@ export function ThemePanel() {
                         titleMeta={
                           <ResetFieldButton
                             label="scheme variant"
-                            disabled={
-                              state.schemeVariant ===
-                              DEFAULT_THEME_STATE.schemeVariant
-                            }
+                            disabled={state.schemeVariant === DEFAULT_THEME_STATE.schemeVariant}
                             onReset={() =>
                               dispatch({
                                 type: "SET_SCHEME_VARIANT",
@@ -440,9 +377,7 @@ export function ThemePanel() {
                   <div>
                     <div>
                       <h3 className="body-bold mb-xs">Tweak key colors</h3>
-                      <p className="subheading color-onsurfacelowest mb-md">
-                        Select to map tones per token.
-                      </p>
+                      <p className="subheading color-onsurfacelowest mb-md">Select to map tones per token.</p>
                     </div>
                     <Card
                       noPadding="all"
@@ -456,9 +391,7 @@ export function ThemePanel() {
                           onSelect={() => navigatePanel(() => setSeedRole(role), "forward")}
                           goldenBoxProps={{
                             className:
-                              index < SEED_ROLES.length - 1
-                                ? "border-b border-color-outlinevariant"
-                                : undefined,
+                              index < SEED_ROLES.length - 1 ? "border-b border-color-outlinevariant" : undefined,
                           }}
                           title={role.label}
                           description={role.description}
@@ -467,9 +400,7 @@ export function ThemePanel() {
                               label={`${role.label} color`}
                               disabled={
                                 state.seedColors[role.key].toLowerCase() ===
-                                DEFAULT_THEME_STATE.seedColors[
-                                  role.key
-                                ].toLowerCase()
+                                DEFAULT_THEME_STATE.seedColors[role.key].toLowerCase()
                               }
                               onReset={() =>
                                 dispatch({
@@ -510,9 +441,7 @@ export function ThemePanel() {
                   <div>
                     <div>
                       <h3 className="body-bold mb-xs">Typefaces</h3>
-                      <p className="subheading color-onsurfacelowest mb-md">
-                        Try out different Google fonts.
-                      </p>
+                      <p className="subheading color-onsurfacelowest mb-md">Try out different Google fonts.</p>
                     </div>
                     <Card
                       noPadding="all"
@@ -534,9 +463,7 @@ export function ThemePanel() {
                   <div>
                     <div>
                       <h3 className="body-bold mb-xs">Font classes</h3>
-                      <p className="subheading color-onsurfacelowest mb-md">
-                        Customize provided font classes.
-                      </p>
+                      <p className="subheading color-onsurfacelowest mb-md">Customize provided font classes.</p>
                     </div>
                     <Card
                       noPadding="all"
@@ -550,18 +477,13 @@ export function ThemePanel() {
                           onSelect={() => navigatePanel(() => setFontClass(group), "forward")}
                           goldenBoxProps={{
                             className:
-                              index < FONT_GROUPS.length - 1
-                                ? "border-b border-color-outlinevariant"
-                                : undefined,
+                              index < FONT_GROUPS.length - 1 ? "border-b border-color-outlinevariant" : undefined,
                           }}
                           title={group.label}
                           titleMeta={
                             <ResetFieldButton
                               label={`${group.label} typeface`}
-                              disabled={
-                                state.fontAssignments[group.key] ===
-                                DEFAULT_FONT_ASSIGNMENTS[group.key]
-                              }
+                              disabled={state.fontAssignments[group.key] === DEFAULT_FONT_ASSIGNMENTS[group.key]}
                               onReset={() =>
                                 dispatch({
                                   type: "SET_FONT_ASSIGNMENT",
@@ -587,8 +509,7 @@ export function ThemePanel() {
                   <div>
                     <h3 className="body-bold mb-xs">Adjust font properties</h3>
                     <p className="subheading color-onsurfacelowest">
-                      Each font class has a line height, weight and letter
-                      spacing. Override any of them for this class.
+                      Each font class has a line height, weight and letter spacing. Override any of them for this class.
                     </p>
                   </div>
                   <FontClassTokenList group={fontClass.key} />
@@ -610,12 +531,8 @@ export function ThemePanel() {
                         min={1.25}
                         max={2}
                         step={0.001}
-                        onValueChange={(value) =>
-                          dispatch({ type: "SET_SCALE_FACTOR", value })
-                        }
-                        resetDisabled={
-                          state.scaleFactor === DEFAULT_SCALE_FACTOR
-                        }
+                        onValueChange={(value) => dispatch({ type: "SET_SCALE_FACTOR", value })}
+                        resetDisabled={state.scaleFactor === DEFAULT_SCALE_FACTOR}
                         onReset={() =>
                           dispatch({
                             type: "SET_SCALE_FACTOR",
@@ -633,8 +550,7 @@ export function ThemePanel() {
                   <div>
                     <h3 className="body-bold mb-xs">Map tones per token</h3>
                     <p className="subheading color-onsurfacelowest">
-                      Each key color group consists of several tokens. Each
-                      token maps to a specific tone from 0 to 100.
+                      Each key color group consists of several tokens. Each token maps to a specific tone from 0 to 100.
                     </p>
                   </div>
                   <TokenToneList groupKey={seedRole.key} />
@@ -666,13 +582,9 @@ export function ThemePanel() {
       </ScrollArea>
 
       <AlertDialog open={confirmingReset} onOpenChange={setConfirmingReset}>
-        <AlertDialogContent
-          render={<Card scaleFactor="title3" opticalCorrection="top" />}
-        >
+        <AlertDialogContent render={<Card scaleFactor="title3" opticalCorrection="top" />}>
           <AlertDialogHeader>
-            <AlertDialogTitle className="title3-bold mb-2xs">
-              Reset theme?
-            </AlertDialogTitle>
+            <AlertDialogTitle className="title3-bold mb-2xs">Reset theme?</AlertDialogTitle>
             <AlertDialogDescription className="body mb-sm">
               This resets the whole theme. Proceed?
             </AlertDialogDescription>
