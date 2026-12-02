@@ -30,7 +30,7 @@
   padding-inline: var(--lk-base-sm);
   margin: 0;
   outline: 0;
-  border: var(--lk-base-5xs) solid var(--lk-outlinevariant);
+  border: 1px solid var(--lk-outlinevariant);
   border-radius: var(--lk-base-xs);
   width: 100%;
   background-color: var(--lk-surfacebright);

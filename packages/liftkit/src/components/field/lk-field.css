@@ -20,7 +20,7 @@
   padding-block: var(--input-padY);
   padding-inline: var(--lk-base-sm);
   margin: 0;
-  border: var(--lk-base-5xs) solid var(--lk-outlinevariant);
+  border: 1px solid var(--lk-outlinevariant);
   width: 100%;
   border-radius: var(--lk-base-xs);
   font-family: inherit;

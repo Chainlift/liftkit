@@ -7,7 +7,7 @@
   line-height: var(--lk-halfstep);
 
   margin: 0;
-  border: var(--lk-base-5xs) solid var(--lk-outlinevariant);
+  border: 1px solid var(--lk-outlinevariant);
   width: 100%;
   border-radius: var(--lk-base-2xs);
   font-family: inherit;

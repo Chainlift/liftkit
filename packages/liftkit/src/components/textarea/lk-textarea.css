@@ -6,7 +6,7 @@
   padding-block: var(--textarea-padY);
   padding-inline: var(--lk-base-sm);
   margin: 0;
-  border: var(--lk-base-5xs) solid var(--lk-outlinevariant);
+  border: 1px solid var(--lk-outlinevariant);
   width: 100%;
   line-height: var(--lk-halfstep);
   border-radius: var(--lk-base-xs);

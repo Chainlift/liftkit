@@ -12,7 +12,7 @@ and I'm not contradicting it right now.
   padding-left: var(--lk-base-sm);
   padding-right: var(--lk-base-xl);
   margin: 0;
-  border: var(--lk-base-5xs) solid var(--lk-outlinevariant);
+  border: 1px solid var(--lk-outlinevariant);
   width: 100%;
 
   --input-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
