@@ -1,5 +1,5 @@
 /* Docs-only: a sine wave that travels along text. One animation moves --wave-phase through a full turn; every letter
-   reads the phase plus its own offset (its index times --wave-step, set by WaveText), so the letters line up on a
+   reads its own offset (its index times --wave-step, set by WaveText) minus the phase, so the letters line up on a
    single sine curve that scrolls forever. Rise and timing are variables on the element. */
 
 @property --wave-phase {
@@ -9,7 +9,7 @@
 }
 
 [data-wave-text] {
-  --wave-rise: 0.18em; /* how far a letter lifts at the crest (and drops at the trough) */
+  --wave-rise: 0.09em; /* how far a letter lifts at the crest (and drops at the trough) */
   --wave-duration: 3.2s; /* one full cycle of the wave passing a letter */
   animation: wave-text-phase var(--wave-duration) linear infinite;
 }
@@ -22,7 +22,9 @@
 
 [data-wave-letter] {
   display: inline-block;
-  transform: translateY(calc(sin(var(--wave-phase) + var(--wave-index) * var(--wave-step)) * var(--wave-rise) * -1));
+  /* The phase is subtracted, so the crests travel along the line left to right (as it grows, the same height
+     moves to a higher letter index) */
+  transform: translateY(calc(sin(var(--wave-index) * var(--wave-step) - var(--wave-phase)) * var(--wave-rise) * -1));
 }
 
 @keyframes wave-text-phase {
