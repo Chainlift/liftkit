@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SLOGANS } from "@/content/slogans";
 import { WaveText } from "@/components/wave-text";
@@ -47,22 +48,23 @@ function pickSlogan(slogans: string[]): string {
   return choice;
 }
 
-/** The slogan picked for this page load. Module-level, so every component that shows it shares the one pick. */
-let pageSlogan: string | null = null;
+/** The slogan picked for the current route. Module-level, so every component on the route shares the one pick. */
+let routeSlogan: { pathname: string; slogan: string } | null = null;
 
 /**
- * The slogan for this page load, picked in the browser: null until it's picked (and on the server). The first call
- * uses up one slogan from the round (see pickSlogan); every other component, and every page you navigate to, then
- * shows that same one, so the header and the home page hero always agree.
+ * The slogan for the current route, picked in the browser: null until it's picked (and on the server). Each new route
+ * uses up one slogan from the round (see pickSlogan); every component on that route, such as the header and the home
+ * page hero, shows that same one.
  */
 export function useSlogan(): string | null {
+  const pathname = usePathname();
   const [slogan, setSlogan] = useState<string | null>(null);
 
   useEffect(() => {
     if (SLOGANS.length === 0) return;
-    pageSlogan ??= pickSlogan(SLOGANS);
-    setSlogan(pageSlogan);
-  }, []);
+    if (routeSlogan?.pathname !== pathname) routeSlogan = { pathname, slogan: pickSlogan(SLOGANS) };
+    setSlogan(routeSlogan.slogan);
+  }, [pathname]);
 
   return slogan;
 }
