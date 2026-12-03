@@ -86,7 +86,7 @@ export default function Customizer() {
       <SiteHeader>
         <SiteSearch />
       </SiteHeader>
-      <div className="flex flex-row items-start flex-grow px-md pt-md pb-md gap-md ">
+      <div className="flex flex-row items-start flex-grow  px-md pb-md gap-md ">
         <div className="flex flex-column h-full">
           <PanelScaleStyle />
           <ThemePanel />
