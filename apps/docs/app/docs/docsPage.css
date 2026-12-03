@@ -29,12 +29,13 @@
     border-radius: var(--lk-base-3xs);
   }
 
+
+
+
   .left-sidebar {
     align-self: start;
     position: sticky;
     top: 0px;
-
-
   }
   .right-sidebar {
     align-self: start;
