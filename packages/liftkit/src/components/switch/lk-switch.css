@@ -64,7 +64,7 @@
   aspect-ratio: 1 / 1;
   height: 100%;
   border-radius: 100%;
-  box-shadow: var(--lk-shadow-xs);
+  box-shadow: var(--lk-shadow-sm);
   background-color: var(--lk-surface);
   transition: transform 150ms ease;
 
