@@ -5,7 +5,8 @@
   appearance: none;
 
   margin: 0;
-  padding: 1px;
+  /* 1px for the track's own border plus 1px so the thumb's border doesn't sit against it */
+  padding: 2px;
 
   width: calc(var(--lk-base-lg) * var(--lk-halfstep));
   height: calc(var(--lk-base-md) * var(--lk-halfstep));
@@ -64,7 +65,9 @@
   aspect-ratio: 1 / 1;
   height: 100%;
   border-radius: 100%;
-  box-shadow: var(--lk-shadow-sm);
+  /* The same border as the track: a 1px inset outline in the outline color */
+  outline: 1px solid var(--lk-outline);
+  outline-offset: -1px;
   background-color: var(--lk-surface);
   transition: transform 150ms ease;
 
