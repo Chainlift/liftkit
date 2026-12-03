@@ -43,7 +43,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tsdown": "^0.23.7",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "bin": {
     "liftkit": "./bin/liftkit.mjs"

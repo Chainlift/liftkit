@@ -43,6 +43,6 @@
     "eslint-config-next": "16.5.0",
     "react-docgen-typescript": "^2.4.0",
     "ts-morph": "^27.0.2",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }
