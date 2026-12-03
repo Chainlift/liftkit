@@ -1,6 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
+import { useLayoutEffect, useRef } from "react";
 import { SiteMobileMenu } from "@/components/site-mobile-menu";
 import "./site-header.css";
 import { usePathname } from "next/navigation";
@@ -49,10 +50,27 @@ const PAGES: {
  */
 export function SiteHeader({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname();
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  // Publish the header's height as --site-header-height, so the sticky sidebars on the docs pages can sit below it.
+  // It's measured because the height follows the theme's scale factor and changes between the wide and narrow header.
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--site-header-height");
+    };
+  }, []);
 
   return (
     // A grid (logo, page links, actions): the page links are centered, and the actions sit at the right edge
-    <div>
+    <div ref={headerRef} className="site-header">
       <div
         className="site-header-wide p-xs display-grid items-center gap-md "
         style={{ gridTemplateColumns: "minmax(auto, 1fr) auto minmax(auto, 1fr)" }}

@@ -1,3 +1,12 @@
+/* The header stays at the top of the page while it scrolls. The background hides what passes under it. The z-index is
+   1, so it sits above positioned content in the page but below the popups, which are portaled later with z-index 1. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--lk-surface);
+}
+
 /* At 992px and below the header's links collapse into the mobile menu (site-mobile-menu.tsx, WIDE_QUERY). The
    element in the selector beats the utility class that sets the grid's display. */
 @media (max-width: 992px) {

@@ -7,9 +7,10 @@
 
   gap: 0;
 
+  /* The sidebars are as tall as the space under the sticky site header (--site-header-height, set by SiteHeader) */
   [data-slot="scroll-area"] {
     width: 100%;
-    height: 100vh;
+    height: calc(100vh - var(--site-header-height, 0px));
   }
 
   main {
@@ -32,15 +33,20 @@
 
 
 
+  /* Headings (the table of contents scrolls to them) stop below the sticky header, not under it */
+  main :is(h1, h2, h3, h4) {
+    scroll-margin-top: calc(var(--site-header-height, 0px) + var(--lk-base-md));
+  }
+
   .left-sidebar {
     align-self: start;
     position: sticky;
-    top: 0px;
+    top: var(--site-header-height, 0px);
   }
   .right-sidebar {
     align-self: start;
     position: sticky;
-    top: 0px;
+    top: var(--site-header-height, 0px);
     width: 100%;
 
     [data-slot="scroll-area"] {
