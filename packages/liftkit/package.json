@@ -45,8 +45,12 @@
     "tsdown": "^0.23.7",
     "typescript": "^5.9.3"
   },
+  "bin": {
+    "liftkit": "./bin/liftkit.mjs"
+  },
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
   "publishConfig": {
     "exports": {

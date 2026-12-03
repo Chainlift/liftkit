@@ -40,6 +40,16 @@ Import the stylesheet once, in your app's root file. It includes the design toke
 import "liftkit/styles.css";
 ```
 
+## Apply a Customizer theme
+
+If your project keeps its own copy of `liftkit-core.css`, you can write a theme from the Customizer into it. Export the theme there (the Export button downloads `liftkit-theme.json`), then run:
+
+```sh
+npx liftkit theme liftkit-theme.json --core path/to/liftkit-core.css
+```
+
+It swaps only the values the Customizer controls (the scale factor, the light and dark palettes, the fonts and the font class weights and sizes) and leaves the rest of your file alone. A property your file doesn't have is added to the first `:root` block, with a warning. The previous file is saved as `liftkit-core.css.bak`. Add `--dry-run` to see the changes without writing anything. Without `--core`, it uses the one `liftkit-core.css` under the current folder.
+
 ## Use a component
 
 ```tsx

@@ -110,7 +110,7 @@ export function exportThemeCSS(state: ThemeState): string {
  */
 export interface ThemeExportJSON {
   format: "liftkit-theme";
-  version: 1;
+  version: 2;
   exportedAt: string;
   basedOnPreset: string | null;
   colorMode: ColorMode;
@@ -127,13 +127,62 @@ export interface ThemeExportJSON {
   fontAssignments: FontAssignments;
   fontClassOverrides: FontClassOverrides;
   fontSizeSteps: FontSizeSteps;
+  /** Every CSS property the theme sets, computed, for `npx liftkit theme` to write into a liftkit-core.css. */
+  tokens: ThemeExportTokens;
+}
+
+/**
+ * The theme as plain CSS custom properties (names with their `--lk-` prefix), so the command line tool needs no color
+ * engine: it only swaps values in the user's liftkit-core.css.
+ */
+export interface ThemeExportTokens {
+  /** Set in :root: the scale, the font slots and class mappings, and the font class weights and sizes. */
+  root: Record<string, string>;
+  /** The light palette, as --lk-light-* properties. */
+  light: Record<string, string>;
+  /** The dark palette, as --lk-dark-* properties. */
+  dark: Record<string, string>;
+  /** The Google Fonts @import line for the chosen families, or null when there are none. */
+  fontsImport: string | null;
+}
+
+/** The `--name: value;` declarations in some CSS, as a map. */
+function declarations(css: string): Record<string, string> {
+  const found: Record<string, string> = {};
+  for (const match of css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) found[match[1]] = match[2].trim();
+  return found;
+}
+
+function buildExportTokens(state: ThemeState): ThemeExportTokens {
+  const resolved = resolveTheme(state);
+  // liftkit-core.css derives these two from onsurface (a translucent version of it), so it has no palette value for them
+  const derived = new Set(["onsurfacelow", "onsurfacelowest"]);
+  const prefixed = (scheme: "light" | "dark") =>
+    Object.fromEntries(
+      Object.entries(resolved[scheme])
+        .filter(([name]) => !derived.has(name))
+        .map(([name, hex]) => [`--lk-${scheme}-${name}`, hex]),
+    );
+  const fontRules = buildFontRules(
+    state.fontFamilies,
+    state.fontAssignments,
+    state.fontClassOverrides,
+    state.fontSizeSteps,
+    "  ",
+  );
+  return {
+    root: declarations(`${buildScaleRules(state)}\n${fontRules}`),
+    light: prefixed("light"),
+    dark: prefixed("dark"),
+    fontsImport: buildFontsImport(state.fontFamilies).trim() || null,
+  };
 }
 
 /** The panel's inputs as JSON text. */
 export function exportThemeJSON(state: ThemeState): string {
   const data: ThemeExportJSON = {
     format: "liftkit-theme",
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     basedOnPreset: state.activePresetId,
     colorMode: state.colorMode,
@@ -150,6 +199,7 @@ export function exportThemeJSON(state: ThemeState): string {
     fontAssignments: state.fontAssignments,
     fontClassOverrides: state.fontClassOverrides,
     fontSizeSteps: state.fontSizeSteps,
+    tokens: buildExportTokens(state),
   };
   return JSON.stringify(data, null, 2) + "\n";
 }
