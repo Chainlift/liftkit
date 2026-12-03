@@ -64,6 +64,9 @@
   aspect-ratio: 1 / 1;
   height: 100%;
   border-radius: 100%;
+  /* The same border as the track: a 1px inset outline in the outline color */
+  outline: 1px solid var(--lk-outline);
+  outline-offset: -1px;
   background-color: var(--lk-surface);
   transition: transform 150ms ease;
 
