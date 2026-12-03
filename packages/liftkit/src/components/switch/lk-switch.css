@@ -64,28 +64,12 @@
   aspect-ratio: 1 / 1;
   height: 100%;
   border-radius: 100%;
-  /* The same border as the track: a 1px inset outline in the outline color */
-  outline: 1px solid var(--lk-outline);
-  outline-offset: -1px;
+  box-shadow: var(--lk-shadow-xs);
   background-color: var(--lk-surface);
   transition: transform 150ms ease;
 
   &[data-checked] {
     /* track width minus track height (the thumb's size), so it lands at the end at any scale factor */
     transform: translateX(calc((var(--lk-base-lg) - var(--lk-base-md)) * var(--lk-halfstep)));
-  }
-
-  @media (prefers-color-scheme: light) {
-    box-shadow:
-      0 0 1px 1px var(--color-gray-100),
-      0 1px 1px var(--color-gray-100),
-      1px 2px 4px -1px var(--color-gray-100);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    box-shadow:
-      0 0 1px 1px rgb(0 0 0 / 25%),
-      0 1px 1px rgb(0 0 0 / 25%),
-      1px 2px 4px -1px rgb(0 0 0 / 25%);
   }
 }
