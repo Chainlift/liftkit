@@ -21,6 +21,8 @@
 > **NOT RECOMMENDED FOR PRODUCTION USE** 
 > 
 > **The current version of LiftKit was developed by a designer without consulting professional developers, and you can tell.** Thanks to community feedback, the project is currently being rewritten to satisfy modern best practices. The new components will wrap around Base UI primitives. The updated docs will include live component demos, copy-pastable code samples, and more. As of March 4, 2026, this initiative is about 50% complete.
+>
+> Update: Dec 12, 2026 - Rewrite approx 90% complete.
 > 
 > Thank you for your patience. To receive an email when new versions come out, visit **[chainlift.io/liftkit](https://www.chainlift.io/liftkit)** and input your email underneath "Get Notified About Updates" in the hero section.
 
