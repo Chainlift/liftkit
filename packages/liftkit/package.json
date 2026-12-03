@@ -34,7 +34,7 @@
   "dependencies": {
     "@base-ui/react": "^1.1.0",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.563.0"
+    "lucide-react": "^1.86.0"
   },
   "devDependencies": {
     "@csstools/normalize.css": "^12.1.1",
