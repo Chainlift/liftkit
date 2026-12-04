@@ -14,12 +14,12 @@ export function NavSidebar({ nav }: { nav: NavSections }) {
 
   return (
     <GoldenBox>
-      <nav className="pb-2xl">
+      <nav className="docs-nav-sidebar pb-2xl">
         {/* One accordion item per section; several can be open at once, and every section starts open */}
         <Accordion multiple defaultValue={nav.map((section) => section.title)}>
           {nav.map((section) => (
             <AccordionItem key={section.title} value={section.title} className="border-none">
-              <AccordionTrigger className="p-0">
+              <AccordionTrigger className="p-0" icon="chevron-right">
                 {/* The trigger's own button padding is cleared (p-0). The wrapper's padding matches the links below. */}
                 <div className="px-sm py-xs">
                   <span className="heading-bold">{section.title}</span>

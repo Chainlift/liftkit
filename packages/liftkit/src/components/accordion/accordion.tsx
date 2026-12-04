@@ -14,12 +14,17 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return <AccordionPrimitive.Item data-slot="accordion-item" className={cn(className)} {...props} />;
 }
 
-function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
+type AccordionTriggerProps = AccordionPrimitive.Trigger.Props & {
+  /** Name of the icon shown at the end of the trigger. Defaults to "plus". */
+  icon?: LkIconName;
+};
+
+function AccordionTrigger({ className, children, icon = "plus", ...props }: AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Header className={"Header"}>
       <AccordionPrimitive.Trigger data-slot="accordion-trigger" className={cn(className)} {...props}>
         {children}
-        <Icon name="plus" data-slot="accordion-trigger-icon" />
+        <Icon name={icon} data-slot="accordion-trigger-icon" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
