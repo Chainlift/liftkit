@@ -27,6 +27,7 @@
   .mdx-list li > code {
     background-color: var(--lk-surfacecontainerhigh);
     padding: 0px var(--lk-base-2xs);
+    border: 1px solid var(--lk-outlinevariant);
     border-radius: var(--lk-base-3xs);
   }
 
