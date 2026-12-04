@@ -15,6 +15,7 @@ export type NavSection = { title: string; items: NavItem[] };
  */
 const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[] }[] = [
   { title: "Overview", dir: "." },
+  { title: "Tutorials", dir: "tutorials" },
   {
     title: "Components",
     // Every component page is rendered by the shared template at components/[slug]
@@ -29,6 +30,11 @@ const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[
     extraItems: () => readUtilities().map(({ slug, title }) => ({ title, href: `/docs/utilities/${slug}` })),
   },
 ];
+
+/** Page titles that the folder name can't produce (the default capitalizes every word). */
+const TITLE_OVERRIDES: Record<string, string> = {
+  "build-a-card": "Build a card",
+};
 
 function titleFromSegment(seg: string) {
   return seg.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -45,7 +51,7 @@ function pagesIn(relDir: string): NavItem[] {
   return fs
     .readdirSync(dir, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith("[") && hasPage(path.join(dir, e.name)))
-    .map((e) => ({ title: titleFromSegment(e.name), href: `${baseHref}/${e.name}` }));
+    .map((e) => ({ title: TITLE_OVERRIDES[e.name] ?? titleFromSegment(e.name), href: `${baseHref}/${e.name}` }));
 }
 
 export function getDocsNav(): NavSection[] {

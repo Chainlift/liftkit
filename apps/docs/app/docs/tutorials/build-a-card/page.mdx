@@ -1,0 +1,146 @@
+import { CodePreview } from "@/app/docs/lib/code-preview";
+import { MyCard as Step2 } from "./steps/step-2";
+import { MyCard as Step3 } from "./steps/step-3";
+import { MyCard as Step4 } from "./steps/step-4";
+import { MyCard as Step5 } from "./steps/step-5";
+import { MyCard as Step7 } from "./steps/step-7";
+import { MyCard as Step8 } from "./steps/step-8";
+import { MyCard as Step9 } from "./steps/step-9";
+import { MyCard as Step10 } from "./steps/step-10";
+import { MyCard as Step11 } from "./steps/step-11";
+
+export const metadata = {
+  title: "Build a card",
+  description: "Build a card with a heading, a paragraph, a text input, and two buttons using LiftKit.",
+};
+
+# Build a card
+
+This tutorial builds `MyCard`: a card with a heading, a paragraph, a text input, and two buttons, styled with LiftKit's golden box and utility classes.
+
+## Before you start
+
+This guide assumes LiftKit is [installed](/docs/install) in one of the following:
+
+- A Next.js project using the App Router
+- A vanilla React project on React 19 or later
+
+## Step 1: Import from LiftKit
+
+LiftKit components are named imports from the package, with curly braces around each component name:
+
+```tsx
+import { Button, Card, Form, Input } from "liftkit";
+```
+
+Every LiftKit component is imported this way. Headings and paragraphs are plain HTML elements and need no import.
+
+## Step 2: Scaffold the component
+
+Start with a plain exported function that takes no props and returns an empty card.
+
+<CodePreview file="build-a-card/steps/step-2.tsx">
+  <Step2 />
+</CodePreview>
+
+The card has built-in padding, so even with no children it renders as a visible empty box.
+
+## Step 3: Add the children
+
+Next, add the content:
+
+- A heading and a paragraph, which are plain HTML `<h2>` and `<p>` elements
+- A `Form` containing an `Input`
+- A flex row at the bottom holding two buttons
+
+`Form`, `Input`, and `Button` are LiftKit components. The button row is a plain `<div>` with utility classes, because LiftKit has no flex component. `flex` turns it into a flex container, `justify-end` pushes the buttons to the right, and `gap-sm` puts space between them.
+
+<CodePreview file="build-a-card/steps/step-3.tsx">
+  <Step3 />
+</CodePreview>
+
+The outline button sets `variant="outline"`. The filled button doesn't set `variant`, because filled is the default and needs no explicit value.
+
+## Step 4: Style the heading
+
+The heading gets two utility classes:
+
+<CodePreview file="build-a-card/steps/step-4.tsx">
+  <Step4 />
+</CodePreview>
+
+- `title3-bold` sets the typography to Title 3, bold.
+- `mb-xs` sets a bottom margin on LiftKit's extra-small spacing step.
+
+The heading level (`h2`, `h3`, and so on) doesn't change the styling. The class controls the appearance, so choose the level based on the document's structure.
+
+## Step 5: Style the paragraph
+
+The paragraph already gets LiftKit's body style by default, so it doesn't need a body class. Change its color, and add a bottom margin to separate it from the form:
+
+<CodePreview file="build-a-card/steps/step-5.tsx">
+  <Step5 />
+</CodePreview>
+
+`color-onsurfacelow` overrides only the text color. The body typography stays in place. Give the `Form` a `mb-md` too, so the input doesn't sit against the buttons.
+
+## Step 6: Leave the input alone
+
+`Input` already has the styling it needs, so it takes no extra classes or props in this example.
+
+## Step 7: Set the button labels and colors
+
+The buttons take their text through the `label` prop. The discard button also uses the `error` color:
+
+<CodePreview file="build-a-card/steps/step-7.tsx">
+  <Step7 />
+</CodePreview>
+
+## Step 8: Add start icons
+
+Each button takes a `startIcon` prop, set to a plain string containing an icon name:
+
+<CodePreview file="build-a-card/steps/step-8.tsx">
+  <Step8 />
+</CodePreview>
+
+LiftKit includes [Lucide](https://lucide.dev) icons, so any Lucide icon name works. Use the lowercase name shown on the Lucide site.
+
+## Step 9: Apply the golden box
+
+The golden box is a LiftKit utility that calculates the card's padding and border radius from a font class. Set the `scaleFactor` prop on the card to the largest font class inside it. Here that's the heading, `title3`:
+
+<CodePreview file="build-a-card/steps/step-9.tsx">
+  <Step9 />
+</CodePreview>
+
+Setting `scaleFactor` makes LiftKit choose optically balanced padding and corner radius automatically, so you don't set them yourself.
+
+Two things to know about `scaleFactor`:
+
+- The value is a plain font class name, such as `"title3"`. Variants like `"title3-bold"` aren't accepted and cause a type error.
+- The value doesn't update itself. If you later add a larger font class inside the card, update `scaleFactor` by hand.
+
+## Step 10: Correct the extra space on top
+
+The heading's line height is taller than its rendered letters, so the card looks like it has extra space at the top. CSS has a `text-box-trim` rule for this, but LiftKit recommends the golden box instead. Its optical correction offsets the top padding so the visual space above matches the space on the left and right. Set the `opticalCorrection` prop to `top`:
+
+<CodePreview file="build-a-card/steps/step-10.tsx">
+  <Step10 />
+</CodePreview>
+
+Prop names are always camel case.
+
+## Step 11: Add a shadow
+
+Last, lift the card off the page with a shadow. LiftKit's shadow utilities are named by size, from `shadow-2xs` up to `shadow-2xl`. Add `shadow-xl` to the card's `className`:
+
+<CodePreview file="build-a-card/steps/step-11.tsx">
+  <Step11 />
+</CodePreview>
+
+## Final component
+
+<CodePreview file="build-a-card/steps/step-11.tsx">
+  <Step11 />
+</CodePreview>
