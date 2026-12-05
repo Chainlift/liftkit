@@ -1,0 +1,27 @@
+[data-lk-component="textarea"] {
+  --textarea-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+
+  box-sizing: border-box;
+  display: block;
+  padding-block: var(--textarea-padY);
+  padding-inline: var(--lk-base-sm);
+  margin: 0;
+  border: 1px solid var(--lk-outlinevariant);
+  width: 100%;
+  line-height: var(--lk-halfstep);
+  border-radius: var(--lk-input-radius);
+  font-family: inherit;
+  background-color: var(--lk-surfacebright);
+  color: var(--lk-onsurface);
+  resize: vertical;
+
+  &:focus {
+    outline: 2px solid var(--lk-info);
+    outline-offset: -1px;
+  }
+}
+
+:where([data-lk-component="textarea"]) {
+  /* Zero specificity, so a font class (the fontClass prop) can set the size; otherwise it matches its surroundings. */
+  font-size: 1em;
+}

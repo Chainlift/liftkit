@@ -1,0 +1,42 @@
+:where([data-lk-component="table-scroll"]) {
+  width: 100%;
+  overflow-x: auto;
+}
+
+:where([data-lk-component="table"]) {
+  width: 100%;
+  border-collapse: collapse;
+  /* Zero specificity, so a font class (the fontClass prop) can set the size; otherwise it matches its surroundings. */
+  font-size: 1em;
+}
+
+/* Header cells */
+:where([data-lk-component="table-head"]) {
+  padding: var(--lk-base-sm) var(--lk-base-md);
+  color: var(--lk-onsurface);
+  text-align: left;
+  vertical-align: bottom;
+  border-bottom: var(--lk-base-2xs) solid var(--lk-outline);
+  font-weight: var(--lk-body-bold-font-weight);
+
+  &:first-child {
+    padding-left: 0;
+  }
+}
+
+/* Body cells */
+:where([data-lk-component="table-cell"]) {
+  padding: var(--lk-base-sm) var(--lk-base-md);
+  vertical-align: top;
+  border-bottom: 1px solid var(--lk-outlinevariant);
+
+  &:first-child {
+    padding-left: 0;
+  }
+}
+
+/* The last row has no bottom border. It matches the structure (tbody, tr), not the part attributes, so it also
+   works for tables whose rows are plain elements, like the docs' Markdown tables. */
+:where([data-lk-component="table"] tbody tr:last-child [data-lk-component="table-cell"]) {
+  border-bottom: none;
+}

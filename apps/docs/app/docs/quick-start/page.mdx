@@ -1,0 +1,80 @@
+# Quick start
+
+## Disclaimer
+LiftKit is a bizarre but beautiful design system that by all accounts shouldn't even exist. Do not use it if you're building an app you expect other people to be able to contribute to. 
+LiftKit is best used by people working on solo projects for fun or as a side hustle.
+
+## Prerequisites
+
+- **Node.js and npm**
+  - [View instructions](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+- **A supported React framework**
+  - Vanilla React
+  - Next.js (App Router)
+
+## Install
+Open a terminal, `cd` to your project root, then paste this:
+
+```bash
+npm i liftkit
+```
+
+This installs all components and css. There's no other way yet. 
+
+## Usage
+
+LiftKit is basically just BaseUI with a styling wrapper. But it's one hell of a styling wrapper. You'll see in a sec.
+
+### Adding components
+
+Import components from LiftKit at the top of your file as needed like you normally would
+
+```tsx
+import { Button } from "liftkit"
+```
+
+Each component has usage examples on its docs page. Components built on top of a BaseUI component have access to all props from the BaseUI primitive.
+
+### Styling 
+
+LiftKit's big weird thing is that it uses `em` for scaling. That means to make something larger or smaller, you change its font size.
+
+`Button` for example has a `fontClass` property. Its default value is `body`, which is defined as `1em`, which in most browsers computes to `16px`. If you wanted to make your button larger, you'd change `fontClass` to `heading`, and the whole button will scale to match that font size.
+
+Still, LiftKit tries to strike the perfect balance between total freedom and protecting you from hurting yourself. In other words, styling props are used sparingly. LiftKit really wants you to handle color and scaling a certain way, but it's less opinionated about organism or molecule-level components.
+
+To strike that balance, LiftKit offers two main ways to customize things:
+
+#### Using component props
+Many components offer styling props for things like color and scale. `Button` also has a `color` prop, which dynamically sets its baked-in `bg-[token]` class depending on the color token you provide.
+
+#### Using utility classes
+LiftKit also provides a static library of common-use-case utility classes. They don't cover every property, and you can't pass them dynamic values like you can in Tailwind, but they match the Tailwind naming conventions and allow you to quickly use LiftKit-derived spacing and stuff like that.
+
+The utility class names themselves try to mirror Tailwind's naming scheme for ease-of-use purposes only. To be perfectly clear, though, 
+these are not Tailwind utility classes, and LiftKit has zero affiliation with Tailwind whatsoever. 
+
+**You will almost certainly need to add more utility classes as you go,** which is fine. Just make sure that wherever you're adding them, they get imported into your global css somewhere. This will probably lead to cascade/specificity issues, but that's what LiftKit's all about: being fun but a little frustrating. 
+
+### Building with agents
+LiftKit comes with an AGENTS.md file that includes the most essential instructions for agents to follow. If it sucks, let us know!
+
+## How to Complain
+Raise an issue on [GitHub](https://github.com/Chainlift/liftkit/issues/views) to report bugs and bad design, or request features. 
+This is literally the only way we have to communicate with our users, by the way. We have absolutely no other way to know how people are liking what we're doing, 
+so don't be shy!
+
+## How to Contribute
+We don't really have a formal contributor signup or vetting process at the moment. If people end up really using ths thing, we'll cross that bridge when we come to it.
+
+## Dependencies
+LiftKit includes these out of the box:
+- BaseUI
+- Material Color Utilities
+- Lucide React (for icons) 
+
+It does NOT include:
+- Any PostCSS library (Sass, Emotion)
+- Any CSS-in-JS library (stitches, styled-jsx)
+- Any accessibility tools beyond what's native to Base UI
+- Any locale utilities (i18n)

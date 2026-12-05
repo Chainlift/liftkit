@@ -1,0 +1,21 @@
+/* The copy button's z-index stays inside the block (isolation makes the block its own stacking context), so it can't
+   paint over the sticky site header, which has the same z-index and comes earlier in the page. */
+[data-instance="code-block"] {
+  isolation: isolate;
+}
+
+[data-instance="code-block-copy-button"] {
+  position: absolute;
+  top: var(--lk-base-sm);
+  right: var(--lk-base-sm);
+  z-index: 1;
+
+  button {
+    cursor: pointer;
+  }
+
+  &[data-vert-center-button="true"] {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

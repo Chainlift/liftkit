@@ -1,0 +1,61 @@
+/* layer order means that utility classes will override component styles */
+
+@import "liftkit/css/index.css";
+
+:root {
+  font-family: var(--font-inter), "Inter", sans-serif;
+}
+
+[data-rehype-pretty-code-figure] {
+  width: 100%;
+  height: 100%;
+  line-height: var(--lk-body-line-height);
+  font-family: monospace !important;
+}
+
+code[data-theme*=" "],
+code[data-theme*=" "] span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+.shiki {
+  background-color: transparent !important;
+}
+/* Code uses the subheading size: the monospace typeface is intrinsically larger, so body size looks off.
+   The block gets the size once; its token spans inherit it, since the subheading size is em-based and would
+   shrink again at every level of nesting. */
+pre.shiki {
+  font-size: var(--lk-subheading-font-size);
+}
+
+.shiki span {
+  font-size: inherit !important;
+  line-height: var(--lk-body-line-height);
+}
+
+/* Inline code is the subheading-mono font class: the theme's monospace typeface (slot 3), its size, weight and
+   letter spacing. A fenced block's code is excluded; it is styled through pre.shiki above. */
+:not(pre) > code {
+  font-family: var(--lk-font-family-3, monospace);
+  font-size: var(--lk-subheading-font-size);
+  font-weight: var(--lk-subheading-mono-font-weight);
+  letter-spacing: var(--lk-subheading-letter-spacing);
+}
+
+@media (prefers-color-scheme: dark) {
+  code[data-theme*=" "],
+  code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+    background-color: var(--shiki-dark-bg);
+  }
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: transparent !important;
+    /* Optional, if you also want font styles */
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: 400 !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}

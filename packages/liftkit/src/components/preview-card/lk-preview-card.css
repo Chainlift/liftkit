@@ -1,0 +1,86 @@
+/* Not in :where(): the core stylesheet's `a { color: inherit }` would otherwise win. Utility classes still override it. */
+[data-slot="preview-card-trigger"] {
+  color: var(--lk-primary);
+}
+
+:where([data-slot="preview-card-positioner"]) {
+  height: var(--positioner-height);
+  width: var(--positioner-width);
+  max-width: var(--available-width);
+}
+
+:where([data-slot="preview-card-popup"]) {
+  box-sizing: border-box;
+  width: var(--popup-width, auto);
+  height: var(--popup-height, auto);
+  border-radius: 0.5rem;
+  background-color: var(--lk-surfacecontainerlowest);
+  transform-origin: var(--transform-origin);
+  transition:
+    transform 150ms,
+    opacity 150ms;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  @media (prefers-color-scheme: light) {
+    outline: 1px solid var(--lk-outlinevariant);
+    box-shadow: var(--lk-shadow-md);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    outline: 1px solid var(--lk-outlinevariant);
+    outline-offset: -1px;
+  }
+}
+
+:where([data-slot="preview-card-arrow"]) {
+  /* The arrow's box is the part that sticks out: 20 wide and 6 tall in the SVG's units, ending on the popup's edge
+     (its outline and base fill are drawn past that edge, over the popup's own border). So it's 0.3 as tall as it is
+     wide, and it sits exactly its height out from the edge; rotated to the left or right, its box also shifts by half
+     the difference of its width and height. */
+  --arrow-width: var(--lk-base-lg);
+  --arrow-height: calc(var(--arrow-width) * 0.3);
+  --arrow-offset-sideways: calc((var(--arrow-width) + var(--arrow-height)) / 2);
+
+  display: flex;
+
+  svg {
+    width: var(--arrow-width);
+    height: var(--arrow-height);
+    overflow: visible;
+  }
+
+  &[data-side="top"] {
+    bottom: calc(-1 * var(--arrow-height));
+    rotate: 180deg;
+  }
+
+  &[data-side="bottom"] {
+    top: calc(-1 * var(--arrow-height));
+    rotate: 0deg;
+  }
+
+  &[data-side="left"] {
+    right: calc(-1 * var(--arrow-offset-sideways));
+    rotate: 90deg;
+  }
+
+  &[data-side="right"] {
+    left: calc(-1 * var(--arrow-offset-sideways));
+    rotate: -90deg;
+  }
+}
+
+:where([data-slot="popup-content"]) {
+  width: min-content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lk-base-sm);
+  padding: var(--lk-base-md);
+  box-sizing: border-box;
+}
+

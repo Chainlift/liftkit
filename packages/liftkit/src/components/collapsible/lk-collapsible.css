@@ -1,0 +1,62 @@
+:where([data-slot="collapsible"]) {
+  display: flex;
+  flex-direction: column;
+  color: var(--lk-onsurface);
+  width: auto;
+}
+
+:where([data-slot="collapsible-trigger-icon"]) {
+  width: var(--lk-base-sm);
+  height: var(--lk-base-sm);
+  transition: transform 150ms ease-out;
+}
+
+:where([data-slot="collapsible-trigger"]) {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  border-radius: var(--lk-base-xs);
+  color: inherit;
+  background-color: transparent;
+  font-family: inherit;
+  transition: color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--lk-primary);
+    }
+  }
+
+  &:active {
+        color: var(--lk-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lk-tertiary);
+  }
+
+  &[data-panel-open] [data-slot="collapsible-trigger-icon"] {
+    transform: rotate(90deg);
+  }
+}
+
+:where([data-slot="collapsible-panel"]) {
+  display: block;
+  height: var(--collapsible-panel-height);
+  flex-direction: column;
+  background: red;
+  justify-content: end;
+  overflow: hidden;
+  transition: all 150ms ease-out;
+
+  &[hidden]:not([hidden="until-found"]) {
+    display: none;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    height: 0;
+  }
+}

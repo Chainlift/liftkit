@@ -1,0 +1,7 @@
+:where([data-slot="menubar"]) {
+  display: flex;
+  background-color: var(--lk-surfacecontainerlow);
+  border: 1px solid var(--lk-outlinevariant);
+  border-radius: 0.375rem;
+  padding: 0.125rem;
+}

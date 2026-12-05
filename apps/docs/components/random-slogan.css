@@ -1,0 +1,16 @@
+/* The home page slogan: balanced lines */
+.random-slogan {
+  text-wrap: balance;
+}
+
+/* The navbar slogan: one centered line, ellipsized when there's no room. The vertical padding (with the matching
+   negative margin) leaves room for the wave's rise, which overflow would otherwise clip. */
+.navbar-slogan {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  text-overflow: ellipsis;
+  padding-block: 0.4em;
+  margin-block: -0.4em;
+}

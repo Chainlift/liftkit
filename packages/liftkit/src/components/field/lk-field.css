@@ -1,0 +1,49 @@
+:where([data-slot="field"]) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+}
+
+:where([data-slot="field-label"]) {
+  font-size: var(--lk-label-font-size);
+  line-height: var(--lk-label-line-height);
+  letter-spacing: var(--lk-label-letter-spacing);
+  font-weight: 500;
+  margin-bottom: var(--lk-base-sm);
+}
+
+:where([data-slot="field"] input) {
+  --input-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+
+  box-sizing: border-box;
+  padding-block: var(--input-padY);
+  padding-inline: var(--lk-base-sm);
+  margin: 0;
+  border: 1px solid var(--lk-outlinevariant);
+  width: 100%;
+  border-radius: var(--lk-input-radius);
+  font-family: inherit;
+  font-size: 1em;
+  line-height: var(--lk-halfstep);
+  background-color: var(--lk-surfacebright);
+  color: var(--lk-onsurface);
+
+  &:focus {
+    outline: 2px solid var(--lk-tertiary);
+    outline-offset: -1px;
+  }
+}
+
+:where([data-slot="field-error"]) {
+  font-size: 1em;
+  line-height: var(--lk-halfstep);
+  color: var(--color-red-800);
+}
+
+:where([data-slot="field-description"]) {
+  margin: 0;
+  font-size: var(--lk-caption-font-size);
+  line-height: var(--lk-caption-line-height);
+  color: var(--lk-onsurfacelow);
+}
