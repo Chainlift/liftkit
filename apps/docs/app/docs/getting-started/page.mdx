@@ -10,6 +10,52 @@ These techniques, staples for graphic designers and visual artists for centuries
 
 It's over-the-top, unlike anything you've ever used, and almost certainly a bad idea. Pretty fun, though, if you're up for a challenge. 
 
+## Installation
+
+LiftKit requires React 19.
+
+```bash
+npm i liftkit
+```
+
+### Import the stylesheet
+
+Import the stylesheet once, in a JavaScript or TypeScript file that runs at the root of your app. It includes the design tokens, the utility classes and the styles for every component. Without it, the components render unstyled.
+
+In Next.js (App Router), put it in your root layout:
+
+```tsx
+// app/layout.tsx
+import "liftkit/styles.css";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+In Vite, Create React App or any other React app, put it in your entry file:
+
+```tsx
+// main.tsx (or index.tsx)
+import "liftkit/styles.css";
+```
+
+Import it once. You don't need it in every file that uses a component. If you have your own global CSS and want to override LiftKit's styles, import `liftkit/styles.css` before it, since import order sets the cascade.
+
+### Use a component
+
+```tsx
+import { Button } from "liftkit";
+
+export default function Page() {
+  return <Button label="Hello" variant="fill" color="primary" />;
+}
+```
+
 ## Key Differences from Other Design Systems
 
 
