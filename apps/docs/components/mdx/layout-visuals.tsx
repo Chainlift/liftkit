@@ -1,11 +1,12 @@
 import { GoldenBox } from "liftkit";
+import { Latex } from "./latex";
 
 /**
  * Docs-only visual aids for the Layout page. They use the live tokens, so they follow the current theme and scale
  * factor.
  */
 
-// Each size step is the scale factor to this power, times 1em
+// Each size step is x^power times 1em, where x is the scale factor
 const STEPS: { name: string; power: number }[] = [
   { name: "5xs", power: -6 },
   { name: "4xs", power: -5 },
@@ -33,7 +34,7 @@ export function SizeLadder() {
           style={{ display: "grid", gridTemplateColumns: "4.5rem 7rem 1fr", paddingBlock: "0.2rem" }}
         >
           <code className="caption">{name}</code>
-          <span className="caption color-onsurfacelow">{power === 0 ? "1em" : `scale factor ^ ${power}`}</span>
+          <span className="caption color-onsurfacelow"><Latex>{power === 0 ? "1\\,\\mathrm{em}" : `x^{${power}}`}</Latex></span>
           <div className="bg-primary" style={{ width: `var(--lk-base-${name})`, height: "0.625rem", borderRadius: "1px" }} />
         </div>
       ))}
