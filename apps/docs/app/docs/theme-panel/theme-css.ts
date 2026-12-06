@@ -47,6 +47,47 @@ export function buildScaleRules(scale: ScaleSettings, indent: string = "  "): st
   return rules.join("\n");
 }
 
+/**
+ * The tokens liftkit-core.css sets differently per color scheme besides the palette: shadow strength and the
+ * scheme-dependent component tokens (popup outline and shadow, dialog scrim, switch inset shadow, glass blend...).
+ * A forced mode writes one set of these so the OS preference can't bring back the other. Keep in sync with the
+ * `:root` block in the dark media query at the end of liftkit-core.css, and the light values near the shadows there.
+ */
+const SCHEME_TOKENS: Record<"light" | "dark", Record<string, string>> = {
+  light: {
+    "shadow-2xl-opacity": "calc(calc(var(--lk-scalefactor) - 1) * 100%)",
+    "shadow-blur-multiplier": "var(--lk-wholestep)",
+    "popup-outline-offset": "0px",
+    "popup-shadow": "var(--lk-shadow-md)",
+    "popup-arrow-outer-stroke": "var(--lk-outlinevariant)",
+    "popup-arrow-inner-stroke": "none",
+    "tooltip-outline": "none",
+    "dialog-scrim-opacity": "0.2",
+    "inset-shadow": "var(--lk-outline) 0 1.5px 2px inset",
+    "inset-shadow-checked": "var(--lk-inset-shadow)",
+    "glass-blend-mode": "normal",
+    "glass-text-color": "currentcolor",
+    "onshadow": "var(--lk-inverseonsurface)",
+    "onscrim": "var(--lk-inverseonsurface)",
+  },
+  dark: {
+    "shadow-2xl-opacity": "80%",
+    "shadow-blur-multiplier": "1",
+    "popup-outline-offset": "-1px",
+    "popup-shadow": "none",
+    "popup-arrow-outer-stroke": "none",
+    "popup-arrow-inner-stroke": "var(--lk-outlinevariant)",
+    "tooltip-outline": "1px solid var(--lk-outlinevariant)",
+    "dialog-scrim-opacity": "0.7",
+    "inset-shadow": "rgb(0 0 0 / 75%) 0 1.5px 2px inset",
+    "inset-shadow-checked": "none",
+    "glass-blend-mode": "plus-lighter",
+    "glass-text-color": "var(--lk-onsurface)",
+    "onshadow": "var(--lk-onsurface)",
+    "onscrim": "var(--lk-onsurface)",
+  },
+};
+
 /** Colors and scale settings, for the selected color mode. */
 export function buildThemeCss(
   resolved: ResolvedTheme,
@@ -55,14 +96,13 @@ export function buildThemeCss(
 ): string {
   const scaleRule = buildScaleRules(scale);
   if (colorMode === "system") {
-    // Inject both schemes; let the browser pick via media query
+    // Inject both schemes; let the browser pick via media query. The scheme tokens come from liftkit-core.css.
     return `:root {\n${scaleRule}\n${buildCssBlock(resolved.light)}\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}\n  }\n}`;
   }
-  if (colorMode === "light") {
-    return `:root {\n${scaleRule}\n${buildCssBlock(resolved.light)}\n}`;
-  }
-  // Force dark: override both the default :root and the media query
-  return `:root {\n${scaleRule}\n${buildCssBlock(resolved.dark)}\n}`;
+  // Forced mode: write that scheme's palette and scheme tokens at :root, which come after the library's own media query
+  // block in the cascade, so the OS preference can't change anything.
+  const scheme = colorMode === "dark" ? "dark" : "light";
+  return `:root {\n${scaleRule}\n${buildCssBlock(resolved[scheme])}\n${buildCssBlock(SCHEME_TOKENS[scheme])}\n}\n\nhtml {\n  color-scheme: ${scheme};\n}`;
 }
 
 /** CSS generic family to append as a final fallback. */

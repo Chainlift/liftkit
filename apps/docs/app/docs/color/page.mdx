@@ -30,14 +30,14 @@ The default colors are monochrome. They come from black, and there's no blue in 
 
 The tokens switch with the system setting (`prefers-color-scheme`). LiftKit has no built-in way to force one mode over the other: to force light or dark, write that in your own global CSS.
 
-Both palettes are always defined, as `--lk-light-*` and `--lk-dark-*` tokens. The live tokens (`--lk-primary`, `--lk-surface` and so on) point at one of them, and `liftkit-core.css` re-points them inside a `@media (prefers-color-scheme: dark)` block. To force dark, copy the `:root` block from that media query into a rule of your own that's keyed to an attribute, and load it after LiftKit's CSS:
+Both palettes are always defined, as `--lk-light-*` and `--lk-dark-*` tokens. The live tokens (`--lk-primary`, `--lk-surface` and so on) point at one of them, and `liftkit-core.css` re-points them inside a `@media (prefers-color-scheme: dark)` block. That block also sets the few non-color tokens that differ between schemes (shadow strength, popup shadows and outlines, the dialog scrim, the switch's inset shadow). To force dark, copy the `:root` block from that media query into a rule of your own that's keyed to an attribute, and load it after LiftKit's CSS:
 
 ```css
 :root[data-theme="dark"] {
   color-scheme: dark;
   --lk-onprimary: var(--lk-dark-onprimary);
   --lk-primarycontainer: var(--lk-dark-primarycontainer);
-  /* ...the rest of the :root block from the dark media query */
+  /* ...the rest of the :root block from the dark media query, including the shadow and component tokens */
 }
 ```
 
