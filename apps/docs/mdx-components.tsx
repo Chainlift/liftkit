@@ -14,6 +14,11 @@ function getTableHeaderClass() {
 
 }
 
+/** Links to other sites open in a new tab. Internal links, #anchors and mailto: are left alone. */
+function MdxLink(props: React.ComponentProps<"a">) {
+  const external = typeof props.href === "string" && /^https?:\/\//i.test(props.href);
+  return external ? <a {...props} target="_blank" rel="noopener noreferrer" /> : <a {...props} />;
+}
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -32,6 +37,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h2: (props) => <h2 className="title2-bold mb-sm mt-lg" {...props} />,
     h3: (props) => <h3 className="title3-bold mb-sm mt-lg" {...props} />,
     h4: (props) => <h4 className="heading-bold mb-sm mt-lg" {...props} />,
+    a: MdxLink,
     p: (props) => <p className="body mb-md" {...props} />,
     table: MdxTable,
     th: MdxTh,
