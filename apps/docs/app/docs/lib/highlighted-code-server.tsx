@@ -1,4 +1,5 @@
 import { createHighlighter } from "shiki";
+import { lkShikiTheme } from "./shiki-theme.mjs";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -8,7 +9,7 @@ declare global {
 function getHighlighter() {
   if (!globalThis.__shikiServerHighlighter) {
     globalThis.__shikiServerHighlighter = createHighlighter({
-      themes: ["github-light", "github-dark"],
+      themes: [lkShikiTheme],
       langs: ["ts", "tsx", "css", "bash"],
     }).catch((err) => {
       globalThis.__shikiServerHighlighter = undefined;
@@ -20,5 +21,5 @@ function getHighlighter() {
 
 export async function highlightCode(code: string, language: string = "tsx"): Promise<string> {
   const highlighter = await getHighlighter();
-  return highlighter.codeToHtml(code, { lang: language, themes: { light: "github-light", dark: "github-dark" } });
+  return highlighter.codeToHtml(code, { lang: language, theme: "liftkit" });
 }

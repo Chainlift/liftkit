@@ -8,7 +8,7 @@ const withMDX = createMDX({
     rehypePlugins: [
       "rehype-slug",
       ["rehype-autolink-headings", { behavior: "wrap" }],
-      ["rehype-pretty-code", { theme: { dark: "synthwave-84", light: "github-light" } }],
+      path.join(__dirname, "app/docs/lib/rehype-lk-code.mjs"),
     ],
   },
 });

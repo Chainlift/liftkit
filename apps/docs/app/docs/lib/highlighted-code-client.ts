@@ -1,5 +1,6 @@
 "use client";
 
+import { lkShikiTheme } from "./shiki-theme.mjs";
 import { useEffect, useState } from "react";
 
 declare global {
@@ -12,7 +13,7 @@ function getHighlighter() {
     globalThis.__shikiClientHighlighter = import("shiki/bundle/web")
       .then(({ createHighlighter }) =>
         createHighlighter({
-          themes: ["github-light", "github-dark"],
+          themes: [lkShikiTheme],
           langs: ["tsx", "css", "bash"],
         }),
       )
@@ -34,7 +35,7 @@ export function useHighlightedCode(code: string | null, lang: string = "tsx") {
 
     getHighlighter().then((highlighter) => {
       if (cancelled) return;
-      const result = highlighter.codeToHtml(code, { lang, themes: { light: "github-light", dark: "github-dark" } });
+      const result = highlighter.codeToHtml(code, { lang, theme: "liftkit" });
       setHtml(result);
     });
 
