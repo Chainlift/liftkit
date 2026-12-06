@@ -5,7 +5,6 @@
   background-color: black;
   opacity: 0.2;
   transition: opacity 150ms cubic-bezier(0.45, 1.005, 0, 1.005);
-  touch-action: none;
 
   /* iOS 26+: Ensure the backdrop covers the entire visible viewport. */
   @supports (-webkit-touch-callout: none) {
@@ -65,7 +64,6 @@
   background-color: var(--lk-surfacecontainerlow);
   color: var(--lk-onsurface);
   transition: all 150ms;
-  touch-action: none;
 
   @media (prefers-color-scheme: dark) {
     outline: 1px solid var(--lk-outlinevariant);

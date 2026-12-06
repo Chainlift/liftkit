@@ -20,11 +20,12 @@ import { NavbarSlogan } from "@/components/random-slogan";
 const WIDE_QUERY = "(min-width: 993px)";
 
 /** The popup fills the screen: these beat the dialog's centered, fixed-width defaults. */
-const FULL_SCREEN = {
+export const FULL_SCREEN = {
   inset: 0,
   transform: "none",
   width: "100%",
   maxWidth: "none",
+  maxHeight: "none",
   height: "100%",
   margin: 0,
   borderRadius: 0,
@@ -40,9 +41,12 @@ const FULL_SCREEN = {
 export function SiteMobileMenu({
   pages,
   search,
+  extraActions,
 }: {
   pages: { label: string; href: string }[];
   search?: ReactNode;
+  /** Extra buttons for the bar only (not the sheet), before the shared actions. */
+  extraActions?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -82,7 +86,10 @@ export function SiteMobileMenu({
         <div className="site-header-slogan" style={{ minWidth: 0 }}>
           <NavbarSlogan />
         </div>
-        {actions}
+        <div className="flex-h items-center gap-sm">
+          {extraActions}
+          {actions}
+        </div>
       </div>
       <DialogPortal>
         <DialogPopup style={FULL_SCREEN} className="flex-v">

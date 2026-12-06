@@ -9,6 +9,7 @@ import { LiftKitLogo } from "@/components/liftkit-logo";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
 import { NavbarSlogan } from "@/components/random-slogan";
+import { CustomizerPanelButton } from "@/components/customizer-panel-button";
 import {
   Badge,
   Button,
@@ -126,7 +127,12 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
 
       {/* Below 992px the links above are hidden and this menu takes their place */}
       <div className="site-header-narrow">
-        <SiteMobileMenu pages={PAGES.map(({ label, href }) => ({ label, href }))} search={children} />
+        <SiteMobileMenu
+          pages={PAGES.map(({ label, href }) => ({ label, href }))}
+          search={children}
+          // On /customizer the sidebar panel is hidden at this width, so its dialog opens from here
+          extraActions={pathname.startsWith("/customizer") ? <CustomizerPanelButton /> : undefined}
+        />
       </div>
     </div>
   );

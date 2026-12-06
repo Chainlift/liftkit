@@ -21,6 +21,7 @@ import { PanelScaleStyle } from "@/app/docs/theme-panel/panel-scale-style";
 import { AllComponents } from "@/app/docs/lib/all-components";
 import { SystemSheet } from "@/app/docs/lib/system-sheet/system-sheet";
 import { ColorTones } from "./color-tones";
+import "./customizer.css";
 
 const FONT_CLASSES = [
   "display1",
@@ -87,7 +88,7 @@ export default function Customizer() {
         <SiteSearch />
       </SiteHeader>
       <div className="flex flex-row items-start flex-grow  px-md pb-md gap-md ">
-        <div className="flex flex-column h-full">
+        <div className="customizer-sidebar flex flex-column h-full">
           <PanelScaleStyle />
           <ThemePanel />
         </div>

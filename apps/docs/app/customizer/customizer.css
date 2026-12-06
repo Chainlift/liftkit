@@ -1,0 +1,8 @@
+/* At 992px and below (the site header's breakpoint) the control panel sidebar is hidden, so the preview gets the whole
+   width. The panel opens in a full-screen dialog from the header's palette button (customizer-panel-button.tsx). The
+   element in the selector beats the utility class that sets the wrapper's display. */
+@media (max-width: 992px) {
+  div.customizer-sidebar {
+    display: none;
+  }
+}
