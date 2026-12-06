@@ -6,7 +6,7 @@ import { TableOfContents } from "@/components/mdx/table-of-contents";
 import { ColorSwatches } from "@/components/mdx/color-swatches";
 import { FontClassSpecimens } from "@/components/mdx/font-class-specimens";
 import { OpticalCorrection, SizeLadder, SpacingFollowsText } from "@/components/mdx/layout-visuals";
-import { ContactShadowCompare, ShadowOpacity, ShadowScale } from "@/components/mdx/lighting-visuals";
+import { ContactShadowCompare, ShadowOpacity, ShadowScale } from "@/components/mdx/elevation-visuals";
 
 function getTableHeaderClass() {
 
@@ -25,9 +25,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     SizeLadder, // the size steps as bars (Layout page)
     SpacingFollowsText, // one padding class on three font sizes (Layout page)
     OpticalCorrection, // a heading with and without optical correction (Layout page)
-    ShadowScale, // the seven shadow sizes (Lighting page)
-    ShadowOpacity, // the shadow color at each size (Lighting page)
-    ContactShadowCompare, // a shadow with and without its contact shadow (Lighting page)
+    ShadowScale, // the seven shadow sizes (Elevation and shadow page)
+    ShadowOpacity, // the shadow color at each size (Elevation and shadow page)
+    ContactShadowCompare, // a shadow with and without its contact shadow (Elevation and shadow page)
     h1: (props) => <h1 className="title1-bold mb-sm mt-none" {...props} />, // example of custom heading
     h2: (props) => <h2 className="title2-bold mb-sm mt-lg" {...props} />,
     h3: (props) => <h3 className="title3-bold mb-sm mt-lg" {...props} />,

@@ -43,6 +43,7 @@ const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[
 const TITLE_OVERRIDES: Record<string, string> = {
   "build-a-card": "Build a card",
   icons: "Icon names",
+  "elevation-and-shadow": "Elevation and shadow",
 };
 
 function titleFromSegment(seg: string) {

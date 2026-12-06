@@ -1,5 +1,5 @@
 /**
- * Docs-only visual aids for the Lighting page. They use the live shadow tokens and classes, so they follow the
+ * Docs-only visual aids for the Elevation and shadow page. They use the live shadow tokens and classes, so they follow the
  * current theme, scale factor and color mode.
  */
 
