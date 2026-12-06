@@ -24,7 +24,7 @@
     "./css/*": "./src/css/*"
   },
   "scripts": {
-    "build": "tsdown && node scripts/postbuild.mjs",
+    "build": "tsdown && node scripts/postbuild.mjs && node scripts/build-registry.mjs",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "node scripts/check-publisher.mjs && npm run build"
   },
