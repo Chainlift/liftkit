@@ -1,0 +1,42 @@
+export const metadata = {
+  title: "Elevation and shadow",
+  description: "LiftKit's shadows: elevation, the contact shadow, and how they behave in dark mode.",
+};
+
+# Elevation and shadow
+
+In LiftKit, a shadow represents **elevation**: the higher an element sits above the page, the bigger and softer its shadow. There are seven sizes, `shadow-2xs` through `shadow-2xl` (also available as `--lk-shadow-*` tokens), and you decide which one each component uses.
+
+<ShadowScale />
+
+## Choosing a shadow
+
+Nothing assigns shadows automatically. Cards, popovers and dialogs each use whichever size you give them with a utility class. To change a component's default shadow once components are copied into your project, edit the copied code.
+
+## Opacity
+
+The shadow opacity comes from the scale factor: in light mode the largest shadow's opacity is $(x - 1) \times 100\%$, and each smaller one divides by $x$ (one whole step):
+
+$$\text{opacity}_{n-1} = \frac{\text{opacity}_{n}}{x}$$
+
+At the default scale factor the largest is $61.8\%$. That's an easter egg tied to $\varphi$, not a magic number. Dark mode starts at $80\%$ and divides the same way. The shadow colors at each size, over the page surface:
+
+<ShadowOpacity />
+
+## The contact shadow
+
+Every shadow includes `--lk-contact-shadow`, a 1px hairline around the element. It's a token, and each shadow token is built from it, so to turn it off everywhere, override it in your own CSS (loaded after LiftKit's):
+
+```css
+:root {
+  --lk-contact-shadow: 0 0 0 0 transparent;
+}
+```
+
+The soft shadows stay, and `shadow-2xs`, which is only the contact shadow, becomes invisible. Side by side:
+
+<ContactShadowCompare />
+
+## Dark mode
+
+In dark mode the blur is reduced, because large blurs show visible banding on dark surfaces. The biggest shadow (`2xl`) still bands a little.

@@ -1,0 +1,190 @@
+import type {
+  ColorMode,
+  FontAssignments,
+  FontClassOverrides,
+  FontFamilies,
+  FontSizeSteps,
+  SchemeVariant,
+  ThemeSeedColors,
+  ThemeState,
+  ToneOverrides,
+} from "./types";
+import { resolveTheme } from "./theme-engine";
+import { getCategoryFor, googleFamilyParam } from "./font-catalog";
+import { buildScaleRules } from "./theme-css";
+import { FAMILY_2_FALLBACK, MONOSPACE_FALLBACK } from "./defaults";
+import {
+  buildFontClassOverrideRules,
+  buildFontSizeRules,
+} from "./font-class-tokens";
+
+function buildCssBlock(tokens: Record<string, string>, indent: string): string {
+  return Object.entries(tokens)
+    .map(([varName, hex]) => `${indent}--lk-${varName}: ${hex};`)
+    .join("\n");
+}
+
+function genericFallback(category: string | undefined): string {
+  switch (category) {
+    case "Serif":
+      return "serif";
+    case "Monospace":
+      return "monospace";
+    case "Handwriting":
+      return "cursive";
+    case "Display":
+    case "Sans Serif":
+    default:
+      return "sans-serif";
+  }
+}
+
+function slotValue(family: string, emptyValue = "inherit"): string {
+  if (!family) return emptyValue;
+  const needsQuote = /\s/.test(family);
+  const quoted = needsQuote ? `"${family}"` : family;
+  return `${quoted}, ${genericFallback(getCategoryFor(family))}`;
+}
+
+function buildFontsImport(fontFamilies: FontFamilies): string {
+  const unique = Array.from(new Set(fontFamilies.filter((f) => f.length > 0)));
+  if (unique.length === 0) return "";
+  const params = unique
+    .map(googleFamilyParam)
+    .join("&");
+  return `@import url("https://fonts.googleapis.com/css2?${params}&display=swap");\n\n`;
+}
+
+function buildFontRules(
+  fontFamilies: FontFamilies,
+  fontAssignments: FontAssignments,
+  fontClassOverrides: FontClassOverrides,
+  fontSizeSteps: FontSizeSteps,
+  indent: string,
+): string {
+  const slots = [
+    `${indent}--lk-font-family-1: ${slotValue(fontFamilies[0])};`,
+    `${indent}--lk-font-family-2: ${slotValue(fontFamilies[1], FAMILY_2_FALLBACK)};`,
+    `${indent}--lk-font-family-3: ${slotValue(fontFamilies[2], MONOSPACE_FALLBACK)};`,
+  ];
+  const assignments = Object.entries(fontAssignments).map(
+    ([group, slot]) =>
+      `${indent}--lk-${group}-font-family: var(--lk-font-family-${slot});`,
+  );
+  return [
+    ...slots,
+    ...assignments,
+    ...buildFontClassOverrideRules(fontClassOverrides, indent),
+    ...buildFontSizeRules(fontSizeSteps, indent),
+  ].join("\n");
+}
+
+/** Marks the comment at the end of an exported file that holds the panel's inputs (read back by theme-import.ts). */
+export const INPUTS_MARKER = "liftkit-theme:inputs";
+
+/**
+ * The panel's inputs as embedded in an exported CSS file, so the file can be loaded back into Customize. The field
+ * names match ThemePreset (presets.ts), so the block can become a preset by adding an id and a name. `basedOnPreset` is
+ * the preset the theme started from (it may have been modified since), or null.
+ */
+export interface ThemeCSSInputs {
+  format: "liftkit-theme";
+  version: 1;
+  basedOnPreset: string | null;
+  colorMode: ColorMode;
+  schemeVariant: SchemeVariant;
+  scaleFactor: number;
+  baseFontSize: ThemeState["baseFontSize"];
+  minFontSizePx: number;
+  maxFontSizePx: number;
+  masterSeed: string;
+  seedColors: ThemeSeedColors;
+  toneOverrides: ToneOverrides;
+  sameTones: boolean;
+  fontFamilies: FontFamilies;
+  fontAssignments: FontAssignments;
+  fontClassOverrides: FontClassOverrides;
+  fontSizeSteps: FontSizeSteps;
+}
+
+function buildInputsComment(state: ThemeState): string {
+  const inputs: ThemeCSSInputs = {
+    format: "liftkit-theme",
+    version: 1,
+    basedOnPreset: state.activePresetId,
+    colorMode: state.colorMode,
+    schemeVariant: state.schemeVariant,
+    scaleFactor: state.scaleFactor,
+    baseFontSize: state.baseFontSize,
+    minFontSizePx: state.minFontSizePx,
+    maxFontSizePx: state.maxFontSizePx,
+    masterSeed: state.masterSeed,
+    seedColors: state.seedColors,
+    toneOverrides: state.toneOverrides,
+    sameTones: state.sameTones,
+    fontFamilies: state.fontFamilies,
+    fontAssignments: state.fontAssignments,
+    fontClassOverrides: state.fontClassOverrides,
+    fontSizeSteps: state.fontSizeSteps,
+  };
+  // A "*/" in the JSON would end the comment early; "*\/" is the same string in JSON
+  const json = JSON.stringify(inputs, null, 2).replace(/\*\//g, "*\\/");
+  return `/* ${INPUTS_MARKER}\n${json}\n*/\n`;
+}
+
+/**
+ * The theme as one CSS file, meant to be saved in the user's project and imported once in their root file, in place of
+ * `liftkit/styles.css`. It imports that stylesheet first, then re-declares the values Customize controls on
+ * :root (and in the dark scheme), so the later declarations win. The panel's inputs are embedded at the end so the file
+ * can be loaded back into Customize. No timestamp, so exporting the same theme twice gives the same file.
+ */
+export function exportThemeCSS(state: ThemeState): string {
+  const resolved = resolveTheme(state);
+
+  let css = `/* LiftKit custom theme, made with LiftKit Customize.\n`;
+  css += `   Import this file once, in your app's root file, in place of "liftkit/styles.css": it loads that stylesheet\n`;
+  css += `   first, then replaces the values below. To edit it later, open Customize and use Load theme CSS. */\n`;
+  css += `@import "liftkit/styles.css";\n`;
+  // A Google Fonts @import (when there are families) must come before any rule; it ends with a blank line
+  css += buildFontsImport(state.fontFamilies) || "\n";
+
+  const fontRules = buildFontRules(
+    state.fontFamilies,
+    state.fontAssignments,
+    state.fontClassOverrides,
+    state.fontSizeSteps,
+    "  ",
+  );
+  css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}\n${fontRules}\n}\n\n`;
+  css += `@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}\n  }\n}\n\n`;
+  css += buildInputsComment(state);
+
+  return css;
+}
+
+function downloadFile(filename: string, text: string, type: string): void {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * Trigger a file download of the theme as one CSS file.
+ */
+export function downloadThemeCSS(state: ThemeState): void {
+  downloadFile("custom-theme.css", exportThemeCSS(state), "text/css");
+}
+
+/** Copy the theme CSS (what the download would contain) to the clipboard. Resolves false if the browser refuses. */
+export async function copyThemeCSS(state: ThemeState): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(exportThemeCSS(state));
+    return true;
+  } catch {
+    return false;
+  }
+}

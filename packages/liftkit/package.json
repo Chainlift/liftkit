@@ -1,0 +1,62 @@
+{
+  "name": "liftkit",
+  "version": "2.0.0-alpha",
+  "private": false,
+  "description": "LiftKit: components built on Base UI with golden-ratio scaling, optical correction, and Material-based color.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Garrett Mack",
+    "url": "https://github.com/garrett-mack"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chainlift/liftkit.git",
+    "directory": "packages/liftkit"
+  },
+  "homepage": "https://liftkitui.com",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./liftkit-core.css": "./src/css/liftkit-core.css",
+    "./css/*": "./src/css/*"
+  },
+  "scripts": {
+    "build": "node scripts/postbuild.mjs && node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "node scripts/check-publisher.mjs && npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.1.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.86.0"
+  },
+  "devDependencies": {
+    "@csstools/normalize.css": "^12.1.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "exports": {
+      "./styles.css": "./dist/styles.css",
+      "./liftkit-core.css": "./dist/liftkit-core.css"
+    }
+  },
+  "bin": {
+    "liftkit": "./bin/liftkit.mjs"
+  }
+}

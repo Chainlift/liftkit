@@ -1,0 +1,10 @@
+.sidebar-link-current {
+    background: var(--lk-surfacevariant);
+}
+
+/* The section triggers use a chevron-right icon: it turns to point down when the section is open (the library's default icon is a plus that turns into an x). */
+.docs-nav-sidebar [data-slot="accordion-trigger-icon"] {
+  [data-panel-open] > & {
+    transform: rotate(90deg);
+  }
+}

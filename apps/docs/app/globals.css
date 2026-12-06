@@ -1,0 +1,57 @@
+/* layer order means that utility classes will override component styles */
+
+@import "liftkit/css/index.css";
+
+:root {
+  font-family: var(--font-inter), "Inter", sans-serif;
+}
+
+[data-rehype-pretty-code-figure] {
+  width: 100%;
+  height: 100%;
+  line-height: var(--lk-body-line-height);
+  font-family: monospace !important;
+}
+
+/* Shiki paints tokens with these variables (docs/lib/shiki-theme.mjs); they point at LiftKit tokens, so code follows Customize's
+   palette and light/dark mode with no media query. */
+:root {
+  --shiki-foreground: var(--lk-onsurface);
+  --shiki-background: transparent;
+  --shiki-token-comment: var(--lk-onsurfacelow);
+  --shiki-token-keyword: var(--lk-primary);
+  --shiki-token-function: var(--lk-info);
+  --shiki-token-string: var(--lk-success);
+  --shiki-token-string-expression: var(--lk-success);
+  --shiki-token-constant: var(--lk-secondary);
+  --shiki-token-parameter: var(--lk-onsurface);
+  --shiki-token-punctuation: var(--lk-onsurfacevariant);
+  --shiki-token-link: var(--lk-info);
+  --shiki-token-inserted: var(--lk-success);
+  --shiki-token-deleted: var(--lk-error);
+  --shiki-token-changed: var(--lk-warning);
+}
+
+.shiki {
+  background-color: transparent !important;
+}
+/* Code uses the subheading size: the monospace typeface is intrinsically larger, so body size looks off.
+   The block gets the size once; its token spans inherit it, since the subheading size is em-based and would
+   shrink again at every level of nesting. */
+pre.shiki {
+  font-size: var(--lk-subheading-font-size);
+}
+
+.shiki span {
+  font-size: inherit !important;
+  line-height: var(--lk-body-line-height);
+}
+
+/* Inline code is the subheading-mono font class: the theme's monospace typeface (slot 3), its size, weight and
+   letter spacing. A fenced block's code is excluded; it is styled through pre.shiki above. */
+:not(pre) > code {
+  font-family: var(--lk-font-family-3, monospace);
+  font-size: var(--lk-subheading-font-size);
+  font-weight: var(--lk-subheading-mono-font-weight);
+  letter-spacing: var(--lk-subheading-letter-spacing);
+}

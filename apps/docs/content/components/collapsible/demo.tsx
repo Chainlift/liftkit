@@ -1,0 +1,25 @@
+import * as React from "react";
+import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from "liftkit";
+import { GoldenBox } from "liftkit";
+import { Icon } from "liftkit";
+export default function CollapsibleDemo() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>
+        <CollapsibleIcon />
+        <div className="body ml-xs">Recovery Keys</div>
+      </CollapsibleTrigger>
+      <CollapsiblePanel>
+        <div className="body">
+          <div>alien-bean-pasta</div>
+          <div>wild-irish-burrito</div>
+          <div>horse-battery-staple</div>
+        </div>
+      </CollapsiblePanel>
+    </Collapsible>
+  );
+}
+
+export function CollapsibleIcon() {
+  return <Icon name="chevron-right" data-slot="collapsible-trigger-icon" />;
+}

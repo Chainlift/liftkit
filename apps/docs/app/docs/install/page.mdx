@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Install",
+  description: "Install LiftKit and copy components into your project.",
+};
+
+# Install
+
+LiftKit v2 is in alpha, so the API may change.
+
+## Requirements
+
+- Node.js and npm ([instructions](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm))
+- React 19
+- Next.js (App Router), Vite, or vanilla React: any bundler that handles CSS imports. Verified with Next and vanilla React.
+
+Instead of importing components from a package, you copy the ones you want into your project. They become your code: edit them however you like, and `npx liftkit update` brings in new releases without losing your changes. The design tokens and utility classes stay in the `liftkit` package and update with it.
+
+## 1. Install the package
+
+```bash
+npm i liftkit
+```
+
+## 2. Set up your project
+
+```bash
+npx liftkit init
+```
+
+This creates a `liftkit/` folder (inside `src/` if you have one) with:
+
+- `components/`: where components are copied to
+- `lib/` and `types/`: small helpers and the global types the components use
+- `index.ts`: exports everything you add, so you can import from one place
+- `custom-theme.css`: your theme (it starts out as the default)
+- `config.json`: what you have installed, so updates know what changed
+
+It also makes sure your `tsconfig.json` includes the types, and offers to import `custom-theme.css` in your app's root file (it recognizes Next.js and Vite). If it can't tell, it prints the line for you to add:
+
+```tsx
+// app/layout.tsx (Next.js) or your entry file
+import "../liftkit/custom-theme.css";
+```
+
+Import it once. It loads LiftKit's base stylesheet first, then your theme. To change the theme, see [Customize](/docs/customize).
+
+## 3. Add components
+
+```bash
+npx liftkit add button select
+```
+
+Name as many components as you like, or use `npx liftkit add all`. LiftKit copies each component, plus the components and packages it needs. Run `npx liftkit list` to see them all. Every [component page](/docs/components/button) shows its own command.
+
+## 4. Use them
+
+Import from the `liftkit/` folder, through whichever alias or relative path your project uses:
+
+```tsx
+import { Button } from "@/liftkit";
+
+export default function Page() {
+  return <Button label="Hello" variant="fill" color="primary" />;
+}
+```
+
+## Keep it up to date
+
+```bash
+npx liftkit update
+```
+
+This upgrades the `liftkit` package, then updates your copies. A file you haven't touched is replaced. One you edited is merged with the new release; if both changed the same lines, you get conflict markers to resolve, like a git merge. Use `npx liftkit diff` first to see what differs, and `--dry-run` on any command to see what it would do.
+
+## Using an AI agent
+
+The `liftkit` package comes with an `AGENTS.md` file that includes the most essential instructions for agents to follow. Point your agent at `node_modules/liftkit/AGENTS.md`. If it sucks, let us know!
+
+## Dependencies
+
+LiftKit's components use these (`npx liftkit add` installs them as direct dependencies):
+
+- Base UI
+- Lucide React (for icons)
+- clsx
+
+LiftKit does NOT include:
+
+- Any PostCSS library (Sass, Emotion)
+- Any CSS-in-JS library (stitches, styled-jsx)
+- Any accessibility tools beyond what's native to Base UI
+- Any locale utilities (i18n)

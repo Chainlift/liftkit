@@ -1,0 +1,41 @@
+:where([data-slot="toggle"]) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A square for a single icon; a label makes it wider */
+  min-width: calc(var(--lk-base-lg) * var(--lk-halfstep));
+  height: calc(var(--lk-base-lg) * var(--lk-halfstep));
+  padding: 0 var(--lk-base-sm);
+  white-space: nowrap;
+  margin: 0;
+  outline: 0;
+  border: 0;
+  border-radius: var(--lk-base-xs);
+  background-color: transparent;
+  color: var(--lk-onsurfacevariant);
+  user-select: none;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+
+  &:focus-visible {
+    background-color: transparent;
+    outline: 2px solid var(--lk-tertiary);
+    outline-offset: -1px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--lk-secondarycontainer);
+    }
+  }
+
+  &:active {
+    background-color: var(--lk-secondarycontainer);
+  }
+
+  &[data-pressed] {
+    color: var(--lk-onsurface);
+    background-color: var(--lk-secondarycontainer);
+  }
+}

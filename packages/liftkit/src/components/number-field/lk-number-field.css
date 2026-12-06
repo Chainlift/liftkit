@@ -1,0 +1,90 @@
+:where([data-slot="number-field"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--lk-base-xs);
+  /* Zero specificity, so a font class (the fontClass prop) can set the size; otherwise it matches its surroundings. */
+  font-size: 1em;
+}
+
+:where([data-slot="number-field-scrub-area"]) {
+  cursor: ew-resize;
+  font-weight: var(--lk-body-bold-font-weight);
+  user-select: none;
+}
+
+:where([data-slot="number-field-scrub-area-cursor"]) {
+  filter: drop-shadow(0 1px 1px #0008);
+}
+
+:where([data-slot="number-field-group"]) {
+  display: flex;
+}
+
+:where([data-slot="number-field-input"]) {
+  box-sizing: border-box;
+  margin: 0;
+  /* Same vertical padding and line height as Input, so the buttons stretch to the same height */
+  padding-block: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+  padding-inline: var(--lk-base-sm);
+  width: 5em;
+  min-width: 0;
+  line-height: var(--lk-halfstep);
+  border-radius: 0;
+  border-top: 1px solid var(--lk-outlinevariant);
+  border-bottom: 1px solid var(--lk-outlinevariant);
+  border-left: none;
+  border-right: none;
+
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  background-color: var(--lk-surfacebright);
+  color: var(--lk-onsurface);
+
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+
+  &:focus {
+    z-index: 1;
+    outline: 2px solid var(--lk-tertiary);
+    outline-offset: -1px;
+  }
+}
+
+:where([data-slot="number-field-decrement"]),
+:where([data-slot="number-field-increment"]) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  outline: 0;
+  padding-inline: var(--lk-base-sm);
+  border: 1px solid var(--lk-outlinevariant);
+  border-radius: var(--lk-base-xs);
+  background-color: var(--lk-surfacecontainerlow);
+  background-clip: padding-box;
+  color: var(--lk-onsurface);
+  user-select: none;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--lk-surfacecontainerhighest);
+    }
+  }
+
+  &:active {
+    background-color: var(--lk-surfacecontainerhighest);
+  }
+}
+
+:where([data-slot="number-field-decrement"]) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+:where([data-slot="number-field-increment"]) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}

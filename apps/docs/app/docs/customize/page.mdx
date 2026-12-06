@@ -1,0 +1,37 @@
+export const metadata = {
+  title: "Customize",
+  description: "Make your own LiftKit theme and use it in your project.",
+};
+
+# Customize
+
+Your entire LiftKit theme lives in a single CSS file, `custom-theme.css`. You make it in [Customize](/customize), the app on this site where you pick colors, fonts and scale and watch the result live. No account required.
+
+## 1. Export your theme
+
+In Customize, open the export button in the panel header. **Download custom-theme.css** saves the file, and **Copy CSS** puts the same CSS on your clipboard so you can paste it straight into your own file.
+
+## 2. Save it over your theme file
+
+`npx liftkit init` created `liftkit/custom-theme.css` (in `src/` if you have one) and imported it in your root file. Save the exported file over it. That's all: the import is already there. (If you haven't set LiftKit up yet, start with [Install](/docs/install).)
+
+The file begins with `@import "liftkit/styles.css";`, so importing it loads LiftKit's base styles first and then the theme. The order matters, and the file takes care of it: LiftKit's default tokens and the theme's values are declared on `:root` with the same specificity, so the one that comes later wins, and the theme's come last.
+
+## What's in the file
+
+`custom-theme.css` only holds the values Customize controls: the scale factor, the light and dark color palettes, the three font families and which font class uses which, the base font size, and any font class sizes, weights, line heights and letter spacing you changed. It is not a complete stylesheet. The size ladder, the steps, shadows, normalize and the utility classes still come from `liftkit/styles.css` (which the file imports), and anything derived from the scale factor follows your value.
+
+Because the file lives in your project and only overrides values, upgrading `liftkit` doesn't touch it. A token added in a later release keeps LiftKit's default until you export again.
+
+If your theme uses Google Fonts, the file also has the matching `@import url(...)` line, placed before any rules, which is where CSS requires it.
+
+## Edit the theme later
+
+The panel's inputs (your seed colors, scheme variant, tone overrides, font choices and the rest) are saved in a comment at the end of the file. To change the theme later, open Customize, click the upload button in the panel header and choose your `custom-theme.css`. The panel loads your inputs, you adjust them, and you export the file again. Loading replaces whatever the panel currently holds.
+
+Avoid editing the generated values by hand, since the next export replaces the file. Put your own tokens and classes in a separate CSS file that you import after it.
+
+## Where to go from here
+
+- [Color](/docs/design-system/color) explains every color role your theme generates, and how to force light or dark mode.
+- [Typography](/docs/design-system/typography) covers the font classes your font choices map onto.
