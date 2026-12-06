@@ -113,7 +113,7 @@ export function SiteMobileMenu({
                 <DialogClose
                   key={href}
                   nativeButton={false}
-                  render={<NextLink href={href} className="title2 color-onsurface mb-sm" style={{ display: "block" }} />}
+                  render={<NextLink href={href} className="heading-bold color-onsurface mb-sm" style={{ display: "block" }} />}
                 >
                   {label}
                 </DialogClose>
@@ -122,7 +122,7 @@ export function SiteMobileMenu({
             {/* A long list of pages: one collapsible section per group, like the sidebar it replaces */}
             {docsNav && (
               <div className="mt-lg">
-                <NavSidebar nav={docsNav} onNavigate={() => setOpen(false)} />
+                <NavSidebar inMenu nav={docsNav} onNavigate={() => setOpen(false)} />
               </div>
             )}
           </div>
