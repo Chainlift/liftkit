@@ -637,13 +637,8 @@ export const PRESETS: ThemePreset[] = [
     },
     schemeVariant: "expressive",
     scaleFactor: 1.75,
-    fontFamilies: ["Playfair Display", "Manrope", "Manrope"],
-    fontAssignments: {
-      ...DEFAULT_FONT_ASSIGNMENTS,
-      display1: 1,
-      display2: 1,
-      title1: 1,
-    },
+    fontFamilies: ["Merriweather", "Playfair Display", "Manrope"],
+    fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
   },
 ];
 
