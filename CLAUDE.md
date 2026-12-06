@@ -24,6 +24,15 @@ Run from the repo root (pnpm 10, Node >= 22):
 - `pnpm typecheck`: `tsc --noEmit` in every package
 - `pnpm lint`: ESLint
 
+## Distribution (shadcn-style)
+
+Developers install `liftkit` from npm but own the component source. The published package ships `dist/styles.css` (normalize + tokens + utility classes, no component CSS), `dist/liftkit-core.css`, `dist/registry.json` and the CLI in `bin/`. There are no compiled components and no `import { Button } from "liftkit"` for consumers.
+
+- `scripts/build-registry.mjs` generates `dist/registry.json` from `src/` on every build: each component's files, npm dependencies, the components it needs (found from its relative imports), barrel exports and `lib/` and `types/`. It fails the build if a component imports something the fixed `liftkit/` folder layout can't satisfy, so keep imports relative and inside `components/`, `lib/` and `types/`.
+- `bin/liftkit.mjs` (modules in `bin/cli/`): `init`, `add`, `list`, `diff`, `update`. A project's `liftkit/` folder holds `components/`, `lib/`, `types/`, `index.ts` (barrel), `theme-overrides.css` and `config.json` (installed versions and file hashes, which `update` uses for three-way merges).
+- The docs show `from "@/liftkit"` in code samples (`toProjectImports` in `app/docs/lib/demo-source.ts`) while the docs themselves still import from the workspace package.
+- Publish with `pnpm publish --tag next`; `npm publish` is blocked by `scripts/check-publisher.mjs`.
+
 ## Tech Stack
 
 - **Next.js 16** (App Router) with React 19, TypeScript
@@ -39,9 +48,9 @@ Run from the repo root (pnpm 10, Node >= 22):
 
 This is the library being documented, not the docs site itself.
 
-- **`index.ts`** — the package entry point. Re-exports `components/index.ts` and references the global type declarations in `types/`.
+- **`index.ts`** — the workspace entry point, which the docs import from. Re-exports `components/index.ts` and references the global type declarations in `types/`. It is not what gets published: the npm package ships no compiled components (see Distribution below).
 - **`components/`** — Each component in its own folder (e.g., `button/button.tsx`). Components wrap Base UI primitives, add LiftKit-specific props (variant, color, material, etc.), and import their own stylesheet from their folder (`./lk-button.css`). Barrel-exported via `index.ts`.
-- **`components/{name}/lk-{name}.css`** — One CSS file per component, next to its `.tsx` (`components/index.css` only lists them for the bundled `styles.css`). Uses `data-lk-component` and `data-lk-*` attribute selectors, not class-based styling.
+- **`components/{name}/lk-{name}.css`** — One CSS file per component, next to its `.tsx` (each component imports its own stylesheet, so nothing else lists them). Uses `data-lk-component` and `data-lk-*` attribute selectors, not class-based styling.
 - **`types/`** — TypeScript type definitions for the design system (colors, typography, shapes, units, utilities).
 - **`css/`** — CSS utility classes (flexbox, spacing, typography, colors, etc.) imported globally.
 
@@ -67,7 +76,7 @@ This is the library being documented, not the docs site itself.
 
 Every component page is rendered by one shared template, `apps/docs/app/docs/components/[slug]/page.tsx`. To add a component page:
 
-1. Library: the component in `packages/liftkit/src/components/{name}/` (exported from `components/index.ts`), its CSS in `packages/liftkit/src/components/{name}/lk-{name}.css` (add it to `components/index.css` too). Interactive components need `"use client"`.
+1. Library: the component in `packages/liftkit/src/components/{name}/` (exported from `components/index.ts`), its CSS in `packages/liftkit/src/components/{name}/lk-{name}.css`. Interactive components need `"use client"`.
 2. Docs content in `apps/docs/content/components/{name}/`:
    - `demo.tsx`: a default-exported component (add `"use client"` only if it uses hooks; it's shown in the sample) taking `knobs` as its only parameter and spreading `{...knobs}` onto the controlled element, after any plain props (on its own line, inside `return (...)`). Components without knobs take no parameter. This file IS the TS code sample: `app/docs/lib/demo-source.ts` strips the parameter and fills in the current knob values.
    - `meta.ts`: default-exported `ComponentDocMeta` (title, description, `baseUiUrl`, `knobs`, `subComponents`, optional `cssFile`).

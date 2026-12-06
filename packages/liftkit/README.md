@@ -25,51 +25,29 @@ The future of LiftKit is uncertain. I no longer have the time to maintain it tha
 
 ## Install
 
+Requires React 19. You install the package for the design tokens and utility classes, then copy the components you want into your project, so they're yours to change.
+
 ```bash
 npm i liftkit
+npx liftkit init
+npx liftkit add button select
 ```
 
-Requires React 19.
-
-## Set up
-
-Import the stylesheet once, in your app's root file. It includes the design tokens, utility classes, and styles for every component.
+`init` creates a `liftkit/` folder (in `src/` if you have one) and imports `liftkit/theme-overrides.css` in your root file. That file loads LiftKit's base styles (tokens, normalize, utility classes) and then your theme. `add` copies each component and the ones it needs, and installs the packages they use.
 
 ```tsx
-// app/layout.tsx (Next.js) or your entry file
-import "liftkit/styles.css";
-```
-
-## Apply a Customizer theme
-
-Export a theme from the Customizer (the download button in its panel header) to get `theme-overrides.css`. Save it in
-your project and import it once in your root file, in place of the stylesheet:
-
-```tsx
-import "./theme-overrides.css"; // replaces: import "liftkit/styles.css";
-```
-
-The file imports `liftkit/styles.css` first and then re-declares the values the Customizer controls on `:root`, so the
-theme wins and upgrading `liftkit` never touches it. To change it later, load the file back into the Customizer with the
-upload button, adjust it and download it again. The full walkthrough is in the docs' Getting Started page.
-
-## Use a component
-
-```tsx
-import { Button } from "liftkit";
+import { Button } from "@/liftkit"; // or the relative path to your liftkit/ folder
 
 export default function Page() {
   return <Button label="Hello" variant="fill" color="primary" />;
 }
 ```
 
-Each component is also available on its own path:
+`npx liftkit list` shows every component, `npx liftkit diff` shows how your copies differ from the installed release, and `npx liftkit update` upgrades the package and updates your copies, merging with any edits you made.
 
-```tsx
-import { Select } from "liftkit/select";
-```
+## Apply a Customizer theme
 
-Either way, your bundler only includes the components you use.
+Export a theme from the Customizer (the download button in its panel header) to get `theme-overrides.css`, and save it over `liftkit/theme-overrides.css`. The file imports `liftkit/styles.css` first and then re-declares the values the Customizer controls on `:root`, so the theme wins and upgrading `liftkit` never touches it. To change it later, load the file back into the Customizer with the upload button, adjust it and download it again. The full walkthrough is in the docs' Getting Started page.
 
 ## Next.js
 

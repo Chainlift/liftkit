@@ -24,7 +24,7 @@
     "./css/*": "./src/css/*"
   },
   "scripts": {
-    "build": "tsdown && node scripts/postbuild.mjs && node scripts/build-registry.mjs",
+    "build": "node scripts/postbuild.mjs && node scripts/build-registry.mjs",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "node scripts/check-publisher.mjs && npm run build"
   },
@@ -43,7 +43,6 @@
     "@types/react-dom": "^19",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tsdown": "^0.23.7",
     "typescript": "^7.0.2"
   },
   "files": [
@@ -53,16 +52,8 @@
   ],
   "publishConfig": {
     "exports": {
-      ".": {
-        "types": "./dist/index.d.ts",
-        "import": "./dist/index.js"
-      },
       "./styles.css": "./dist/styles.css",
-      "./liftkit-core.css": "./dist/liftkit-core.css",
-      "./*": {
-        "types": "./dist/components/*/*.d.ts",
-        "import": "./dist/components/*/*.js"
-      }
+      "./liftkit-core.css": "./dist/liftkit-core.css"
     }
   },
   "bin": {
