@@ -5,7 +5,7 @@ export const metadata = {
 
 # Color
 
-LiftKit uses a custom implementation of [Material Color Utilities](https://github.com/material-foundation/material-color-utilities), which powers Material 3's dynamic color system.
+LiftKit's colors come from a custom implementation of [Material Color Utilities](https://github.com/material-foundation/material-color-utilities), the engine behind Material 3's dynamic color system.
 
 ## Using colors
 
@@ -51,9 +51,9 @@ Most roles come in pairs: a color and an `on` color for what's drawn on top of i
 
 These are your brand colors. Each one has: 
 - `[token]`: the default background or fill color for the color group
-- `on[token]`: the default foreground when background is `token`
+- `on[token]`: the default foreground on a `[token]` background
 - `[token]container`: a lower-contrast variant of `[token]` used for backgrounds and fills
-- on`[token]`container: foreground content against a `[token]`container
+- `on[token]container`: foreground content on a `[token]container` background
 
 #### Fixed tokens
 
@@ -65,7 +65,8 @@ These are your brand colors. Each one has:
   ]}
 />
 
-(`primaryfixed`, `secondaryfixed`, `tertiaryfixed` and their `on` colors): tones that stay the same in light and dark mode.
+The fixed tokens (`primaryfixed`, `secondaryfixed`, `tertiaryfixed` and their `on` colors) are tones that stay the same in light and dark mode.
+
 ### Error, success, warning, and info
 
 <ColorSwatches
@@ -90,7 +91,7 @@ Semantic/status colors, with the same pair and container structure as the brand 
   ]}
 />
 
-Background and text colors, essentially. "Low" and "high" describe contrast against the `surface` tone, not elevation: `surfacecontainerlowest` has the least contrast against `surface`, and each step up through `low`, `surfacecontainer`, `high` and `highest` has more. `onsurfacelow` and `onsurfacelowest` aren't from Material Design. They're `onsurface` at reduced opacity (72% and 62%), so they follow it in any theme. Text tokens use 'onsurface', 'onsurfacelow', and 'onsurfacelowest' for foreground text with normal, low, and lowest contrast relative to the surface tokens.
+Background and text colors. "Low" and "high" describe contrast against the `surface` tone, not elevation: `surfacecontainerlowest` has the least contrast against `surface`, and each step up through `low`, `surfacecontainer`, `high` and `highest` has more. For text, `onsurface` has normal contrast and `onsurfacelow` and `onsurfacelowest` have progressively less. The last two aren't from Material Design: they're `onsurface` at reduced opacity (72% and 62%), so they follow it in any theme.
 
 ### Outline + Outline Variant
 
@@ -102,13 +103,13 @@ Used for borders and dividers.
 
 <ColorSwatches colors={["inversesurface", "inverseonsurface", "inverseprimary"]} />
 
-In light mode, gives a dark-mode set of background, foreground, and primary colors. The reverse applies in dark mode.
+In light mode these give a dark-mode set of background, foreground and primary colors, and in dark mode the reverse.
 
 ### Scrim and shadow
 
 <ColorSwatches colors={["scrim", "shadow"]} />
 
-The "dimmed lights" layer behind modals and dialogs, plus shadow color.
+`scrim` is the "dimmed lights" layer behind modals and dialogs, and `shadow` is the shadow color.
 
 ### Transparent
 
@@ -117,11 +118,11 @@ The "dimmed lights" layer behind modals and dialogs, plus shadow color.
 No color at all, for removing a fill (`bg-transparent`).
 
 
-The fixed roles and the less common roles (`outline`, `scrim`, `shadow`, `inverseprimary`) are supported for public use.
+The fixed roles and the less common ones (`outline`, `scrim`, `shadow`, `inverseprimary`) are all supported for public use.
 
 ## Defaults and Customize
 
-The default colors are monochrome. They come from black, and there's no blue in the palette. [Customize](/customize) derives every role from seed colors you choose, using a Material-style method, and exports the result. The presets in Customize exist only on this site, on purpose: they aren't part of the npm package.
+The default colors are monochrome, derived from black, with no blue in the palette. [Customize](/customize) derives every role from seed colors you choose, using a Material-style method, and exports the result. The presets in Customize exist only on this site, on purpose: they aren't part of the npm package.
 
 ## Light and dark mode
 

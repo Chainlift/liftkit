@@ -1,17 +1,17 @@
 # Design System
 
 ## Preface: A note from the creator
-The LiftKit design system breaks down into four rule groups: color, typography, layout, and elevation and shadow. But at its core, LiftKit revolves entirely around a single tokens file appropriately named liftkit-core.css. That's it. It's a set of tokens. If anyone ever asks you what LiftKit is, you can tell them its a set of tokens, defined in a single, vanilla CSS file. 
+The LiftKit design system breaks down into four rule groups: color, typography, layout, and elevation and shadow. But at its core, LiftKit revolves entirely around a single tokens file, appropriately named `liftkit-core.css`. That's it: a set of tokens, defined in a single, vanilla CSS file. If anyone ever asks you what LiftKit is, that's your answer.
 
-The way the tokens derive from one another creates a unique framework of variables, utility classes, and visual components designed to give developers and designers a mutually-intelligible vocabulary; one where both sides get what they want. In other words, LiftKit is rigid enough to support large-scale engineering, but flexible enough for designers to get freaky if they want to. In other words, it does just enough of the grunt work to get everyone to the fun part safely, where vibecoding has enough of a foundation to build on without leaving four-dimensional spaghettiscript in its wake.
+The way the tokens derive from one another creates a unique framework of variables, utility classes and visual components, designed to give developers and designers a shared vocabulary where both sides get what they want. LiftKit is rigid enough to support large-scale engineering, but flexible enough for designers to get freaky if they want to. It does just enough of the grunt work to get everyone to the fun part safely, with enough of a foundation that vibecoding doesn't leave four-dimensional spaghettiscript in its wake.
 
-LiftKit's formulas, conventions, patterns, etc, are a human creation. No AI could ever make anything this stupid. What started as an attempt to map a pattern in the irrational aspects about common aesthetic preferences for asymmetry over symmetry and "optical corrections" has evolved into something more sophisticated than it has any right to be. It is a monument to man's arrogance, and it is my greatest achievement.
+LiftKit's formulas, conventions, patterns, etc, are a human creation. No AI could ever make anything this stupid. What started as an attempt to map the irrational patterns behind common aesthetic preferences (asymmetry over symmetry, "optical corrections") has evolved into something more sophisticated than it has any right to be. It is a monument to man's arrogance, and it is my greatest achievement.
 
 Enjoy.
 
 ## How it works
 
-Under the hood, LiftKit's system starts with a single global scale factor. 
+Under the hood, LiftKit starts with a single global scale factor.
 
 ```css
 :root {
@@ -19,7 +19,7 @@ Under the hood, LiftKit's system starts with a single global scale factor.
   --lk-scalefactor: 1.618;
 }
 ```
-The default value is $x = \varphi \approx 1.618$, the golden ratio. I chose this value because it looks the best to me, and it's what I originally designed it with. But you can set it to whatever you like: any value is safe. Every size is a power of $x$, so any scale factor gives decimals like $\sqrt{x}\approx 1.272$ or $\sqrt[8]{x}\approx 1.062$ (nothing in LiftKit depends on $\varphi$), and a smaller value just makes the steps between sizes flatter.
+The default value is $x = \varphi \approx 1.618$, the golden ratio. I chose it because it looks best to me and it's what LiftKit was originally designed with, but any value is safe. Every size is a power of $x$, so any scale factor gives decimals like $\sqrt{x}\approx 1.272$ or $\sqrt[8]{x}\approx 1.062$ (nothing in LiftKit depends on $\varphi$). A smaller value just makes the steps between sizes flatter.
 
 ### The tokens in liftkit-core.css
 
@@ -61,11 +61,11 @@ Changing `--lk-scalefactor` at the top therefore changes everything underneath i
 
 ### Component classes and utility classes
 
-LiftKit's big weird thing is that it uses `em` for scaling. To make something larger or smaller, change its font size. `Button`, for example, has a `fontClass` prop whose default is `body`, which is `1em` (16px in most browsers). Set it to `heading` and the whole button scales to match that font size.
+LiftKit's big weird idea is scaling with `em`: to make something larger or smaller, change its font size. `Button`, for example, has a `fontClass` prop whose default is `body`, which is `1em` (16px in most browsers). Set it to `heading` and the whole button scales to match that font size.
 
-LiftKit tries to balance total freedom with protecting you from hurting yourself, so styling props are used sparingly. It really wants you to handle color and scaling a certain way, and is less opinionated about organism- and molecule-level components. Hence two ways to customize things, which are meant to be mixed:
+LiftKit tries to balance total freedom with protecting you from hurting yourself, so styling props are used sparingly. It really wants you to handle color and scaling a certain way, and is less opinionated about organism- and molecule-level components. That's why there are two ways to customize things, and they're meant to be mixed:
 
-**Component props and classes** come with the components. Each component imports its own stylesheet from its folder, and that stylesheet targets attributes such as `data-lk-component` and `data-slot`, plus a few modifier classes such as `lk-btn-variant--fill` and `lk-colorgroup--primary`. You normally never write these yourself. You pass props (many components take styling props for things like color and scale), and the component adds the right classes.
+**Component props and classes** come with the components. Each component imports its own stylesheet from its folder, and that stylesheet targets attributes such as `data-lk-component` and `data-slot`, plus a few modifier classes such as `lk-btn-variant--fill` and `lk-colorgroup--primary`. You normally never write these yourself: you pass props (many components take styling props for things like color and scale), and the component adds the right classes.
 
 ```tsx
 <Button variant="outline" color="secondary" fontClass="label" label="Save" />
@@ -73,7 +73,7 @@ LiftKit tries to balance total freedom with protecting you from hurting yourself
 
 Component styles are written with `:where()`, which gives them zero specificity, so any utility class you add will win without needing `!important`.
 
-**Utility classes** are small, single-purpose classes that come with `liftkit/styles.css`. They don't cover every property, and you can't pass them dynamic values like in Tailwind. Their names mirror Tailwind's naming scheme for ease of use only (they are not Tailwind classes, and LiftKit has no affiliation with Tailwind), and follow the token ladder: `p-sm`, `mt-lg`, `gap-md`, `w-3xl`, `rounded-xs`, `bg-surfacecontainer`, `color-onsurfacevariant`, and the type classes `body`, `title2-bold` and so on.
+**Utility classes** are small, single-purpose classes that come with `liftkit/styles.css`. They don't cover every property, and you can't pass them dynamic values like in Tailwind. Their names mirror Tailwind's for familiarity only: they aren't Tailwind classes, and LiftKit has no affiliation with Tailwind. They follow the token ladder: `p-sm`, `mt-lg`, `gap-md`, `w-3xl`, `rounded-xs`, `bg-surfacecontainer`, `color-onsurfacevariant`, and the type classes `body`, `title2-bold` and so on.
 
 ```tsx
 <div className="flex items-center gap-md p-lg bg-surfacecontainer rounded-sm">
@@ -88,7 +88,7 @@ Spacing and size utilities are `em`-based, so they resolve against the element t
 - [Color](/docs/design-system/color): semantic roles, defaults, light and dark mode, contrast.
 - [Typography](/docs/design-system/typography): the twelve font classes, fonts, weights and line heights.
 - [Layout](/docs/design-system/layout): the size ladder, optical corrections, GoldenBox, borders.
-- [Elevation and shadow](/docs/design-system/elevation-and-shadow): shadows and elevation.
+- [Elevation and shadow](/docs/design-system/elevation-and-shadow): how shadows express elevation, and how they behave in dark mode.
 
 ## Is it stable?
 

@@ -12,8 +12,6 @@ Spacing works two ways, and they're meant to be mixed:
 1. **The size steps** (`--lk-base-5xs` up to `--lk-base-5xl`) behave like a normal, fixed-unit scale. They're ems, so they scale with the font size of the element that uses them.
 2. **Utility classes on text** (`mb-sm`, `p-md`) resolve against that element's own font size. Medium (`1em`) is the default unit, and every other step is a factor or multiple of it.
 
-Which step to use for which job depends on context.
-
 The steps, drawn at their live width (each is $x^{n} \times 1\,\mathrm{em}$, the scale factor to a power times `1em`):
 
 <SizeLadder />
@@ -24,9 +22,9 @@ Because a step is a multiple of the element's own font size, the same class give
 
 ### Tiny steps and unitless tokens
 
-`4xs` and `5xs` are the next steps down the same ladder, with no special calculation: $x^{-5}$ and $x^{-6}$. They're always tiny, usually about 1 to 2px. The "2px and 1px at 16px" comment in the code is a hint, not a rule.
+`4xs` and `5xs` continue the same ladder with no special calculation: $x^{-5}$ and $x^{-6}$. They're always tiny, usually 1 to 2px. (A comment in the CSS says "2px and 1px at 16px"; treat that as a hint, not a rule.)
 
-There are unitless versions of some steps (`sm`, `xs`, `2xs`, `lg`, `xl`, `2xl`). Use them only for custom `calc()` work: division and multiplication need unitless numbers. LiftKit uses them internally too, because other tokens reference them.
+There are unitless versions of some steps (`sm`, `xs`, `2xs`, `lg`, `xl`, `2xl`). Use them only for custom `calc()` work, since division and multiplication need unitless numbers. LiftKit uses them internally too, because other tokens reference them.
 
 ## Optical corrections and GoldenBox
 
@@ -40,7 +38,7 @@ $$\text{padding}_{\text{side}} = \text{padding} - (\text{line height} - \text{ca
 
 ## Borders
 
-Borders are fixed at 1px (`--lk-border-width`). They follow neither the font size nor the scale factor. Borders were originally tied into the token system, but multiple border widths are rare in modern design systems, and deriving a width just above or below 1px added nothing.
+Borders are fixed at 1px (`--lk-border-width`). They follow neither the font size nor the scale factor. Borders were originally derived from the token system, but modern design systems rarely use more than one border width, and a width just above or below 1px added nothing.
 
 ## Page width
 
