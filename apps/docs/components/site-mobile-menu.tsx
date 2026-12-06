@@ -1,7 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import {
   Button,
   Dialog,
@@ -15,6 +15,7 @@ import {
 import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
 import { NavbarSlogan } from "@/components/random-slogan";
+import { NavSidebar } from "@/app/docs/lib/nav-sidebar";
 
 /** The breakpoint where the header's links collapse into this menu (see site-header.css). */
 const WIDE_QUERY = "(min-width: 993px)";
@@ -41,10 +42,13 @@ export const FULL_SCREEN = {
 export function SiteMobileMenu({
   pages,
   search,
+  docsNav,
   extraActions,
 }: {
   pages: { label: string; href: string }[];
   search?: ReactNode;
+  /** On docs pages, the sidebar's sections: the sidebar is hidden at this width, so they're listed here. */
+  docsNav?: ComponentProps<typeof NavSidebar>["nav"];
   /** Extra buttons for the bar only (not the sheet), before the shared actions. */
   extraActions?: ReactNode;
 }) {
@@ -115,6 +119,12 @@ export function SiteMobileMenu({
                 </DialogClose>
               ))}
             </nav>
+            {/* A long list of pages: one collapsible section per group, like the sidebar it replaces */}
+            {docsNav && (
+              <div className="mt-lg">
+                <NavSidebar nav={docsNav} onNavigate={() => setOpen(false)} />
+              </div>
+            )}
           </div>
         </DialogPopup>
       </DialogPortal>

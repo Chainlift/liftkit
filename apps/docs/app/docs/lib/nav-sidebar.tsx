@@ -9,7 +9,8 @@ import "./nav-sidebar.css";
 
 type NavSections = ReturnType<typeof getDocsNav>;
 
-export function NavSidebar({ nav }: { nav: NavSections }) {
+/** `onNavigate` runs when a link is clicked (the mobile menu uses it to close itself). */
+export function NavSidebar({ nav, onNavigate }: { nav: NavSections; onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
@@ -28,7 +29,7 @@ export function NavSidebar({ nav }: { nav: NavSections }) {
               <AccordionContent>
                 <div className="mb-xs pl-md ">
                   {section.items.map((item) => (
-                    <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+                    <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={pathname === item.href ? "page" : undefined}>
                       <div
                         className={`px-sm py-2xs relative color-onsurfacelow border-l border-color-outlinevariant overflow-hidden rounded-r-circle ${pathname === item.href ? " bg-surfacecontainerhigh border-color-onsurface" : ""}`}
                       >

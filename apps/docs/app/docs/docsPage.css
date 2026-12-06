@@ -85,3 +85,15 @@
     margin: 0px;
   }
 }
+
+/* At 992px and below the site header's menu lists the sidebar's pages (site-mobile-menu.tsx), so the sidebar steps
+   aside and the content takes the full width. minmax(0, ...) lets the column shrink below its content on phones. */
+@media screen and (max-width: 992px) {
+  .docs-page-layout {
+    grid-template-columns: minmax(0, 90ch);
+    margin: auto;
+  }
+  .left-sidebar {
+    display: none;
+  }
+}

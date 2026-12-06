@@ -20,7 +20,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div>
-      <SiteHeader>
+      <SiteHeader nav={nav}>
         <SiteSearch />
       </SiteHeader>
       <div className="docs-page-layout">

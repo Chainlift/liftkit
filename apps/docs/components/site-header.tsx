@@ -10,6 +10,7 @@ import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
 import { NavbarSlogan } from "@/components/random-slogan";
 import { CustomizerPanelButton } from "@/components/customizer-panel-button";
+import type { NavSidebar } from "@/app/docs/lib/nav-sidebar";
 import {
   Badge,
   Button,
@@ -49,7 +50,14 @@ const PAGES: {
  * Site-wide top navigation, shared by every page. The padding around it is part of it, so it matches everywhere.
  * `children` render before the social links (the page passes the search in, since it needs server-side data).
  */
-export function SiteHeader({ children }: { children?: React.ReactNode }) {
+export function SiteHeader({
+  children,
+  nav,
+}: {
+  children?: React.ReactNode;
+  /** The docs sidebar's sections. On narrow screens the sidebar is hidden and they appear in the mobile menu instead. */
+  nav?: React.ComponentProps<typeof NavSidebar>["nav"];
+}) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -130,6 +138,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
         <SiteMobileMenu
           pages={PAGES.map(({ label, href }) => ({ label, href }))}
           search={children}
+          docsNav={nav}
           // On /customizer the sidebar panel is hidden at this width, so its dialog opens from here
           extraActions={pathname.startsWith("/customizer") ? <CustomizerPanelButton /> : undefined}
         />
