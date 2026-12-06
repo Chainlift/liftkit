@@ -12,8 +12,15 @@ export type NavSection = { title: string; items: NavItem[] };
  * Sidebar sections, in display order. A section lists the pages found in `dir`
  * (relative to app/docs, so new pages appear automatically; "." means pages
  * directly under app/docs, like getting-started) plus any `extraItems`.
+ *
+ * Pages are sorted alphabetically by title. To put some first, give the section an `order`: the last segment of each
+ * page's URL (the folder name, like "getting-started", or a component's slug, like "button"), in the order you want.
+ * Listed pages come first, in that order; every page not listed follows alphabetically, so new pages still appear
+ * without touching this file. Slugs that don't match a page are ignored.
+ *
+ *   { title: "Overview", dir: ".", order: ["getting-started", "install", "quick-start"] },
  */
-const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[] }[] = [
+const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[]; order?: string[] }[] = [
   { title: "Overview", dir: "." },
   { title: "Tutorials", dir: "tutorials" },
   {
@@ -57,9 +64,24 @@ function pagesIn(relDir: string): NavItem[] {
     .map((e) => ({ title: TITLE_OVERRIDES[e.name] ?? titleFromSegment(e.name), href: `${baseHref}/${e.name}` }));
 }
 
+const slugOf = (item: NavItem) => item.href.split("/").pop() ?? "";
+
+/** Alphabetical by title, except pages named in `order`, which come first in that order. */
+function sortItems(items: NavItem[], order: string[] = []): NavItem[] {
+  const rank = (item: NavItem) => {
+    const i = order.indexOf(slugOf(item));
+    return i === -1 ? Infinity : i;
+  };
+  return [...items].sort((a, b) => {
+    const byRank = rank(a) - rank(b);
+    // Infinity - Infinity is NaN, so two unlisted pages fall through to the title comparison
+    return Number.isNaN(byRank) || byRank === 0 ? a.title.localeCompare(b.title) : byRank;
+  });
+}
+
 export function getDocsNav(): NavSection[] {
-  return SECTIONS.map(({ title, dir, extraItems }) => ({
+  return SECTIONS.map(({ title, dir, extraItems, order }) => ({
     title,
-    items: [...(dir ? pagesIn(dir) : []), ...(extraItems?.() ?? [])].sort((a, b) => a.title.localeCompare(b.title)),
+    items: sortItems([...(dir ? pagesIn(dir) : []), ...(extraItems?.() ?? [])], order),
   })).filter((s) => s.items.length);
 }
