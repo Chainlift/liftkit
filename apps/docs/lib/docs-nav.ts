@@ -22,7 +22,7 @@ export type NavSection = { title: string; items: NavItem[] };
  */
 const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[]; order?: string[] }[] = [
   { title: "Overview", dir: "." },
-  { title: "Design system", dir: "design-system" },
+  { title: "Design system", dir: "design-system", order: ["overview"] },
   { title: "Tutorials", dir: "tutorials" },
   {
     title: "Components",
