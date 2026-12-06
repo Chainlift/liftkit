@@ -71,8 +71,12 @@ export default async function ComponentDocPage({ params }: Params) {
         Installation
       </h2>
       <div className="bg-surfacecontainerlow rounded-sm shadow-2xs overflow-hidden">
-        <SimpleCodeBlock codeString="npm install liftkit" lang="bash" />
+        <SimpleCodeBlock codeString={`npx liftkit add ${slug}`} lang="bash" />
       </div>
+      <p className="body mt-sm">
+        This copies the component into your project&apos;s <code>liftkit/</code> folder, along with any components it
+        uses. If you haven&apos;t set LiftKit up yet, start with <a href="/docs/install">Install</a>.
+      </p>
 
       {Notes && <Notes />}
 

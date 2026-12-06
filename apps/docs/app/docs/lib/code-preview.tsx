@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SimpleCodeBlock } from "./simple-code-block";
+import { toProjectImports } from "./demo-source";
 
 const TUTORIALS_DIR = path.join(process.cwd(), "app", "docs", "tutorials");
 
@@ -14,7 +15,7 @@ const TUTORIALS_DIR = path.join(process.cwd(), "app", "docs", "tutorials");
  * drift apart.
  */
 export function CodePreview({ file, children }: { file: string; children: React.ReactNode }) {
-  const source = fs.readFileSync(path.join(TUTORIALS_DIR, file), "utf8").trimEnd();
+  const source = toProjectImports(fs.readFileSync(path.join(TUTORIALS_DIR, file), "utf8").trimEnd());
 
   return (
     <div className="w-full rounded-xs shadow-2xs overflow-hidden mb-lg">

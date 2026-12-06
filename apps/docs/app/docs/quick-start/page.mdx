@@ -17,9 +17,10 @@ Open a terminal, `cd` to your project root, then paste this:
 
 ```bash
 npm i liftkit
+npx liftkit init
 ```
 
-This installs all components and css. There's no other way yet. 
+`init` sets up a `liftkit/` folder in your project and imports the theme in your root file. See [Install](/docs/install) for what it does.
 
 ## Usage
 
@@ -27,11 +28,17 @@ LiftKit is basically just BaseUI with a styling wrapper. But it's one hell of a 
 
 ### Adding components
 
-Import components from LiftKit at the top of your file as needed like you normally would
+Copy the components you want into your project, then import them from your `liftkit/` folder:
+
+```bash
+npx liftkit add button
+```
 
 ```tsx
-import { Button } from "liftkit"
+import { Button } from "@/liftkit";
 ```
+
+The components are yours: edit the files in `liftkit/components/` however you like. `npx liftkit update` brings in new releases and merges them with your changes.
 
 Each component has usage examples on its docs page. Components built on top of a BaseUI component have access to all props from the BaseUI primitive.
 
@@ -57,7 +64,7 @@ these are not Tailwind utility classes, and LiftKit has zero affiliation with Ta
 **You will almost certainly need to add more utility classes as you go,** which is fine. Just make sure that wherever you're adding them, they get imported into your global css somewhere. This will probably lead to cascade/specificity issues, but that's what LiftKit's all about: being fun but a little frustrating. 
 
 ### Building with agents
-LiftKit comes with an AGENTS.md file that includes the most essential instructions for agents to follow. If it sucks, let us know!
+The `liftkit` package comes with an AGENTS.md file that includes the most essential instructions for agents to follow. If it sucks, let us know!
 
 ## How to Complain
 Raise an issue on [GitHub](https://github.com/Chainlift/liftkit/issues/views) to report bugs and bad design, or request features. 
@@ -68,12 +75,12 @@ so don't be shy!
 We don't really have a formal contributor signup or vetting process at the moment. If people end up really using ths thing, we'll cross that bridge when we come to it.
 
 ## Dependencies
-LiftKit includes these out of the box:
+LiftKit's components use these (`npx liftkit add` installs them as direct dependencies):
 - Base UI
 - Lucide React (for icons)
 - clsx
 
-It does NOT include:
+LiftKit does NOT include:
 - Any PostCSS library (Sass, Emotion)
 - Any CSS-in-JS library (stitches, styled-jsx)
 - Any accessibility tools beyond what's native to Base UI

@@ -12,76 +12,45 @@ It's over-the-top, unlike anything you've ever used, and almost certainly a bad 
 
 ## Installation
 
-LiftKit requires React 19.
+LiftKit requires React 19. You install the package for its design tokens and utility classes, then copy the components you want into your project, so you can change them.
 
 ```bash
 npm i liftkit
+npx liftkit init
+npx liftkit add button
 ```
 
-### Import the stylesheet
+`init` creates a `liftkit/` folder and imports your theme (`liftkit/theme-overrides.css`) in your root file. That one file loads LiftKit's base styles (the design tokens, normalize and utility classes) and then your theme. Components import their own styles when you add them. The [Install](/docs/install) page walks through each step.
 
-Import the stylesheet once, in a JavaScript or TypeScript file that runs at the root of your app. It includes the design tokens, the utility classes and the styles for every component. Without it, the components render unstyled.
-
-In Next.js (App Router), put it in your root layout:
+Then use the component:
 
 ```tsx
-// app/layout.tsx
-import "liftkit/styles.css";
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-}
-```
-
-In Vite, Create React App or any other React app, put it in your entry file:
-
-```tsx
-// main.tsx (or index.tsx)
-import "liftkit/styles.css";
-```
-
-Import it once. You don't need it in every file that uses a component. If you have your own global CSS and want to override LiftKit's styles, import `liftkit/styles.css` before it, since import order sets the cascade.
-
-### Use a component
-
-```tsx
-import { Button } from "liftkit";
+import { Button } from "@/liftkit";
 
 export default function Page() {
   return <Button label="Hello" variant="fill" color="primary" />;
 }
 ```
 
+If you have your own global CSS and want to override LiftKit's styles, import it after the theme file, since import order sets the cascade.
+
 ## Apply a Customizer theme
 
-The [Customizer](/customizer) lets you pick colors, fonts and scale, and see the result live. To use a theme in your own project, export it as one CSS file and import that file.
+The [Customizer](/customizer) lets you pick colors, fonts and scale, and see the result live. To use a theme in your own project, export it as one CSS file and save it over your `theme-overrides.css`.
 
 ### 1. Export the theme
 
 In the Customizer, click the download button in the panel header. It downloads `theme-overrides.css`.
 
-### 2. Save it in your project
+### 2. Save it over your theme file
 
-Put it anywhere in your source, for example next to your root file as `src/theme-overrides.css`.
+`npx liftkit init` created `liftkit/theme-overrides.css` (in `src/` if you have one) and imported it in your root file. Save the downloaded file over it. That's all: the import is already there.
 
-### 3. Import it in place of the stylesheet
-
-The file begins with `@import "liftkit/styles.css";`, so importing it loads LiftKit's stylesheet first and then the theme. Replace the stylesheet import in your root file with the theme file:
-
-```tsx
-// app/layout.tsx (Next.js) or your entry file
-import "./theme-overrides.css"; // replaces: import "liftkit/styles.css";
-```
-
-Import it once. The order matters, and the file takes care of it: LiftKit's default tokens and the theme's values are declared on `:root` with the same specificity, so the one that comes later wins, and the theme's come last.
+The file begins with `@import "liftkit/styles.css";`, so importing it loads LiftKit's base styles first and then the theme. The order matters, and the file takes care of it: LiftKit's default tokens and the theme's values are declared on `:root` with the same specificity, so the one that comes later wins, and the theme's come last.
 
 ### What's in the file
 
-`theme-overrides.css` only holds the values the Customizer controls: the scale factor, the light and dark color palettes, the three font families and which font class uses which, the base font size, and any font class sizes, weights, line heights and letter spacing you changed. It is not a complete stylesheet. The size ladder, the steps, shadows, normalize and the utility classes still come from `liftkit/styles.css`, and anything derived from the scale factor follows your value.
+`theme-overrides.css` only holds the values the Customizer controls: the scale factor, the light and dark color palettes, the three font families and which font class uses which, the base font size, and any font class sizes, weights, line heights and letter spacing you changed. It is not a complete stylesheet. The size ladder, the steps, shadows, normalize and the utility classes still come from `liftkit/styles.css` (which the file imports), and anything derived from the scale factor follows your value.
 
 Because the file lives in your project and only overrides values, upgrading `liftkit` doesn't touch it. A token added in a later release keeps LiftKit's default until you export again.
 

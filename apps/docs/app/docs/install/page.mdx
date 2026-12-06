@@ -1,44 +1,71 @@
 export const metadata = {
   title: "Install",
-  description: "Install LiftKit with npm.",
+  description: "Install LiftKit and copy components into your project.",
 };
 
 # Install
 
-LiftKit v2 is in alpha, so the API may change. Run this command in your project:
+LiftKit v2 is in alpha, so the API may change. LiftKit needs React 19, and works with Next.js, Vite and any other bundler that handles CSS imports.
+
+Instead of importing components from a package, you copy the ones you want into your project. They become your code: edit them however you like, and `npx liftkit update` brings in new releases without losing your changes. The design tokens and utility classes stay in the `liftkit` package and update with it.
+
+## 1. Install the package
 
 ```bash
 npm i liftkit
 ```
 
-LiftKit needs React 19. It works with Next.js and any other bundler that handles CSS imports.
+## 2. Set up your project
 
-## Import the styles
-
-Import the stylesheet once, in your app's root. It contains the design tokens, the utility classes, and the styles for every component.
-
-```tsx
-import "liftkit/styles.css";
+```bash
+npx liftkit init
 ```
 
-## Use a component
+This creates a `liftkit/` folder (inside `src/` if you have one) with:
 
-Import any component from `liftkit`:
+- `components/`: where components are copied to
+- `lib/` and `types/`: small helpers and the global types the components use
+- `index.ts`: exports everything you add, so you can import from one place
+- `theme-overrides.css`: your theme (it starts out as the default)
+- `config.json`: what you have installed, so updates know what changed
+
+It also makes sure your `tsconfig.json` includes the types, and offers to import `theme-overrides.css` in your app's root file (it recognizes Next.js and Vite). If it can't tell, it prints the line for you to add:
 
 ```tsx
-import { Button } from "liftkit";
+// app/layout.tsx (Next.js) or your entry file
+import "../liftkit/theme-overrides.css";
+```
+
+Import it once. It loads LiftKit's base stylesheet first, then your theme.
+
+## 3. Add components
+
+```bash
+npx liftkit add button select
+```
+
+Name as many components as you like, or use `npx liftkit add all`. LiftKit copies each component, plus the components and packages it needs. Run `npx liftkit list` to see them all. Every [component page](/docs/components/button) shows its own command.
+
+## 4. Use them
+
+Import from the `liftkit/` folder, through whichever alias or relative path your project uses:
+
+```tsx
+import { Button } from "@/liftkit";
 
 export default function Page() {
   return <Button label="Hello" variant="fill" color="primary" />;
 }
 ```
 
-## Import a single component
+## Make it yours
 
-Each component is also available on its own path:
+The [Customizer](/customizer) designs a theme with live controls. Export it and save the file over `liftkit/theme-overrides.css`. To edit the theme later, load that file back into the Customizer. See [Getting started](/docs/getting-started#apply-a-customizer-theme).
 
-```tsx
-import { Select } from "liftkit/select";
+## Keep it up to date
+
+```bash
+npx liftkit update
 ```
 
-Either way, your bundler only includes the components you use.
+This upgrades the `liftkit` package, then updates your copies. A file you haven't touched is replaced. One you edited is merged with the new release; if both changed the same lines, you get conflict markers to resolve, like a git merge. Use `npx liftkit diff` first to see what differs, and `--dry-run` on any command to see what it would do.

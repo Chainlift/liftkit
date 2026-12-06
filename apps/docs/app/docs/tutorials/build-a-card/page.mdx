@@ -20,17 +20,17 @@ This tutorial builds `MyCard`: a card with a heading, a paragraph, a text input,
 
 ## Before you start
 
-This guide assumes LiftKit is [installed](/docs/install) in one of the following:
+This guide assumes LiftKit is [installed](/docs/install) and you've added the components it uses (`npx liftkit add button card field form input`), in one of the following:
 
 - A Next.js project using the App Router
 - A vanilla React project on React 19 or later
 
 ## Step 1: Import from LiftKit
 
-LiftKit components are named imports from the package, with curly braces around each component name:
+LiftKit components are named imports from your `liftkit/` folder (here through an `@/` alias; use whatever path reaches it in your project), with curly braces around each component name:
 
 ```tsx
-import { Button, Card, Field, FieldLabel, Form, Input } from "liftkit";
+import { Button, Card, Field, FieldLabel, Form, Input } from "@/liftkit";
 ```
 
 Every LiftKit component is imported this way. Headings and paragraphs are plain HTML elements and need no import.

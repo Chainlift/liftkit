@@ -44,7 +44,15 @@ export function renderDemoSource(source: string, knobValues: Record<string, unkn
     names.split(",").every((n) => isUnused(n.trim())) ? "" : match,
   );
 
-  return code;
+  return toProjectImports(code);
+}
+
+/**
+ * The docs import components from the `liftkit` workspace package, but a project that follows the install steps has
+ * its own copy in a `liftkit/` folder, reached through its barrel. Code samples show that.
+ */
+export function toProjectImports(code: string): string {
+  return code.replace(/from (['"])liftkit\1/g, 'from "@/liftkit"');
 }
 
 /** Knob values minus "unset" ones: undefined, "" (e.g. an icon set to None), and false. */
