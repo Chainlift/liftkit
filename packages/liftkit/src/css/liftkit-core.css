@@ -698,8 +698,6 @@ button span {
 .lk-colorgroup--secondary {
   --lk-color-token: var(--lk-secondary);
   --lk-color-ontoken: var(--lk-onsecondary);
-  --lk-color-tokencontainer: var(--lk-secondarycontainer);
-  --lk-color-ontokencontainer: var(--lk-onsecondarycontainer);
 }
 
 .lk-colorgroup--secondarycontainer {
@@ -740,8 +738,6 @@ button span {
 .lk-colorgroup--warning {
   --lk-color-token: var(--lk-warning);
   --lk-color-ontoken: var(--lk-onwarning);
-  --lk-color-tokencontainer: var(--lk-warningcontainer);
-  --lk-color-ontokencontainer: var(--lk-onwarningcontainer);
 }
 
 .lk-colorgroup--warningcontainer {
@@ -752,8 +748,6 @@ button span {
 .lk-colorgroup--info {
   --lk-color-token: var(--lk-info);
   --lk-color-ontoken: var(--lk-oninfo);
-  --lk-color-tokencontainer: var(--lk-infocontainer);
-  --lk-color-ontokencontainer: var(--lk-oninfocontainer);
 }
 
 .lk-colorgroup--infocontainer {
