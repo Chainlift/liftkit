@@ -5,7 +5,7 @@ const meta: ComponentDocMeta = {
   description: "A button that triggers an action, with LiftKit's optically balanced padding, color roles, icons, and state layer.",
   baseUiUrl: "https://base-ui.com/react/components/button",
   knobs: {
-    children: { kind: "slot", label: "Label", default: "Button" },
+    label: { kind: "text", label: "Label", default: "Button" },
     variant: {
       kind: "select",
       label: "Variant",

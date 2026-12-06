@@ -12,7 +12,11 @@ import { StateLayer } from "../state-layer/state-layer";
 //define the type
 
 export type ButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> & {
-  /** Text content for the button. Falls back to children. */
+  /**
+   * The text on the button. Use this rather than children: children are only a fallback, for a host that renders the
+   * button (`render={<Button />}` on a Base UI trigger) and passes its own children in.
+   * @default 'Button'
+   */
   label?: string;
   /**
    * The visual style.

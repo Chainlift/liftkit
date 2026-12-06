@@ -7,7 +7,8 @@
         {
           "name": "label",
           "type": "string",
-          "description": "Text content for the button. Falls back to children.",
+          "defaultValue": "'Button'",
+          "description": "The text on the button. Use this rather than children: children are only a fallback, for a host that renders the\nbutton (`render={<Button />}` on a Base UI trigger) and passes its own children in.",
           "source": "liftkit"
         },
         {
@@ -80,9 +81,10 @@
           "source": "base-ui"
         },
         {
-          "name": "render",
-          "type": "React.ReactElement | ComponentRenderFn<HTMLProps, ButtonState>",
-          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Whether the button should be focusable when disabled.",
           "source": "base-ui"
         },
         {
@@ -93,10 +95,9 @@
           "source": "base-ui"
         },
         {
-          "name": "focusableWhenDisabled",
-          "type": "boolean",
-          "defaultValue": "false",
-          "description": "Whether the button should be focusable when disabled.",
+          "name": "render",
+          "type": "React.ReactElement | ComponentRenderFn<HTMLProps, ButtonState>",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
           "source": "base-ui"
         }
       ]

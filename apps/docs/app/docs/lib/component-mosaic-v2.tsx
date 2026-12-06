@@ -402,12 +402,8 @@ function CommandCard() {
         <Input placeholder="Search rides, staff, guests" aria-label="Search rides, staff, and guests" />
       </div>
       <div className="flex items-center gap-sm flex-wrap mb-md">
-        <Button fontClass="subheading" startIcon="shield-alert">
-          Log incident
-        </Button>
-        <Button fontClass="subheading" variant="outline" startIcon="bell-ring">
-          Page staff
-        </Button>
+        <Button fontClass="subheading" startIcon="shield-alert" label="Log incident" />
+        <Button fontClass="subheading" variant="outline" startIcon="bell-ring" label="Page staff" />
         <Menu>
           <MenuTrigger>
             Reports <Icon name="chevron-down" aria-hidden="true" />
@@ -590,9 +586,7 @@ function CrowdingCard() {
         <Icon name="users" aria-hidden="true" />
         Skyline Plaza is nearing capacity
       </div>
-      <Button className="w-full" variant="outline">
-        Open crowd map
-      </Button>
+      <Button className="w-full" variant="outline" label="Open crowd map" />
     </MosaicCard>
   );
 }
@@ -865,10 +859,8 @@ function PromoCard() {
         </label>
       </div>
       <div className="flex-v gap-sm text-align-center">
-        <Button className="w-full">Publish promotion</Button>
-        <Button className="w-full" variant="outline">
-          Save draft
-        </Button>
+        <Button className="w-full" label="Publish promotion" />
+        <Button className="w-full" variant="outline" label="Save draft" />
       </div>
     </MosaicCard>
   );
@@ -1059,9 +1051,7 @@ function PlanVisitCard() {
             </div>
           </div>
         </Fieldset>
-        <Button type="submit" className="w-full">
-          Reserve entry
-        </Button>
+        <Button type="submit" className="w-full" label="Reserve entry" />
       </Form>
       {reserved && (
         <p className="caption color-onsurfacelow mt-sm">
