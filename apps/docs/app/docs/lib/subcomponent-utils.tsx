@@ -7,9 +7,9 @@ import { Markdown } from "./markdown";
 
 /** Types with a reference page (a long list of values worth searching) link to it. */
 const REFERENCE_PAGES: Record<string, string> = {
-  LkIconName: "/docs/reference/icons",
-  LkColor: "/docs/reference/colors",
-  LkColorWithOnToken: "/docs/reference/colors",
+  LkIconName: "/docs/design-system/icons",
+  LkColor: "/docs/design-system/color",
+  LkColorWithOnToken: "/docs/design-system/color",
 };
 
 function TypeText({ type }: { type: string }) {

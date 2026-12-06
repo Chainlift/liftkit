@@ -1,0 +1,61 @@
+export const metadata = {
+  title: "Typography",
+  description: "LiftKit's twelve font classes, what each is for, and how fonts, weights and line heights are set.",
+};
+
+# Typography
+
+Every piece of text in LiftKit uses one of twelve **font classes**. Each class bundles a font size, line height, letter spacing, weight and font family, and they're all built from the same scale factor steps, so changing `--lk-scalefactor` changes them together. Each comes in a regular, `-bold` and `-mono` form, so there are 36 class names in all (the `LkFontClass` type). Use them as utility classes (`className="heading-bold"`) or as the `fontClass` prop on components, which accepts the regular sizes.
+
+## The twelve classes
+
+From largest to smallest, with what each is for. Roles are loose, because a typography token can't always map to a single use. Sizes are for the default scale factor, and the samples follow the current theme.
+
+<FontClassSpecimens
+  classes={[
+    { name: "display1", size: "4.24em", use: "Huge text." },
+    { name: "display2", size: "2.62em", use: "Huge text." },
+    { name: "title1", size: "2.06em", use: "Titles and headings. They're used interchangeably." },
+    { name: "title2", size: "1.62em", use: "Titles and headings." },
+    { name: "title3", size: "1.27em", use: "Titles and headings." },
+    { name: "heading", size: "1.13em", use: "Titles and headings." },
+    { name: "body", size: "1em", use: "The default for content and long text." },
+    { name: "callout", size: "0.94em", use: "Rare. Sits between body and subheading." },
+    { name: "subheading", size: "0.89em", use: "Small auxiliary text, or a smaller body." },
+    { name: "label", size: "0.83em", use: "What its name says." },
+    { name: "caption", size: "0.79em", use: "What its name says." },
+    { name: "capline", size: "0.79em", use: "Short eyebrow labels at the top of panels and containers. It forces uppercase, which is why it has positive letter spacing." },
+  ]}
+/>
+
+## Bold and monospace
+
+Add `-bold` to any class (`heading-bold`) for its bold weight, or `-mono` (`body-mono`) for the monospace font, as in the samples above. The weights are deliberate: 600 for most classes and 700 for display 1, display 2 and label. There's no single bold token, so to change them, change each font class.
+
+## Line heights
+
+The line heights are deliberate, manual exceptions chosen by use:
+
+- **Display 1** uses the quarter step. Very large text rarely wraps, and looks odd when spaced far apart.
+- **Body** uses the whole step. Long, multi-line text needs room to breathe.
+- **Everything else** uses the half step. It's rarely long-form, and layouts need it compact.
+
+## Fonts
+
+LiftKit has three font family tokens, `--lk-font-family-1`, `-2` and `-3`. Family 1 is the default for every font class, family 2 is a complementary font, and family 3 is the monospace font that the `-mono` classes use. The [Customize](/customize) writes them for you. You can also edit them in `liftkit-core.css`, but if you change the complementary font by hand, you must also update the per-class tokens (`--lk-<class>-font-family`) that map it to specific font classes.
+
+LiftKit was designed around Inter. `font-size-adjust: 0.545` keeps the proportions between whitespace and text consistent when you change typefaces; without it, swapping typefaces breaks them.
+
+## Fluid font size
+
+The root font size is `1rem` by default. LiftKit also defines `--lk-fluid-font-size`, which grows with the viewport between `--lk-font-size-min` (14px) and `--lk-font-size-max` (17px). To use it, set it as the base font size:
+
+```css
+:root {
+  --lk-base-font-size: var(--lk-fluid-font-size);
+}
+```
+
+## Spacing that follows the text
+
+Each font class redefines LiftKit's size steps (`--lk-base-*`) from its own line height, so spacing inside a `.heading` follows the heading's type. Each class also has an **optical offset**, `--lk-<class>-offset`, which cancels the extra vertical space a line height adds above and below text inside a container. [GoldenBox](/docs/components/goldenbox) reads it. See [Layout](/docs/layout).

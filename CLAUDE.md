@@ -92,7 +92,8 @@ The CSS tab shows the component's real stylesheet, read from the library at buil
 - **GoldenBox** is a layout primitive used extensively — it applies golden-ratio-based padding with optical correction. Props: `scaleFactor` (font class name), `opticalCorrection` (top/bottom/x/y/all/none).
 - Color tokens follow pattern: `--lk-color-{name}` with `on` variants (e.g., `primary` / `onprimary`)
 - Size tokens: `--lk-base-{5xs..5xl}` based on powers of the golden ratio scale factor
-- The docs sidebar is grouped into sections defined in `apps/docs/lib/docs-nav.ts` (`SECTIONS`: Overview, Components). Overview lists the folders with a `page.mdx`/`page.tsx` (pages directly under `app/docs/` go in it); Components comes from the registry. Pages sort alphabetically by title; a section can set an optional `order` (page slugs) to put some first, with the rest following alphabetically.
+- The docs sidebar is grouped into sections defined in `apps/docs/lib/docs-nav.ts` (`SECTIONS`: Overview, Design system, Tutorials, Components, Utilities). Overview lists the folders with a `page.mdx`/`page.tsx` (pages directly under `app/docs/` go in it); Components comes from the registry. Pages sort alphabetically by title; a section can set an optional `order` (page slugs) to put some first, with the rest following alphabetically.
+- **Design system pages** live in `apps/docs/app/docs/design-system/{color,typography,icons}` (the section of that name). Color and Typography are MDX pages that use `<ColorSwatches>` and `<FontClassSpecimens>` (`components/mdx/`), which read `LkColor`, `LkColorWithOnToken` and `LkFontClass` from `packages/liftkit/src/types` at build time. Every `LkColor` token should appear in one of the Color page's groups, so when a token is added to the type, add it to a group. Icon names are read from the installed `lucide-react`.
 
 ### Key pattern: updating CSS rules
 

@@ -22,6 +22,7 @@ export type NavSection = { title: string; items: NavItem[] };
  */
 const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[]; order?: string[] }[] = [
   { title: "Overview", dir: "." },
+  { title: "Design system", dir: "design-system" },
   { title: "Tutorials", dir: "tutorials" },
   {
     title: "Components",
@@ -30,7 +31,6 @@ const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[
     extraItems: () =>
       Object.entries(componentDocs).map(([slug, { meta }]) => ({ title: meta.title, href: `/docs/components/${slug}` })),
   },
-  { title: "Reference", dir: "reference" },
   {
     title: "Utilities",
     // One page per utility stylesheet, rendered by the shared template at utilities/[slug]
@@ -43,7 +43,6 @@ const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[
 const TITLE_OVERRIDES: Record<string, string> = {
   "build-a-card": "Build a card",
   icons: "Icon names",
-  colors: "Color tokens",
 };
 
 function titleFromSegment(seg: string) {

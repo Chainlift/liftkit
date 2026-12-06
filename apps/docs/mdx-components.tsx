@@ -3,6 +3,8 @@ import { MdxCodeBlock } from "@/app/docs/lib/mdx-code-block";
 import { MdxTable, MdxTd, MdxTh } from "@/components/mdx/mdx-table";
 import { PropsTable } from "@/components/mdx/PropsTable";
 import { TableOfContents } from "@/components/mdx/table-of-contents";
+import { ColorSwatches } from "@/components/mdx/color-swatches";
+import { FontClassSpecimens } from "@/components/mdx/font-class-specimens";
 
 function getTableHeaderClass() {
 
@@ -16,6 +18,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     pre: MdxCodeBlock,
     PropsTable, // your prop table component
     TableOfContents, // dynamic table of contents
+    ColorSwatches, // a labeled grid of color token swatches
+    FontClassSpecimens, // every font class with a regular, bold and mono sample
     h1: (props) => <h1 className="title1-bold mb-sm mt-none" {...props} />, // example of custom heading
     h2: (props) => <h2 className="title2-bold mb-sm mt-lg" {...props} />,
     h3: (props) => <h3 className="title3-bold mb-sm mt-lg" {...props} />,

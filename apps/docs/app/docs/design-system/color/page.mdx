@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Color",
+  description: "LiftKit's color roles, how to use them, and how light and dark mode work.",
+};
+
+# Color
+
+LiftKit uses a custom implementation of [Material Color Utilities](https://github.com/material-foundation/material-color-utilities), which powers Material 3's dynamic color system.
+
+Every color token gets:
+- A CSS variable, with name pattern `lk-[token]`
+- Tailwind-like utility classes for background, text, and border colors. Examples include:
+  - `.bg-[token]`
+  - `.color-[token]`
+  - `.border-color-[token]`
+- A utility class for background color, like `.bg-primary`
+- A utility class for text color, like `.
+
+Every color token is listed below, grouped by role, with swatches that follow the current theme.
+
+## Roles
+
+Most roles come in pairs: a color and an `on` color for what's drawn on top of it (`primary` and `onprimary`, `primarycontainer` and `onprimarycontainer`). The roles with a pair are marked **color prop** below: they're the ones the `color` prop of Button, Badge and Card accepts.
+
+### Primary, secondary, and tertiary
+
+#### Dynamic tokens
+
+<ColorSwatches
+  colors={[
+    "primary", "onprimary", "primarycontainer", "onprimarycontainer",
+    "secondary", "onsecondary", "secondarycontainer", "onsecondarycontainer",
+    "tertiary", "ontertiary", "tertiarycontainer", "ontertiarycontainer",
+  ]}
+/>
+
+These are your brand colors. Each one has: 
+- `[token]`: the default background or fill color for the color group
+- `on[token]`: the default foreground when background is `token`
+- `[token]container`: a lower-contrast variant of `[token]` used for backgrounds and fills
+- on`[token]`container: foreground content against a `[token]`container
+
+#### Fixed tokens
+
+<ColorSwatches
+  colors={[
+    "primaryfixed", "primaryfixeddim", "onprimaryfixed", "onprimaryfixedvariant",
+    "secondaryfixed", "secondaryfixeddim", "onsecondaryfixed", "onsecondaryfixedvariant",
+    "tertiaryfixed", "tertiaryfixeddim", "ontertiaryfixed", "ontertiaryfixedvariant",
+  ]}
+/>
+
+(`primaryfixed`, `secondaryfixed`, `tertiaryfixed` and their `on` colors): tones that stay the same in light and dark mode.
+### Error, success, warning, and info
+
+<ColorSwatches
+  colors={[
+    "error", "onerror", "errorcontainer", "onerrorcontainer",
+    "success", "onsuccess", "successcontainer", "onsuccesscontainer",
+    "warning", "onwarning", "warningcontainer", "onwarningcontainer",
+    "info", "oninfo", "infocontainer", "oninfocontainer",
+  ]}
+/>
+
+Semantic/status colors, with the same pair and container structure as the brand colors.
+
+### Surfaces and Text
+
+<ColorSwatches
+  colors={[
+    "surface", "surfacedim", "surfacebright", "surfacecontainerlowest",
+    "surfacecontainerlow", "surfacecontainer", "surfacecontainerhigh", "surfacecontainerhighest",
+    "surfacevariant", "onsurface", "onsurfacevariant", "onsurfacelow",
+    "onsurfacelowest",
+  ]}
+/>
+
+Background and text colors, essentially. Text tokens use 'onsurface', 'onsurfacelow', and 'onsurfacelowest' for foreground text with normal, low, and lowest contrast relative to the surface tokens.
+
+### Outline + Outline Variant
+
+<ColorSwatches colors={["outline", "outlinevariant"]} />
+
+Used for borders and dividers.
+
+### Inverse tokens
+
+<ColorSwatches colors={["inversesurface", "inverseonsurface", "inverseprimary"]} />
+
+In light mode, gives a dark-mode set of background, foreground, and primary colors. The reverse applies in dark mode.
+
+### Scrim and shadow
+
+<ColorSwatches colors={["scrim", "shadow"]} />
+
+The "dimmed lights" layer behind modals and dialogs, plus shadow color.
+
+### Transparent
+
+<ColorSwatches colors={["transparent"]} />
+
+No color at all, for removing a fill (`bg-transparent`).
+
+
+The fixed roles and the less common roles (`outline`, `scrim`, `shadow`, `inverseprimary`) are supported for public use.
+
+## Defaults and Customize
+
+The default colors are monochrome. They come from black, and there's no blue in the palette. [Customize](/customize) derives every role from seed colors you choose, using a Material-style method, and exports the result. The presets in Customize exist only on this site, on purpose: they aren't part of the npm package.
+
+## Light and dark mode
+
+The tokens switch with the system setting (`prefers-color-scheme`). LiftKit has no built-in way to force one mode over the other: to force light or dark, write that in your own global CSS.
+
+Both palettes are always defined, as `--lk-light-*` and `--lk-dark-*` tokens. The live tokens (`--lk-primary`, `--lk-surface` and so on) point at one of them, and `liftkit-core.css` re-points them inside a `@media (prefers-color-scheme: dark)` block. That block also sets the few non-color tokens that differ between schemes (shadow strength, popup shadows and outlines, the dialog scrim, the switch's inset shadow). To force dark, copy the `:root` block from that media query into a rule of your own that's keyed to an attribute, and load it after LiftKit's CSS:
+
+```css
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --lk-onprimary: var(--lk-dark-onprimary);
+  --lk-primarycontainer: var(--lk-dark-primarycontainer);
+  /* ...the rest of the :root block from the dark media query, including the shadow and component tokens */
+}
+```
+
+Then set `data-theme="dark"` on the `<html>` element to switch. To force light, don't add the attribute and don't copy the media query: the light tokens are the default. This site's Light, Dark and System switch works differently: Customize writes the chosen mode's resolved colors into a `:root` rule at runtime.
+
+## Contrast
+
+Contrast isn't a design goal of LiftKit. `onsurfacelow` and `onsurfacelowest` are `onsurface` at 72% and 62% opacity, and they may not meet WCAG AA on every surface, including the dark ones. Faded text is hard to read for some people, including people with low vision, so check the colors you ship.
