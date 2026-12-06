@@ -48,6 +48,7 @@
   },
   "files": [
     "dist",
+    "bin",
     "AGENTS.md"
   ],
   "publishConfig": {
@@ -63,5 +64,8 @@
         "import": "./dist/components/*/*.js"
       }
     }
+  },
+  "bin": {
+    "liftkit": "./bin/liftkit.mjs"
   }
 }
