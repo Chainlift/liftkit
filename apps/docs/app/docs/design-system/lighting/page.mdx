@@ -7,13 +7,17 @@ export const metadata = {
 
 LiftKit's lighting rules are its shadows. A shadow represents **elevation**: the higher an element sits above the page, the bigger and softer its shadow. There are seven sizes, `shadow-2xs` through `shadow-2xl` (also available as `--lk-shadow-*` tokens), and the developer decides which one each component uses.
 
+<ShadowScale />
+
 ## Choosing a shadow
 
 Nothing assigns shadows automatically. Cards, popovers and dialogs each use whichever size you give them with a utility class. To change a component's default shadow once components are copied into your project, edit the copied code.
 
 ## Opacity
 
-The shadow opacity comes from the scale factor: in light mode the largest shadow is 61.8% opaque and each smaller one drops by a whole step. The 61.8% is an easter egg tied to the default scale factor, not a magic number. Dark mode uses 80%.
+The shadow opacity comes from the scale factor: in light mode the largest shadow is 61.8% opaque and each smaller one drops by a whole step. The 61.8% is an easter egg tied to the default scale factor, not a magic number. Dark mode uses 80%. The shadow colors at each size, over the page surface:
+
+<ShadowOpacity />
 
 ## The contact shadow
 
@@ -25,7 +29,9 @@ Every shadow includes `--lk-contact-shadow`, a 1px hairline around the element, 
 }
 ```
 
-The soft shadows stay; `shadow-2xs`, which is only the contact shadow, becomes invisible.
+The soft shadows stay; `shadow-2xs`, which is only the contact shadow, becomes invisible. Compared directly:
+
+<ContactShadowCompare />
 
 ## Dark mode
 

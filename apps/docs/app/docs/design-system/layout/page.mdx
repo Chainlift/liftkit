@@ -14,6 +14,14 @@ Spacing works two ways, and they're meant to be mixed:
 
 Which step to use for which job depends on context.
 
+The steps, drawn at their live width (each is the scale factor to a power, times 1em):
+
+<SizeLadder />
+
+Because a step is a multiple of the element's own font size, the same class gives bigger spacing on bigger text:
+
+<SpacingFollowsText />
+
 ### Tiny steps and unitless tokens
 
 `4xs` and `5xs` are the next steps down the same ladder, with no special calculation: the scale factor to the -5 and -6 powers. They're always tiny, usually about 1 to 2px. The "2px and 1px at 16px" comment in the code is a hint, not a rule.
@@ -23,6 +31,8 @@ There are unitless versions of some steps (`sm`, `xs`, `2xs`, `lg`, `xl`, `2xl`)
 ## Optical corrections and GoldenBox
 
 A line height adds empty space above and below text, so a title at the top of a card looks lower than its padding suggests. An **optical correction** reduces the padding on a chosen side by the difference between the font class's line height and its cap height, assuming a `font-size-adjust` ratio of 0.545 (the default).
+
+<OpticalCorrection />
 
 [GoldenBox](/docs/components/goldenbox) applies this. It's a `div` with padding and border radius derived from the computed line height, in pixels, of the font class you give it, instead of from `1rem`. Its `opticalCorrection` prop (`top`, `bottom`, `left`, `right`, `x`, `y`, `all` or `none`) chooses which sides get corrected. It's what makes optical corrections work on [Card](/docs/components/card).
 
