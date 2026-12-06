@@ -1,7 +1,21 @@
 import "./subcomponent-table-styles.css";
-import { Button } from "liftkit";
+import { Badge, Button } from "liftkit";
 import { MdxTable, MdxTd, MdxTh } from "@/components/mdx/mdx-table";
 import type { SubComponentEntry } from "./component-doc";
+import Link from "next/link";
+import { Markdown } from "./markdown";
+
+/** Types with a reference page (a long list of values worth searching) link to it. */
+const REFERENCE_PAGES: Record<string, string> = {
+  LkIconName: "/docs/reference/icons",
+  LkColor: "/docs/reference/colors",
+  LkColorWithOnToken: "/docs/reference/colors",
+};
+
+function TypeText({ type }: { type: string }) {
+  const href = REFERENCE_PAGES[type.trim()];
+  return href ? <Link href={href}>{type}</Link> : <>{type}</>;
+}
 
 /** Tables documenting one part of a compound component (e.g. Accordion's Root, Item, Trigger). */
 
@@ -38,10 +52,16 @@ export function SubComponentPropsTable({ subComponent, className }: SubComponent
               <MdxTd>
                 {prop.name}
                 {prop.required && <span>*</span>}
+                {prop.source === "liftkit" && (
+                  <>
+                    {" "}
+                    <Badge fontClass="caption" color="primary" label="LiftKit" />
+                  </>
+                )}
               </MdxTd>
-              <MdxTd>{prop.type}</MdxTd>
+              <MdxTd>{prop.type ? <TypeText type={prop.type} /> : "-"}</MdxTd>
               <MdxTd>{prop.defaultValue || "-"}</MdxTd>
-              <MdxTd>{prop.description}</MdxTd>
+              <MdxTd>{prop.description && <Markdown>{prop.description}</Markdown>}</MdxTd>
             </tr>
           ))}
         </tbody>
@@ -81,7 +101,7 @@ export function SubComponentDataAttributesTable({
           {subComponent.dataAttributes.map((attr) => (
             <tr key={attr.name}>
               <MdxTd>{attr.name}</MdxTd>
-              <MdxTd>{attr.description}</MdxTd>
+              <MdxTd>{attr.description && <Markdown>{attr.description}</Markdown>}</MdxTd>
             </tr>
           ))}
         </tbody>
@@ -125,7 +145,7 @@ export function SubComponentCSSVariablesTable({
               <MdxTd>{cssVar.name}</MdxTd>
               <MdxTd>{cssVar.type || "-"}</MdxTd>
               <MdxTd>{cssVar.defaultValue || "-"}</MdxTd>
-              <MdxTd>{cssVar.description}</MdxTd>
+              <MdxTd>{cssVar.description && <Markdown>{cssVar.description}</Markdown>}</MdxTd>
             </tr>
           ))}
         </tbody>
@@ -163,8 +183,15 @@ export function SubComponentDocs({ name, subComponent, linkToSource, className }
         </h3>
         {subComponent.description && (
           <p className="body mb-lg color-onsurfacelow">
-            {subComponent.description} Renders a{" "}
-            <code>{subComponent.renders}</code> element.
+            <Markdown inline>{subComponent.description}</Markdown>
+            {subComponent.renders ? (
+              <>
+                {" "}
+                Renders a <code>{subComponent.renders}</code> element.
+              </>
+            ) : subComponent.renders === null ? (
+              " Doesn't render its own HTML element."
+            ) : null}
           </p>
         )}
       </div>

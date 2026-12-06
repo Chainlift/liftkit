@@ -32,9 +32,15 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "fontClass",
-          type: "LkFontClass",
           description:
             "Sizes the select proportionally: the trigger and the popup's items scale their text, padding, and corners from this font class. Defaults to the default sizes.",
+        },
+        // Their generated types are a conditional on `multiple` that doesn't spell out (SelectInputValue<any, boolean>)
+        { name: "value", type: "any | any[] | null" },
+        { name: "defaultValue", type: "any | any[] | null" },
+        {
+          name: "onValueChange",
+          type: "(value: any | any[] | null, eventDetails: SelectRootChangeEventDetails) => void",
         },
       ],
     },

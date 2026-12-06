@@ -5,7 +5,7 @@ const meta: ComponentDocMeta = {
   description: "A dialog that requires a user response to proceed.",
   baseUiUrl: "https://base-ui.com/react/components/alert-dialog",
   subComponents: {
-    Dialog: {
+    Root: {
       description: "The root provider component for the alert dialog. Manages open/close state.",
       renders: "<div>",
       props: [
@@ -24,7 +24,6 @@ const meta: ComponentDocMeta = {
         },
         {
           name: "onOpenChange",
-          type: "(open: boolean) => void",
           description: "Callback fired when the open state changes.",
           required: false,
         },
@@ -42,7 +41,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "container",
-          type: "HTMLElement | null",
           description: "The DOM element to portal into. Defaults to document.body.",
           required: false,
         },
@@ -71,7 +69,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "size",
-          type: '"default" | "sm"',
           defaultValue: '"default"',
           description: "Controls the width of the popup.",
           required: false,
@@ -119,7 +116,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "variant",
-          type: '"fill" | "outline" | "text"',
           defaultValue: '"outline"',
           description: "Visual style variant passed to the underlying Button.",
           required: false,

@@ -25,7 +25,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "maxWidth",
-          type: '"xs" | "sm" | "md" | "lg" | "xl" | "none"',
           defaultValue: '"md"',
           description: "Maximum content width: xs = 80ch, sm = 1280px, md = 1440px, lg = 1600px, xl = 1920px, none = 100%.",
         },

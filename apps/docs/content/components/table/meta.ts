@@ -33,7 +33,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "fontClass",
-          type: "LkFontClass",
           description: "Sizes the table text and cell padding from this font class. Defaults to the size of the surrounding text.",
         },
       ],

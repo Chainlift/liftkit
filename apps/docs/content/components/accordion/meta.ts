@@ -30,6 +30,9 @@ const meta: ComponentDocMeta = {
       description: "Groups all parts of the accordion.",
       renders: "<div>",
       props: [
+        // AccordionValue<any> in the generated types, which is any[]
+        { name: "value", type: "any[]" },
+        { name: "onValueChange", type: "(value: any[], eventDetails: AccordionRootChangeEventDetails) => void" },
         {
           name: "defaultValue",
           type: "any[]",

@@ -7,9 +7,17 @@ const meta: ComponentDocMeta = {
   subComponents: {
     Root: {
       description: "The root provider component for the combobox. Manages state and context.",
-      props: [],
+      props: [
+        // Their generated types are a conditional on `multiple` that doesn't spell out (ComboboxInputValue<any, boolean>)
+        { name: "value", type: "any | any[] | null" },
+        { name: "defaultValue", type: "any | any[] | null" },
+        {
+          name: "onValueChange",
+          type: "(value: any | any[] | null, eventDetails: ComboboxRoot.ChangeEventDetails) => void",
+        },
+      ],
     },
-    Input: {
+    InputGroup: {
       description: "The text input field for typing and filtering options.",
       renders: "<input>",
       props: [],

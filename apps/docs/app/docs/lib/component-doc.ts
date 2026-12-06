@@ -36,15 +36,18 @@ export type SubComponentEntry = {
   Component?: React.ComponentType<any>;
   /** Description of what this sub-component does */
   description?: string;
-  /** HTML element it renders (e.g., "<div>", "<button>", "<h3>") */
-  renders?: string;
+  /** HTML element it renders (e.g., "<div>", "<button>", "<h3>"). null: it renders no element of its own. */
+  renders?: string | null;
   /** Props information for generating props tables */
   props?: Array<{
     name: string;
-    type: string;
+    /** Optional when props.generated.json has the prop: a hand-written field replaces only that field. */
+    type?: string;
     defaultValue?: string;
     description?: string;
     required?: boolean;
+    /** Where the prop comes from, when it's generated: LiftKit's own props are marked in the table. */
+    source?: "liftkit" | "base-ui";
   }>;
   /** Data attributes from the API reference */
   dataAttributes?: Array<{

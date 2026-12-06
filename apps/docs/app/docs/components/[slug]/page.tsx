@@ -8,6 +8,7 @@ import { SubComponentSection } from "@/app/docs/lib/subcomponent-section";
 import { SimpleCodeBlock } from "@/app/docs/lib/simple-code-block";
 import { highlightCode } from "@/app/docs/lib/highlighted-code-server";
 import { defaultKnobValues, renderDemoSource } from "@/app/docs/lib/demo-source";
+import { mergeSubComponents, readGeneratedProps } from "@/app/docs/lib/generated-props";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "components");
 const LIFTKIT_CSS_DIR = path.join(process.cwd(), "node_modules", "liftkit", "src", "components");
@@ -37,6 +38,8 @@ export default async function ComponentDocPage({ params }: Params) {
   const doc = componentDocs[slug];
   if (!doc) notFound();
   const { meta } = doc;
+  const generated = readGeneratedProps(slug);
+  const subComponents = mergeSubComponents(meta.subComponents, generated);
   const Notes = await loadNotes(slug);
 
   const demoSource = fs.readFileSync(path.join(CONTENT_DIR, slug, "demo.tsx"), "utf8");
@@ -77,18 +80,31 @@ export default async function ComponentDocPage({ params }: Params) {
         API Reference
       </h2>
       <blockquote>
-        <p className="body">
-          <strong>This section only covers LiftKit-specific API features.</strong> {meta.title} also accepts every prop
-          of its Base UI primitive.
-          {meta.baseUiUrl && (
-            <>
-              {" "}
-              For the full API, see the <a href={meta.baseUiUrl}>Base UI docs</a>.
-            </>
-          )}
-        </p>
+        {generated ? (
+          <p className="body">
+            Generated from the component&apos;s types, with Base UI&apos;s props, data attributes and CSS variables (
+            <code>{generated.generatedFrom}</code>). Props LiftKit adds or changes are marked LiftKit.
+            {meta.baseUiUrl && (
+              <>
+                {" "}
+                For examples and more detail, see the <a href={meta.baseUiUrl}>Base UI docs</a>.
+              </>
+            )}
+          </p>
+        ) : (
+          <p className="body">
+            <strong>This section only covers LiftKit-specific API features.</strong> {meta.title} also accepts every
+            prop of its Base UI primitive.
+            {meta.baseUiUrl && (
+              <>
+                {" "}
+                For the full API, see the <a href={meta.baseUiUrl}>Base UI docs</a>.
+              </>
+            )}
+          </p>
+        )}
       </blockquote>
-      <SubComponentSection subComponents={meta.subComponents} />
+      <SubComponentSection subComponents={subComponents} />
     </>
   );
 }

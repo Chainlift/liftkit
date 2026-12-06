@@ -119,13 +119,12 @@ const meta: ComponentDocMeta = {
       renders: "<span>",
       props: [
         { name: "label", type: "string", description: "Text content for the badge. Falls back to children." },
-        { name: "variant", type: '"fill" | "outline"', defaultValue: '"fill"', description: "Visual style variant." },
+        { name: "variant", defaultValue: '"fill"', description: "Visual style variant." },
         { name: "color", type: "LkColorWithOnToken", defaultValue: '"primary"', description: "The color group the badge is painted with." },
-        { name: "startIcon", type: "IconName", description: "An icon before the label." },
-        { name: "endIcon", type: "IconName", description: "An icon after the label." },
+        { name: "startIcon", description: "An icon before the label." },
+        { name: "endIcon", description: "An icon after the label." },
         {
           name: "fontClass",
-          type: "LkFontClass",
           description: "Sizes the badge proportionally: text, padding, and gap all scale from this font class. Defaults to the size of the surrounding text.",
         },
       ],

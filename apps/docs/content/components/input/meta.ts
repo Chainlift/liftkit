@@ -33,7 +33,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "fontClass",
-          type: "LkFontClass",
           description:
             "Sizes the input proportionally: text, padding, and corners all scale from this font class. Defaults to the size of the surrounding text.",
         },

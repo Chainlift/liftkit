@@ -33,7 +33,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "padding",
-          type: '"none" | LkSizeUnit',
           defaultValue: '"md"',
           description: "Padding on all sides: any LiftKit size token (5xs to 5xl), or none.",
         },

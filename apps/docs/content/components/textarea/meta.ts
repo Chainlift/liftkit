@@ -33,10 +33,9 @@ const meta: ComponentDocMeta = {
       renders: "<textarea>",
       props: [
         { name: "rows", type: "number", defaultValue: "3", description: "Visible lines of text." },
-        { name: "onValueChange", type: "(value: string, details) => void", description: "Called with the new value whenever it changes." },
+        { name: "onValueChange", description: "Called with the new value whenever it changes." },
         {
           name: "fontClass",
-          type: "LkFontClass",
           description: "Sizes the textarea proportionally: text, padding, and corners all scale from this font class. Defaults to the size of the surrounding text.",
         },
       ],

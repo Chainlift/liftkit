@@ -8,3 +8,9 @@ div[data-instance="lk-docs-table"] {
 div[data-instance="lk-docs-table"]:not(:first-child) h3 {
   margin-top: var(--lk-base-lg);
 }
+
+/* Descriptions are rendered Markdown (markdown.tsx): the last paragraph or list in a cell keeps no bottom margin, so a
+   one-line description sits in its row the way plain text did */
+div[data-instance="lk-docs-table"] td > :last-child {
+  margin-bottom: 0;
+}

@@ -11,7 +11,6 @@ const meta: ComponentDocMeta = {
       props: [
         {
           name: "iconSizeModifier",
-          type: '"wholestep" | "halfstep" | "quarterstep" | "eighthstep"',
           description:
             "Multiplies the size of the icon by a step of the scale factor, without changing the size of the button.",
         },
