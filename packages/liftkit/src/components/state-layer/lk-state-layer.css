@@ -41,3 +41,11 @@
 :where([data-lk-forced-state="active"]) {
   opacity: 0.12;
 }
+
+:where([data-lk-forced-state="hover"]) {
+  opacity: 0.16;
+}
+
+:where([data-lk-forced-state="focus"]) {
+  opacity: 0.5;
+}

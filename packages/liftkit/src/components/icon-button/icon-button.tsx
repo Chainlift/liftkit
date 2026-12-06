@@ -32,6 +32,7 @@ import "./lk-icon-button.css";
 export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> & {
   /** A lucide icon name, or the name of an icon registered with IconProvider. */
   iconName: LkIconName;
+  /** Sizes the button: its icon, padding and corners scale from this font class. Larger classes get a thinner stroke. */
   fontClass?: Extract<
     LkFontClass,
     | "display1"
@@ -47,13 +48,21 @@ export type IconButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> 
     | "caption"
     | "capline"
   >;
-  stateLayerOverride?: LkStateLayerProps; // Optional override for state layer properties
+  /** Not used yet: IconButton accepts it but doesn't pass it to its state layer (Button does). */
+  stateLayerOverride?: LkStateLayerProps;
   /**
    * Multiplies the size of the icon by a step of the scale factor, without changing the size of the button.
    * The icon is scaled from its center, so a large step can crowd the button's edge.
    */
   iconSizeModifier?: "wholestep" | "halfstep" | "quarterstep" | "eighthstep";
+  /**
+   * The visual style.
+   * - `fill`: a solid background in `color`, with the icon in its matching on-color.
+   * - `outline`: a border and icon in `color`, no background.
+   * - `text`: the icon in `color`, no border or background.
+   */
   variant?: "fill" | "outline" | "text";
+  /** The color group the button is painted with: the background for `fill`, the icon and border otherwise. */
   color?: LkColorWithOnToken;
   /** Shows a tooltip on hover and focus. Off by default. Needs `tooltipContent` to show anything. */
   showTooltip?: boolean;

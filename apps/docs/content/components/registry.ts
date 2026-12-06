@@ -13,6 +13,8 @@ import badgeMeta from "./badge/meta";
 import BadgeDemo from "./badge/demo";
 import buttonMeta from "./button/meta";
 import ButtonDemo from "./button/demo";
+import cardMeta from "./card/meta";
+import CardDemo from "./card/demo";
 import checkboxMeta from "./checkbox/meta";
 import CheckboxDemo from "./checkbox/demo";
 import checkboxGroupMeta from "./checkbox-group/meta";
@@ -35,6 +37,8 @@ import fieldsetMeta from "./fieldset/meta";
 import FieldsetDemo from "./fieldset/demo";
 import formMeta from "./form/meta";
 import FormDemo from "./form/demo";
+import goldenBoxMeta from "./goldenbox/meta";
+import GoldenBoxDemo from "./goldenbox/demo";
 import iconMeta from "./icon/meta";
 import IconDemo from "./icon/demo";
 import iconButtonMeta from "./icon-button/meta";
@@ -51,6 +55,8 @@ import navigationMenuMeta from "./navigation-menu/meta";
 import NavigationMenuDemo from "./navigation-menu/demo";
 import numberFieldMeta from "./number-field/meta";
 import NumberFieldDemo from "./number-field/demo";
+import placeholderMeta from "./placeholder/meta";
+import PlaceholderDemo from "./placeholder/demo";
 import popoverMeta from "./popover/meta";
 import PopoverDemo from "./popover/demo";
 import previewCardMeta from "./preview-card/meta";
@@ -69,6 +75,8 @@ import separatorMeta from "./separator/meta";
 import SeparatorDemo from "./separator/demo";
 import sliderMeta from "./slider/meta";
 import SliderDemo from "./slider/demo";
+import stateLayerMeta from "./state-layer/meta";
+import StateLayerDemo from "./state-layer/demo";
 import switchMeta from "./switch/meta";
 import SwitchDemo from "./switch/demo";
 import tableMeta from "./table/meta";
@@ -106,6 +114,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   avatar: { meta: avatarMeta, Demo: AvatarDemo },
   badge: { meta: badgeMeta, Demo: BadgeDemo },
   button: { meta: buttonMeta, Demo: ButtonDemo },
+  card: { meta: cardMeta, Demo: CardDemo },
   checkbox: { meta: checkboxMeta, Demo: CheckboxDemo },
   "checkbox-group": { meta: checkboxGroupMeta, Demo: CheckboxGroupDemo },
   collapsible: { meta: collapsibleMeta, Demo: CollapsibleDemo },
@@ -117,6 +126,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   field: { meta: fieldMeta, Demo: FieldDemo },
   fieldset: { meta: fieldsetMeta, Demo: FieldsetDemo },
   form: { meta: formMeta, Demo: FormDemo },
+  goldenbox: { meta: goldenBoxMeta, Demo: GoldenBoxDemo },
   icon: { meta: iconMeta, Demo: IconDemo },
   "icon-button": { meta: iconButtonMeta, Demo: IconButtonDemo },
   input: { meta: inputMeta, Demo: InputDemo },
@@ -125,6 +135,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   meter: { meta: meterMeta, Demo: MeterDemo },
   "navigation-menu": { meta: navigationMenuMeta, Demo: NavigationMenuDemo },
   "number-field": { meta: numberFieldMeta, Demo: NumberFieldDemo },
+  placeholder: { meta: placeholderMeta, Demo: PlaceholderDemo },
   popover: { meta: popoverMeta, Demo: PopoverDemo },
   "preview-card": { meta: previewCardMeta, Demo: PreviewCardDemo },
   progress: { meta: progressMeta, Demo: ProgressDemo },
@@ -134,6 +145,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   select: { meta: selectMeta, Demo: SelectDemo },
   separator: { meta: separatorMeta, Demo: SeparatorDemo },
   slider: { meta: sliderMeta, Demo: SliderDemo },
+  "state-layer": { meta: stateLayerMeta, Demo: StateLayerDemo },
   switch: { meta: switchMeta, Demo: SwitchDemo },
   table: { meta: tableMeta, Demo: TableDemo },
   tabs: { meta: tabsMeta, Demo: TabsDemo },

@@ -4,28 +4,30 @@ import { useMemo } from "react";
 import "./lk-goldenbox.css";
 
 export interface LkGoldenBoxProps extends React.HTMLAttributes<HTMLDivElement> {
+  /**
+   * The font class the padding is sized from: one font size of that class on every side. Use the largest font class
+   * inside the box. `none` pads like `body`.
+   */
   scaleFactor?: LkFontClass | "none";
+  /**
+   * Sides whose padding is optically corrected: reduced to the font size divided by its line height, which makes up
+   * for the empty space a line height adds above and below text, so the text looks evenly inset.
+   */
   opticalCorrection?: "top" | "left" | "right" | "bottom" | "x" | "y" | "all" | "none";
+  /** Sides with no padding at all, e.g. for an image that runs to the edge. */
   noPadding?: "top" | "left" | "right" | "bottom" | "x" | "y" | "all" | "none";
+  /** The box's content. */
   children?: React.ReactNode;
-  asChild?: boolean;
 }
 
 /**
- * A simple container component with golden ratio scaling and optical correction.
- *
- * @param scaleFactor - LkFontClass. Scales box according to this font size. Defaults to "body"
- * @param opticalCorrection - Optical correction method to apply. Defaults to "none"
- * @param noPadding - Sides to remove padding from. Defaults to "none"
- * @param children - Content to be rendered inside the box
- * @param restProps - Additional props passed through to the root div element
+ * A box padded in proportion to the text inside it, with optional optical correction. Other props go to its `<div>`.
  */
 export function GoldenBox({
   scaleFactor = "body",
   opticalCorrection = "none",
   noPadding = "none",
   children,
-  asChild = false,
   ...restProps
 }: LkGoldenBoxProps) {
   const lkGoldenBoxAttrs = useMemo(() => propsToDataAttrs({ scaleFactor }, "golden-box"), [scaleFactor]);

@@ -14,24 +14,35 @@ import { StateLayer } from "../state-layer/state-layer";
 export type ButtonProps = React.ComponentPropsWithoutRef<typeof BaseButton> & {
   /** Text content for the button. Falls back to children. */
   label?: string;
-  /** Visual style variant. */
+  /**
+   * The visual style.
+   * - `fill`: a solid background in `color`, with the label in its matching on-color.
+   * - `outline`: a border and label in `color`, no background.
+   * - `text`: the label in `color`, no border or background.
+   * @default 'fill'
+   */
   variant?: "fill" | "outline" | "text";
-  /** Some description */
+  /**
+   * The color group the button is painted with: the background for `fill`, the label and border otherwise.
+   * @default 'primary'
+   */
   color?: LkColorWithOnToken;
-  /** Some description */
+  /** Not used yet: Button accepts it but doesn't apply it. */
   material?: string;
-  /** Some description */
+  /** An icon before the label: a lucide icon name, or the name of an icon registered with IconProvider. */
   startIcon?: LkIconName;
-  /** Some description */
+  /** An icon after the label: a lucide icon name, or the name of an icon registered with IconProvider. */
   endIcon?: LkIconName;
-  /** Some description */
+  /** Not used yet: Button accepts it but doesn't apply it. */
   opticShiftLabelDown?: boolean;
-  /** Some description */
+  /** Not used yet: Button accepts it but doesn't apply it. */
   modifiers?: string;
-  /** Some description */
-  stateLayerOverride?: LkStateLayerProps; // Optional override for state layer properties
-  /** Some description
-   * @default "body" */
+  /**
+   * Props for the button's state layer, the overlay that shows hover, focus and press: `bgColor` tints it with
+   * another color token, `forcedState` shows one state all the time.
+   */
+  stateLayerOverride?: LkStateLayerProps;
+  /** Sizes the button: its label, icons, padding and corners scale from this font class. */
   fontClass?: Extract<
     LkFontClass,
     | "display1"

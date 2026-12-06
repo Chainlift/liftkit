@@ -27,6 +27,7 @@ export * from "./meter/meter";
 export * from "./navigation-menu/navigation-menu";
 export * from "./number-field/number-field";
 export * from "./popover/popover";
+export * from "./placeholder/placeholder";
 export * from "./preview-card/preview-card";
 export * from "./progress/progress";
 export * from "./radio/radio";
