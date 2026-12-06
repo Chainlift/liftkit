@@ -4,9 +4,10 @@ import path from "node:path";
 
 const withMDX = createMDX({
   options: {
-    remarkPlugins: ["remark-gfm", "remark-toc"],
+    remarkPlugins: ["remark-gfm", "remark-toc", "remark-math"],
     rehypePlugins: [
       "rehype-slug",
+      "rehype-katex",
       ["rehype-autolink-headings", { behavior: "wrap" }],
       path.join(__dirname, "app/docs/lib/rehype-lk-code.mjs"),
     ],

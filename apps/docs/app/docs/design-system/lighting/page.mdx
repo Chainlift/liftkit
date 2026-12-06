@@ -15,7 +15,11 @@ Nothing assigns shadows automatically. Cards, popovers and dialogs each use whic
 
 ## Opacity
 
-The shadow opacity comes from the scale factor: in light mode the largest shadow is 61.8% opaque and each smaller one drops by a whole step. The 61.8% is an easter egg tied to the default scale factor, not a magic number. Dark mode uses 80%. The shadow colors at each size, over the page surface:
+The shadow opacity comes from the scale factor: in light mode the largest shadow's opacity is $(s - 1) \times 100\%$, and each smaller one divides by $s$ (one whole step):
+
+$$\text{opacity}_{n-1} = \frac{\text{opacity}_{n}}{s}$$
+
+At the default scale factor the largest is $61.8\%$. That's an easter egg tied to $\varphi$, not a magic number. Dark mode starts at $80\%$ and divides the same way. The shadow colors at each size, over the page surface:
 
 <ShadowOpacity />
 

@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css";
 import { getDocsNav } from "@/lib/docs-nav";
 import { TableOfContents } from "@/components/mdx/table-of-contents";
 import { GoldenBox } from "liftkit";
