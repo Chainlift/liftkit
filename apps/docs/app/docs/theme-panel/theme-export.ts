@@ -178,3 +178,13 @@ function downloadFile(filename: string, text: string, type: string): void {
 export function downloadThemeCSS(state: ThemeState): void {
   downloadFile("theme-overrides.css", exportThemeCSS(state), "text/css");
 }
+
+/** Copy the theme CSS (what the download would contain) to the clipboard. Resolves false if the browser refuses. */
+export async function copyThemeCSS(state: ThemeState): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(exportThemeCSS(state));
+    return true;
+  } catch {
+    return false;
+  }
+}

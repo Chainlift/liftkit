@@ -18,6 +18,12 @@ import {
   GoldenBox,
   Icon,
   IconButton,
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuPortal,
+  MenuPositioner,
+  MenuTrigger,
   ScrollArea,
   ScrollAreaContent,
   ScrollAreaCorner,
@@ -39,7 +45,7 @@ import { PresetSelect } from "./preset-select";
 import { SchemeVariantSelect } from "./scheme-variant-select";
 import { useTheme } from "./theme-context";
 import type { ResetSection, ThemeSeedColors } from "./types";
-import { downloadThemeCSS } from "./theme-export";
+import { copyThemeCSS, downloadThemeCSS } from "./theme-export";
 import { parseThemeCSS } from "./theme-import";
 
 // Structural widths are fixed (rem), not length tokens: length tokens grow with the Scale Factor's powers, so the
@@ -137,6 +143,8 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
     viewportRef.current?.scrollTo({ top: 0 });
   }, [screen?.id, seedRole?.key, fontClass?.key]);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  // The export menu's Copy CSS item flips the button to a check for a moment
+  const [copied, setCopied] = useState(false);
   // Set when the file chosen in "Load theme CSS" isn't a theme exported from the Customizer
   const [loadFailed, setLoadFailed] = useState(false);
   const loadInputRef = useRef<HTMLInputElement>(null);
@@ -245,7 +253,6 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
             variant="outline"
             fontClass="heading"
             aria-label="Reset theme"
-            title="Reset"
             onClick={() => setConfirmingReset(true)}
              showTooltip tooltipContent="Reset theme"
           />
@@ -254,7 +261,6 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
           iconName="upload"
           fontClass="heading"
           aria-label="Load theme CSS"
-          title="Load theme CSS"
           showTooltip
           tooltipContent="Load theme CSS"
           onClick={() => loadInputRef.current?.click()}
@@ -281,15 +287,35 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
             setFontClass(null);
           }}
         />
-        <IconButton
-          iconName="download"
-          fontClass="heading"
-          aria-label="Download theme CSS"
-          title="Download theme CSS"
-          showTooltip
-          tooltipContent="Download theme-overrides.css"
-          onClick={() => downloadThemeCSS(state)}
-        />
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                iconName={copied ? "check" : "download"}
+                fontClass="heading"
+                aria-label="Export theme CSS"
+                showTooltip
+                tooltipContent={copied ? "Copied" : "Export theme CSS"}
+              />
+            }
+          />
+          <MenuPortal>
+            <MenuPositioner sideOffset={8} align="end">
+              <MenuPopup>
+                <MenuItem onClick={() => downloadThemeCSS(state)}>Download theme-overrides.css</MenuItem>
+                <MenuItem
+                  onClick={async () => {
+                    if (!(await copyThemeCSS(state))) return;
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1500);
+                  }}
+                >
+                  Copy CSS
+                </MenuItem>
+              </MenuPopup>
+            </MenuPositioner>
+          </MenuPortal>
+        </Menu>
       </PanelHeader>
 
       <ScrollArea className="lk-panel-screen w-full max-w-full fill-container overflow-hidden">

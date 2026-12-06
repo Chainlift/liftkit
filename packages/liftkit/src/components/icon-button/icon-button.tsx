@@ -45,6 +45,9 @@ type IconButtonAccessibleName =
       "aria-label"?: string;
     };
 
+/** How long the pointer rests on an icon button before its tooltip appears (Base UI's default is 600). */
+const TOOLTIP_DELAY_MS = 200;
+
 export type IconButtonProps = React.ComponentPropsWithoutRef<
   typeof BaseButton
 > &
@@ -83,7 +86,7 @@ export type IconButtonProps = React.ComponentPropsWithoutRef<
     variant?: "fill" | "outline" | "text";
     /** The color group the button is painted with: the background for `fill`, the icon and border otherwise. */
     color?: LkColorWithOnToken;
-    /** Shows a tooltip on hover and focus. Off by default. Needs `tooltipContent` to show anything. */
+    /** Shows a tooltip on hover and focus, after a 200ms delay. Off by default. Needs `tooltipContent` to show anything. */
     showTooltip?: boolean;
     /** What the tooltip says. Ignored unless `showTooltip` is true. */
     tooltipContent?: React.ReactNode;
@@ -167,7 +170,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     // Base UI's trigger directly, not LiftKit's TooltipTrigger, which would replace the button's data-slot
     return (
       <Tooltip>
-        <TooltipPrimitive.Trigger render={button} />
+        <TooltipPrimitive.Trigger render={button} delay={TOOLTIP_DELAY_MS} />
         <TooltipContent>{tooltipContent}</TooltipContent>
       </Tooltip>
     );
