@@ -5,6 +5,7 @@
   background-color: black;
   opacity: var(--lk-dialog-scrim-opacity);
   transition: opacity 150ms cubic-bezier(0.45, 1.005, 0, 1.005);
+  touch-action: none;
 
   /* iOS 26+: Ensure the backdrop covers the entire visible viewport. */
   @supports (-webkit-touch-callout: none) {
@@ -66,6 +67,13 @@
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.9);
   }
+}
+
+/* Tall content scrolls inside the popup instead of running off the screen; short dialogs stay centered. Not wrapped in
+   * :where, because the popup is usually rendered as a Card, whose own overflow: hidden would otherwise win. */
+[data-slot="dialog-popup"] {
+  max-height: calc(100dvh - var(--lk-base-3xl));
+  overflow-y: auto;
 }
 
 [data-slot="dialog-title"] {
