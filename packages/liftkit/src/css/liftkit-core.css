@@ -14,7 +14,8 @@
   --lk-base-font-size: 1rem;
   font-size: var(--lk-base-font-size);
   --lk-scalefactor: 1.618;
-  /* these are the only two you set manually */
+  /* The two values everything else derives from: the root font size above and the scale factor. The Customizer writes
+     both; set them by hand only if you aren't using it. */
 
   /* The default border width. Fixed on purpose: borders follow neither the font size nor the scale factor. */
   --lk-border-width: 1px;
@@ -258,7 +259,6 @@
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-smooth: never;
 
   /************ Font Size Vars ************/
 
