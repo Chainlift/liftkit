@@ -7,8 +7,8 @@ import { loadRegistry } from "./registry.mjs";
 import { saveConfig, installFile, ensureDependencies } from "./files.mjs";
 import { findConfig, findProjectRoot, log, readJson, readText, writeText } from "./util.mjs";
 
-const STARTER_THEME = `/* The LiftKit theme: the base styles and the default theme. To customize it, open the Customizer at
-   https://liftkitui.com/customizer, export, and save the file over this one. */
+const STARTER_THEME = `/* The LiftKit theme: the base styles and the default theme. To customize it, open Customize at
+   https://liftkitui.com/customize, export, and save the file over this one. */
 @import "liftkit/styles.css";
 `;
 

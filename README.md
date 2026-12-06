@@ -3,7 +3,7 @@
 LiftKit is a UI kit for React devs who want to be different. It gives you the only design system crafted specifically for people who crave total creative freedom but still need some guardrails to keep them safe. With its powerful visual custom kit builder, detailed docs, and intuitive utility classes for hooking into the system, LiftKit gets you to the fun part of building without the hard work. The perfect solution for indie devs and personal projects.
 
 - [Docs](https://liftkitui.com/docs)
-- [Customizer](https://liftkitui.com/customizer): customize your LiftKit theme
+- [Customize](https://liftkitui.com/customize): customize your LiftKit theme
 
 > [!WARNING]
 > **LiftKit v2 is in alpha**, so the API may change. The v1 code is preserved at the [`v1-legacy`](https://github.com/Chainlift/liftkit/tree/v1-legacy) tag.
@@ -31,7 +31,7 @@ Visit [liftkitui.com/docs](https://liftkitui.com/docs) for guides, tutorials, co
 
 ## Customize
 
-Your entire LiftKit theme lives in a single CSS file. Generate your own at [liftkitui.com/customizer](https://liftkitui.com/customizer), or upload your existing theme file to tweak it on the site. No account required.
+Your entire LiftKit theme lives in a single CSS file. Generate your own at [liftkitui.com/customize](https://liftkitui.com/customize), or upload your existing theme file to tweak it on the site. No account required.
 
 ## Report bugs
 

@@ -9,7 +9,7 @@ import { LiftKitLogo } from "@/components/liftkit-logo";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
 import { NavbarSlogan } from "@/components/random-slogan";
-import { CustomizerPanelButton } from "@/components/customizer-panel-button";
+import { CustomizePanelButton } from "@/components/customize-panel-button";
 import type { NavSidebar } from "@/app/docs/lib/nav-sidebar";
 import {
   Badge,
@@ -40,9 +40,9 @@ const PAGES: {
 }[] = [
   { label: "Docs", href: "/docs", isActive: (p) => p.startsWith("/docs") },
   {
-    label: "Customizer",
-    href: "/customizer",
-    isActive: (p) => p.startsWith("/customizer"),
+    label: "Customize",
+    href: "/customize",
+    isActive: (p) => p.startsWith("/customize"),
   },
 ];
 
@@ -139,8 +139,8 @@ export function SiteHeader({
           pages={PAGES.map(({ label, href }) => ({ label, href }))}
           search={children}
           docsNav={nav}
-          // On /customizer the sidebar panel is hidden at this width, so its dialog opens from here
-          extraActions={pathname.startsWith("/customizer") ? <CustomizerPanelButton /> : undefined}
+          // On /customize the sidebar panel is hidden at this width, so its dialog opens from here
+          extraActions={pathname.startsWith("/customize") ? <CustomizePanelButton /> : undefined}
         />
       </div>
     </div>

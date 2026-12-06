@@ -13,7 +13,7 @@
   font-family: monospace !important;
 }
 
-/* Shiki paints tokens with these variables (docs/lib/shiki-theme.mjs); they point at LiftKit tokens, so code follows the Customizer's
+/* Shiki paints tokens with these variables (docs/lib/shiki-theme.mjs); they point at LiftKit tokens, so code follows Customize's
    palette and light/dark mode with no media query. */
 :root {
   --shiki-foreground: var(--lk-onsurface);

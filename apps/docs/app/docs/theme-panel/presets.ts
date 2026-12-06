@@ -229,7 +229,7 @@ export const PRESETS: ThemePreset[] = [
       caption: 1,
       capline: 1,
     },
-    // From an export of the Customizer (jelly.json). Its color mode (Light at export), per-class font weights and font
+    // From an export of Customize (jelly.json). Its color mode (Light at export), per-class font weights and font
     // size steps aren't part of a preset.
     toneOverrides: {
       light: {
@@ -293,7 +293,7 @@ export const PRESETS: ThemePreset[] = [
       caption: 1,
       capline: 1,
     },
-    // From an export of the Customizer (powderpuff.json). Its color mode (Light at export), base font size, per-class
+    // From an export of Customize (powderpuff.json). Its color mode (Light at export), base font size, per-class
     // font weights and font size steps aren't part of a preset.
     toneOverrides: {
       light: {
@@ -359,7 +359,7 @@ export const PRESETS: ThemePreset[] = [
     scaleFactor: 1.618,
     fontFamilies: ["", "", ""],
     fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
-    // From an export of the Customizer (grayscale.json). Its color mode (Light at export) isn't part of a preset.
+    // From an export of Customize (grayscale.json). Its color mode (Light at export) isn't part of a preset.
     toneOverrides: {
       light: {
         primary: 20,

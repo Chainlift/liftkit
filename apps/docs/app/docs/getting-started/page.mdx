@@ -34,13 +34,13 @@ export default function Page() {
 
 If you have your own global CSS and want to override LiftKit's styles, import it after the theme file, since import order sets the cascade.
 
-## Apply a Customizer theme
+## Apply a theme from Customize
 
-The [Customizer](/customizer) lets you pick colors, fonts and scale, and see the result live. To use a theme in your own project, export it as one CSS file and save it over your `theme-overrides.css`.
+[Customize](/customize) lets you pick colors, fonts and scale, and see the result live. To use a theme in your own project, export it as one CSS file and save it over your `theme-overrides.css`.
 
 ### 1. Export the theme
 
-In the Customizer, click the download button in the panel header. It downloads `theme-overrides.css`.
+In Customize, click the download button in the panel header. It downloads `theme-overrides.css`.
 
 ### 2. Save it over your theme file
 
@@ -50,7 +50,7 @@ The file begins with `@import "liftkit/styles.css";`, so importing it loads Lift
 
 ### What's in the file
 
-`theme-overrides.css` only holds the values the Customizer controls: the scale factor, the light and dark color palettes, the three font families and which font class uses which, the base font size, and any font class sizes, weights, line heights and letter spacing you changed. It is not a complete stylesheet. The size ladder, the steps, shadows, normalize and the utility classes still come from `liftkit/styles.css` (which the file imports), and anything derived from the scale factor follows your value.
+`theme-overrides.css` only holds the values Customize controls: the scale factor, the light and dark color palettes, the three font families and which font class uses which, the base font size, and any font class sizes, weights, line heights and letter spacing you changed. It is not a complete stylesheet. The size ladder, the steps, shadows, normalize and the utility classes still come from `liftkit/styles.css` (which the file imports), and anything derived from the scale factor follows your value.
 
 Because the file lives in your project and only overrides values, upgrading `liftkit` doesn't touch it. A token added in a later release keeps LiftKit's default until you export again.
 
@@ -58,7 +58,7 @@ If your theme uses Google Fonts, the file also has the matching `@import url(...
 
 ### Edit the theme later
 
-The panel's inputs (your seed colors, scheme variant, tone overrides, font choices and the rest) are saved in a comment at the end of the file. To change the theme later, open the Customizer, click the upload button in the panel header and choose your `theme-overrides.css`. The panel loads your inputs, you adjust them, and you download the file again. Loading replaces whatever the panel currently holds.
+The panel's inputs (your seed colors, scheme variant, tone overrides, font choices and the rest) are saved in a comment at the end of the file. To change the theme later, open Customize, click the upload button in the panel header and choose your `theme-overrides.css`. The panel loads your inputs, you adjust them, and you download the file again. Loading replaces whatever the panel currently holds.
 
 Avoid editing the generated values by hand, since the next export replaces the file. Put your own tokens and classes in a separate CSS file that you import after it.
 
@@ -184,5 +184,5 @@ You can also use the utility classes. `bg-*` sets the background and the matchin
 
 Components take a `color` prop with the same role names. Behind it, a `lk-colorgroup--{role}` class sets two variables, `--lk-color-token` and `--lk-color-ontoken`, which the component's styles read from.
 
-To generate a full palette from your own brand color, use the [Customizer](/customizer). It derives every role from a seed color, lets you adjust individual tones, and exports the result as CSS.
+To generate a full palette from your own brand color, use [Customize](/customize). It derives every role from a seed color, lets you adjust individual tones, and exports the result as CSS.
 

@@ -83,7 +83,7 @@ function buildFontRules(
 export const INPUTS_MARKER = "liftkit-theme:inputs";
 
 /**
- * The panel's inputs as embedded in an exported CSS file, so the file can be loaded back into the Customizer. The field
+ * The panel's inputs as embedded in an exported CSS file, so the file can be loaded back into Customize. The field
  * names match ThemePreset (presets.ts), so the block can become a preset by adding an id and a name. `basedOnPreset` is
  * the preset the theme started from (it may have been modified since), or null.
  */
@@ -134,16 +134,16 @@ function buildInputsComment(state: ThemeState): string {
 
 /**
  * The theme as one CSS file, meant to be saved in the user's project and imported once in their root file, in place of
- * `liftkit/styles.css`. It imports that stylesheet first, then re-declares the values the Customizer controls on
+ * `liftkit/styles.css`. It imports that stylesheet first, then re-declares the values Customize controls on
  * :root (and in the dark scheme), so the later declarations win. The panel's inputs are embedded at the end so the file
- * can be loaded back into the Customizer. No timestamp, so exporting the same theme twice gives the same file.
+ * can be loaded back into Customize. No timestamp, so exporting the same theme twice gives the same file.
  */
 export function exportThemeCSS(state: ThemeState): string {
   const resolved = resolveTheme(state);
 
-  let css = `/* LiftKit theme overrides, made with the LiftKit Customizer.\n`;
+  let css = `/* LiftKit theme overrides, made with LiftKit Customize.\n`;
   css += `   Import this file once, in your app's root file, in place of "liftkit/styles.css": it loads that stylesheet\n`;
-  css += `   first, then replaces the values below. To edit it later, open the Customizer and use Load theme CSS. */\n`;
+  css += `   first, then replaces the values below. To edit it later, open Customize and use Load theme CSS. */\n`;
   css += `@import "liftkit/styles.css";\n`;
   // A Google Fonts @import (when there are families) must come before any rule; it ends with a blank line
   css += buildFontsImport(state.fontFamilies) || "\n";

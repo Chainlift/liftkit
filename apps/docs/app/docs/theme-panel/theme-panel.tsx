@@ -126,8 +126,8 @@ const FONT_SLOT_DESCRIPTIONS: Record<number, string> = {
 };
 
 /**
- * The Customizer's control panel. On wide screens it's a fixed-width sidebar on the /customizer page; below the header
- * breakpoint it's shown in a full-screen dialog (customizer-panel-button.tsx), where `fullWidth` lets it fill the dialog.
+ * Customize's control panel. On wide screens it's a fixed-width sidebar on the /customize page; below the header
+ * breakpoint it's shown in a full-screen dialog (customize-panel-button.tsx), where `fullWidth` lets it fill the dialog.
  */
 export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
   const { state, dispatch } = useTheme();
@@ -145,7 +145,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
   const [confirmingReset, setConfirmingReset] = useState(false);
   // The export menu's Copy CSS item flips the button to a check for a moment
   const [copied, setCopied] = useState(false);
-  // Set when the file chosen in "Load theme CSS" isn't a theme exported from the Customizer
+  // Set when the file chosen in "Load theme CSS" isn't a theme exported from Customize
   const [loadFailed, setLoadFailed] = useState(false);
   const loadInputRef = useRef<HTMLInputElement>(null);
   // What the Reset button at the bottom of a subscreen resets: the innermost screen that's open
@@ -227,7 +227,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
       style={fullWidth ? { width: "100%" } : PANEL_WIDTH}
     >
       <PanelHeader
-        title={fontClass ? fontClass.label : seedRole ? seedRole.label : screen ? screen.title : "Customizer"}
+        title={fontClass ? fontClass.label : seedRole ? seedRole.label : screen ? screen.title : "Customize"}
         leading={
           screen && (
             <IconButton
@@ -666,7 +666,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
           <AlertDialogHeader>
             <AlertDialogTitle className="title3-bold mb-2xs">Couldn&apos;t load that file</AlertDialogTitle>
             <AlertDialogDescription className="body mb-sm">
-              It isn&apos;t a theme exported from the Customizer. Choose the theme-overrides.css you downloaded from here.
+              It isn&apos;t a theme exported from Customize. Choose the theme-overrides.css you downloaded from here.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

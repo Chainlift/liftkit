@@ -5,16 +5,16 @@ import { Button, Dialog, DialogClose, DialogPopup, DialogPortal, DialogTitle, Di
 import { FULL_SCREEN } from "@/components/site-mobile-menu";
 import { ThemePanel } from "@/app/docs/theme-panel/theme-panel";
 
-/** The width where the sidebar panel takes over again (see customizer.css and site-header.css). */
+/** The width where the sidebar panel takes over again (see customize.css and site-header.css). */
 const WIDE_QUERY = "(min-width: 993px)";
 
 /**
- * Docs-only: the palette button in the header on narrow /customizer pages. The sidebar panel is hidden there, so this
+ * Docs-only: the palette button in the header on narrow /customize pages. The sidebar panel is hidden there, so this
  * opens the same panel in a full-screen dialog. The dialog hides the preview, so it closes if the window grows wide
  * enough for the sidebar. (The panel's pinned scale rule comes from PanelScaleStyle, which the page renders; it's a
  * server component, so it can't be imported here.)
  */
-export function CustomizerPanelButton() {
+export function CustomizePanelButton() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -34,15 +34,15 @@ export function CustomizerPanelButton() {
             variant="text"
             iconName="palette"
             iconSizeModifier="halfstep"
-            aria-label="Open the customizer panel"
+            aria-label="Open Customize panel"
             showTooltip
-            tooltipContent="Customizer panel"
+            tooltipContent="Customize panel"
           />
         }
       />
       <DialogPortal>
         <DialogPopup style={{ ...FULL_SCREEN, overflowY: "hidden" }} className="flex-v">
-          <DialogTitle className="sr-only">Customizer panel</DialogTitle>
+          <DialogTitle className="sr-only">Customize panel</DialogTitle>
           <div className="p-xs flex-h items-center">
             <DialogClose render={<Button variant="text" startIcon="x" label="Close" />} />
           </div>

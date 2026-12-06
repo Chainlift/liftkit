@@ -46,7 +46,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {/* The Customizer's theme (saved in localStorage) applies to every page, not just /customizer */}
+        {/* Customize's theme (saved in localStorage) applies to every page, not just /customize */}
         <AppIconProvider>
           <ThemeProvider>
             <ThemeCSSInjector />

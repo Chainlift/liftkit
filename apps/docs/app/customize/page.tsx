@@ -21,7 +21,7 @@ import { PanelScaleStyle } from "@/app/docs/theme-panel/panel-scale-style";
 import { AllComponents } from "@/app/docs/lib/all-components";
 import { SystemSheet } from "@/app/docs/lib/system-sheet/system-sheet";
 import { ColorTones } from "./color-tones";
-import "./customizer.css";
+import "./customize.css";
 
 const FONT_CLASSES = [
   "display1",
@@ -81,14 +81,14 @@ function fontClassName(fontClass: string): string {
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
-export default function Customizer() {
+export default function Customize() {
   return (
     <div className="fixed top-0 right-0 bottom-0 left-0 flex-v overflow-hidden bg-surface">
       <SiteHeader>
         <SiteSearch />
       </SiteHeader>
       <div className="flex flex-row items-start flex-grow  px-md pb-md gap-md ">
-        <div className="customizer-sidebar flex flex-column h-full">
+        <div className="customize-sidebar flex flex-column h-full">
           <PanelScaleStyle />
           <ThemePanel />
         </div>

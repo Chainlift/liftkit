@@ -45,9 +45,9 @@ export default function Page() {
 
 `npx liftkit list` shows every component, `npx liftkit diff` shows how your copies differ from the installed release, and `npx liftkit update` upgrades the package and updates your copies, merging with any edits you made.
 
-## Apply a Customizer theme
+## Apply a theme from Customize
 
-Export a theme from the Customizer (the download button in its panel header) to get `theme-overrides.css`, and save it over `liftkit/theme-overrides.css`. The file imports `liftkit/styles.css` first and then re-declares the values the Customizer controls on `:root`, so the theme wins and upgrading `liftkit` never touches it. To change it later, load the file back into the Customizer with the upload button, adjust it and download it again. The full walkthrough is in the docs' Getting Started page.
+Export a theme from Customize (the download button in its panel header) to get `theme-overrides.css`, and save it over `liftkit/theme-overrides.css`. The file imports `liftkit/styles.css` first and then re-declares the values Customize controls on `:root`, so the theme wins and upgrading `liftkit` never touches it. To change it later, load the file back into Customize with the upload button, adjust it and download it again. The full walkthrough is in the docs' Getting Started page.
 
 ## Next.js
 

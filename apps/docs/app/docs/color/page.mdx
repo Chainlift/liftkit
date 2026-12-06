@@ -22,9 +22,9 @@ Most roles come in pairs: a color and an `on` color for what's drawn on top of i
 
 The fixed roles and the less common roles (`outline`, `scrim`, `shadow`, `inverseprimary`) are supported for public use.
 
-## Defaults and the Customizer
+## Defaults and Customize
 
-The default colors are monochrome. They come from black, and there's no blue in the palette. The [Customizer](/customizer) derives every role from seed colors you choose, using a Material-style method, and exports the result. The presets in the Customizer exist only on this site, on purpose: they aren't part of the npm package.
+The default colors are monochrome. They come from black, and there's no blue in the palette. [Customize](/customize) derives every role from seed colors you choose, using a Material-style method, and exports the result. The presets in Customize exist only on this site, on purpose: they aren't part of the npm package.
 
 ## Light and dark mode
 
@@ -41,7 +41,7 @@ Both palettes are always defined, as `--lk-light-*` and `--lk-dark-*` tokens. Th
 }
 ```
 
-Then set `data-theme="dark"` on the `<html>` element to switch. To force light, don't add the attribute and don't copy the media query: the light tokens are the default. This site's Light, Dark and System switch works differently: the Customizer writes the chosen mode's resolved colors into a `:root` rule at runtime.
+Then set `data-theme="dark"` on the `<html>` element to switch. To force light, don't add the attribute and don't copy the media query: the light tokens are the default. This site's Light, Dark and System switch works differently: Customize writes the chosen mode's resolved colors into a `:root` rule at runtime.
 
 ## Contrast
 
