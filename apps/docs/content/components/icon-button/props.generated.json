@@ -17,6 +17,18 @@
       ],
       "props": [
         {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Defines a string value that labels the current element.\nThe button's accessible name, e.g. \"Close\". Required unless `aria-labelledby` is given.",
+          "source": "liftkit"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "description": "Identifies the element (or elements) that labels the current element.\nThe id of an element that names the button. Required unless `aria-label` is given.",
+          "source": "liftkit"
+        },
+        {
           "name": "iconName",
           "type": "LkIconName",
           "description": "A lucide icon name, or the name of an icon registered with IconProvider.",
@@ -82,9 +94,10 @@
           "source": "base-ui"
         },
         {
-          "name": "render",
-          "type": "React.ReactElement | ComponentRenderFn<HTMLProps, ButtonState>",
-          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Whether the button should be focusable when disabled.",
           "source": "base-ui"
         },
         {
@@ -95,10 +108,9 @@
           "source": "base-ui"
         },
         {
-          "name": "focusableWhenDisabled",
-          "type": "boolean",
-          "defaultValue": "false",
-          "description": "Whether the button should be focusable when disabled.",
+          "name": "render",
+          "type": "React.ReactElement | ComponentRenderFn<HTMLProps, ButtonState>",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
           "source": "base-ui"
         }
       ]
