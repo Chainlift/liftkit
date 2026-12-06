@@ -30,6 +30,19 @@ The default colors are monochrome. They come from black, and there's no blue in 
 
 The tokens switch with the system setting (`prefers-color-scheme`). LiftKit has no built-in way to force one mode over the other: to force light or dark, write that in your own global CSS.
 
+Both palettes are always defined, as `--lk-light-*` and `--lk-dark-*` tokens. The live tokens (`--lk-primary`, `--lk-surface` and so on) point at one of them, and `liftkit-core.css` re-points them inside a `@media (prefers-color-scheme: dark)` block. To force dark, copy the `:root` block from that media query into a rule of your own that's keyed to an attribute, and load it after LiftKit's CSS:
+
+```css
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --lk-onprimary: var(--lk-dark-onprimary);
+  --lk-primarycontainer: var(--lk-dark-primarycontainer);
+  /* ...the rest of the :root block from the dark media query */
+}
+```
+
+Then set `data-theme="dark"` on the `<html>` element to switch. To force light, don't add the attribute and don't copy the media query: the light tokens are the default. This site's Light, Dark and System switch works differently: the Customizer writes the chosen mode's resolved colors into a `:root` rule at runtime.
+
 ## Contrast
 
 Contrast isn't a design goal of LiftKit. `onsurfacelow` and `onsurfacelowest` are `onsurface` at 72% and 62% opacity, and they may not meet WCAG AA on every surface, including the dark ones. Faded text is hard to read for some people, including people with low vision, so check the colors you ship.
