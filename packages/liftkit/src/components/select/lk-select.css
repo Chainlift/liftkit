@@ -138,11 +138,6 @@
   -webkit-user-select: none;
   user-select: none;
 
-  @media (pointer: coarse) {
-    padding-block: var(--lk-base-sm);
-    font-size: var(--lk-callout-font-size);
-  }
-
   [data-side="none"] & {
     font-size: var(--lk-body-font-size);
     padding-right: var(--lk-base-xl);
