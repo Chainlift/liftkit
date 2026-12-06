@@ -223,7 +223,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
   return (
     <aside
       // lk-panel-pinned (see PanelScaleStyle) keeps the scale factor from resizing the panel as you drag its slider
-      className="lk-panel-pinned flex-v flex-none h-full overflow-hidden bg-surfacecontainerlowest shadow-2xs rounded-sm "
+      className="lk-panel-pinned flex-v flex-none h-full overflow-hidden bg-surfacecontainerlowest border border-color-outlinevariant rounded-sm "
       style={fullWidth ? { width: "100%" } : PANEL_WIDTH}
     >
       <PanelHeader
@@ -250,7 +250,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
         {!screen && (
           <IconButton
             iconName="rotate-ccw"
-            variant="outline"
+            variant="text"
             fontClass="heading"
             aria-label="Reset theme"
             onClick={() => setConfirmingReset(true)}
@@ -262,6 +262,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
           fontClass="heading"
           aria-label="Load theme CSS"
           showTooltip
+          variant="text"
           tooltipContent="Load theme CSS"
           onClick={() => loadInputRef.current?.click()}
         />
@@ -295,6 +296,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                 fontClass="heading"
                 aria-label="Export theme CSS"
                 showTooltip
+                color="primarycontainer"
                 tooltipContent={copied ? "Copied" : "Export theme CSS"}
               />
             }
@@ -302,7 +304,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
           <MenuPortal>
             <MenuPositioner sideOffset={8} align="end">
               <MenuPopup>
-                <MenuItem onClick={() => downloadThemeCSS(state)}>Download theme-overrides.css</MenuItem>
+                <MenuItem  onClick={() => downloadThemeCSS(state)}><Icon name="download"/>Download theme-overrides.css</MenuItem>
                 <MenuItem
                   onClick={async () => {
                     if (!(await copyThemeCSS(state))) return;
@@ -310,7 +312,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                     setTimeout(() => setCopied(false), 1500);
                   }}
                 >
-                  Copy CSS
+                  <Icon name='copy'/>Copy CSS
                 </MenuItem>
               </MenuPopup>
             </MenuPositioner>
