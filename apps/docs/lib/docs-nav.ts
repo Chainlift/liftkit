@@ -23,6 +23,7 @@ const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[
     extraItems: () =>
       Object.entries(componentDocs).map(([slug, { meta }]) => ({ title: meta.title, href: `/docs/components/${slug}` })),
   },
+  { title: "Reference", dir: "reference" },
   {
     title: "Utilities",
     // One page per utility stylesheet, rendered by the shared template at utilities/[slug]
@@ -34,6 +35,8 @@ const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[
 /** Page titles that the folder name can't produce (the default capitalizes every word). */
 const TITLE_OVERRIDES: Record<string, string> = {
   "build-a-card": "Build a card",
+  icons: "Icon names",
+  colors: "Color tokens",
 };
 
 function titleFromSegment(seg: string) {
