@@ -5,7 +5,13 @@ export const metadata = {
 
 # Install
 
-LiftKit v2 is in alpha, so the API may change. LiftKit needs React 19, and works with Next.js, Vite and any other bundler that handles CSS imports.
+LiftKit v2 is in alpha, so the API may change.
+
+## Requirements
+
+- Node.js and npm ([instructions](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm))
+- React 19
+- Next.js (App Router), Vite, or vanilla React: any bundler that handles CSS imports. Verified with Next and vanilla React.
 
 Instead of importing components from a package, you copy the ones you want into your project. They become your code: edit them however you like, and `npx liftkit update` brings in new releases without losing your changes. The design tokens and utility classes stay in the `liftkit` package and update with it.
 
@@ -36,7 +42,7 @@ It also makes sure your `tsconfig.json` includes the types, and offers to import
 import "../liftkit/custom-theme.css";
 ```
 
-Import it once. It loads LiftKit's base stylesheet first, then your theme.
+Import it once. It loads LiftKit's base stylesheet first, then your theme. To change the theme, see [Customize](/docs/customize).
 
 ## 3. Add components
 
@@ -58,10 +64,6 @@ export default function Page() {
 }
 ```
 
-## Make it yours
-
-[Customize](/customize) designs a theme with live controls. Export it and save the file over `liftkit/custom-theme.css`. To edit the theme later, load that file back into Customize. See [Getting started](/docs/getting-started#apply-a-theme-from-customize).
-
 ## Keep it up to date
 
 ```bash
@@ -69,3 +71,22 @@ npx liftkit update
 ```
 
 This upgrades the `liftkit` package, then updates your copies. A file you haven't touched is replaced. One you edited is merged with the new release; if both changed the same lines, you get conflict markers to resolve, like a git merge. Use `npx liftkit diff` first to see what differs, and `--dry-run` on any command to see what it would do.
+
+## Using an AI agent
+
+The `liftkit` package comes with an `AGENTS.md` file that includes the most essential instructions for agents to follow. Point your agent at `node_modules/liftkit/AGENTS.md`. If it sucks, let us know!
+
+## Dependencies
+
+LiftKit's components use these (`npx liftkit add` installs them as direct dependencies):
+
+- Base UI
+- Lucide React (for icons)
+- clsx
+
+LiftKit does NOT include:
+
+- Any PostCSS library (Sass, Emotion)
+- Any CSS-in-JS library (stitches, styled-jsx)
+- Any accessibility tools beyond what's native to Base UI
+- Any locale utilities (i18n)

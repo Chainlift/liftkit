@@ -1,0 +1,58 @@
+export const metadata = {
+  title: "Intro",
+  description: "What LiftKit is, how the docs are organized, and where to start.",
+};
+
+# Intro
+
+LiftKit is a design system for React apps built on [Base UI](https://base-ui.com) where everything is proportional to everything else. From just a single, global scale factor, LiftKit computes a perfectly-proportional scaling system for typography and spacing.
+
+By abstracting its unique scaling system behind easy-to-use CSS variables and utility classes, LiftKit makes design techniques long considered too irrational for user interfaces possible to implement at scale with little pain involved. 
+
+These techniques, staples for graphic designers and visual artists for centuries, involve satisfying the human eye's frequent preference for asymmetry over symmetry, entropy over order, and imbalance over balance. For the sake of simplicity, LiftKit refers to all of these thousands of tiny tricks of the trade as **optical corrections.**
+
+It's over-the-top, unlike anything you've ever used, and almost certainly a bad idea. Pretty fun, though, if you're up for a challenge.
+
+> **LiftKit v2 is in alpha.** LiftKit is a bizarre but beautiful design system that by all accounts shouldn't even exist. Don't use it for an app you expect other people to contribute to. It's best for solo projects, for fun or as a side hustle.
+
+## How it differs from other design systems
+
+
+| Aspect           | Most design systems                                         | LiftKit                                                                     |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Layout / Spacing | Global, base-4 pixel grid                                   | No global grid. Everything's `em` based. Layouts scale relative to content. |
+| Size & Scaling   | Linear, based on a factor of 1.25                           | Exponential, based on any scale factor                                      |
+| Color            | Minimal set of semantic tokens, Tailwind-ish                | Maximalist set of semantic tokens, Material 3-ish                           |
+| Symmetry         | Literal symmetry. Numbers add up, but designs can look off. | Optical symmetry. Numbers don't add up, but designs look more balanced.     |
+| Ease of use      | Easy to learn, hard to master                               | Hard to learn, AND hard to master!                                          |
+
+## Where to go next
+
+### Get started
+
+- [Install](/docs/install): add LiftKit to a Next.js or React project, copy in the components you want, and keep them up to date.
+- [Customize](/docs/customize): make your own theme (colors, fonts, scale) in the [Customize](/customize) app and drop it into your project.
+
+### Learn the system
+
+- [Design system overview](/docs/design-system/overview): the scale factor, the tokens and how the pieces fit together.
+- [Color](/docs/design-system/color): every color role, light and dark mode, contrast.
+- [Typography](/docs/design-system/typography): the twelve font classes, fonts and line heights.
+- [Layout](/docs/design-system/layout): the size steps, optical corrections and GoldenBox.
+- [Lighting](/docs/design-system/lighting): shadows and elevation.
+- [Icon names](/docs/design-system/icons): every icon you can use, with a search.
+
+### Build things
+
+- [Build a card](/docs/tutorials/build-a-card): a first component, step by step.
+- [Components](/docs/components/button): every component has live demos, controls, code and its props. Start with [Button](/docs/components/button) or browse the sidebar.
+- [Utilities](/docs/utilities/padding): the utility classes for spacing, color, type and more.
+
+### Build with AI agents
+
+The `liftkit` package ships an `AGENTS.md` with the essential rules for coding agents. See [Install](/docs/install#using-an-ai-agent).
+
+### Get help
+
+- Report bugs and bad design, or request features, by [raising an issue on GitHub](https://github.com/Chainlift/liftkit/issues). This is the only way we have to hear how people like LiftKit, so don't be shy.
+- There's no formal contributor signup or vetting process yet. If people end up really using this thing, we'll cross that bridge when we come to it.

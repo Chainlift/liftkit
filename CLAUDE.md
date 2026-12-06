@@ -58,7 +58,7 @@ This is the library being documented, not the docs site itself.
 
 - **`content/components/{name}/`** — One folder per component docs page: `demo.tsx`, `meta.ts`, optional `notes.mdx` (see below). `registry.ts` lists them all.
 - **`app/docs/components/[slug]/page.tsx`** — The shared template that renders every component page from its content folder. Statically generated (`generateStaticParams`).
-- **`app/docs/{page}/page.mdx`** — Regular docs pages (e.g. `getting-started`), plain MDX. `mdx-components.tsx` maps Markdown elements to LiftKit typography.
+- **`app/docs/{page}/page.mdx`** — Regular docs pages (e.g. `install`), plain MDX. `mdx-components.tsx` maps Markdown elements to LiftKit typography.
 - **`app/docs/lib/`** — Shared docs infrastructure:
   - **`component-preview.tsx`** — Client component: live demo, knob controls, TS/CSS code tabs. Resolves the demo from the registry by slug.
   - **`demo-source.ts`** — Turns a demo file's source into the displayed code sample with the current knob values.

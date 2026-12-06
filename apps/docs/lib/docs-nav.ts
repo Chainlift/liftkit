@@ -11,17 +11,17 @@ export type NavSection = { title: string; items: NavItem[] };
 /**
  * Sidebar sections, in display order. A section lists the pages found in `dir`
  * (relative to app/docs, so new pages appear automatically; "." means pages
- * directly under app/docs, like getting-started) plus any `extraItems`.
+ * directly under app/docs, like intro) plus any `extraItems`.
  *
  * Pages are sorted alphabetically by title. To put some first, give the section an `order`: the last segment of each
- * page's URL (the folder name, like "getting-started", or a component's slug, like "button"), in the order you want.
+ * page's URL (the folder name, like "intro", or a component's slug, like "button"), in the order you want.
  * Listed pages come first, in that order; every page not listed follows alphabetically, so new pages still appear
  * without touching this file. Slugs that don't match a page are ignored.
  *
- *   { title: "Overview", dir: ".", order: ["getting-started", "install", "quick-start"] },
+ *   { title: "Overview", dir: ".", order: ["intro", "install", "customize"] },
  */
 const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[]; order?: string[] }[] = [
-  { title: "Overview", dir: "." },
+  { title: "Overview", dir: ".", order: ["intro", "install", "customize"] },
   { title: "Design system", dir: "design-system", order: ["overview"] },
   { title: "Tutorials", dir: "tutorials" },
   {

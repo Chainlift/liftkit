@@ -9,6 +9,80 @@ LiftKit's formulas, conventions, patterns, etc, are a human creation. No AI coul
 
 Enjoy.
 
+## How it works
+
+Under the hood, LiftKit's system starts with a single global scale factor. 
+
+```css
+:root {
+  font-size: 1rem;
+  --lk-scalefactor: 1.618;
+}
+```
+The default value is 1.618, phi, also known as the golden ratio. I chose this value because it looks the best to me, and it's what I originally designed it with. But you can set it to whatever you like: any value is safe. Every size is a power of it, so any scale factor gives decimals like 1.272 or 1.062 (nothing in LiftKit depends on phi), and a smaller value just makes the steps between sizes flatter.
+
+### The tokens in liftkit-core.css
+
+Everything LiftKit does is defined in one file, `liftkit-core.css`, and each layer of it is built from the layer before it.
+
+#### 1. Steps
+
+The scale factor is turned into a handful of "steps": the whole step (the scale factor itself), the half step (its square root), the quarter step and the eighth step. Each also has a `-dec` version, which is the step minus one.
+
+```css
+:root {
+  --lk-wholestep: var(--lk-scalefactor); /* 1.618 */
+  --lk-halfstep: calc(round(pow(var(--lk-scalefactor), 0.5), 0.001)); /* 1.272 */
+  --lk-quarterstep: round(pow(var(--lk-scalefactor), 0.25), 0.001); /* 1.128 */
+  --lk-eighthstep: round(pow(var(--lk-scalefactor), 0.125), 0.001); /* 1.062 */
+  --lk-halfstep-dec: calc(var(--lk-halfstep) - 1); /* 0.272 */
+}
+```
+
+#### 2. Size tokens
+
+Powers of the scale factor become a ladder of sizes from `5xs` to `5xl`, with `md` equal to `1em`. They're all in `em`, so they're relative to the font size of whatever element uses them. That's what makes a component scale with its text.
+
+```css
+:root {
+  --lk-base-md: 1em;
+  --lk-base-sm: calc(1em * round(pow(var(--lk-scalefactor), -1), 0.001)); /* 0.618em */
+  --lk-base-lg: calc(1em * var(--lk-scalefactor)); /* 1.618em */
+}
+```
+
+One ladder covers everything: gaps, padding, margins, widths and border radii all use `--lk-base-*`. Each font class redefines the smaller and larger steps from its own line height, so spacing inside a `.heading` follows the heading's type.
+
+#### 3. Typography
+
+Font sizes, line heights and optical offsets for each font class (`display1` down to `capline`) are built from the same steps. `--lk-title2-font-size`, for example, is one whole step above body text, and `--lk-body-line-height` is a whole step.
+
+Changing `--lk-scalefactor` at the top therefore changes everything underneath it.
+
+### Component classes and utility classes
+
+LiftKit's big weird thing is that it uses `em` for scaling. To make something larger or smaller, change its font size. `Button`, for example, has a `fontClass` prop whose default is `body`, which is `1em` (16px in most browsers). Set it to `heading` and the whole button scales to match that font size.
+
+LiftKit tries to balance total freedom with protecting you from hurting yourself, so styling props are used sparingly. It really wants you to handle color and scaling a certain way, and is less opinionated about organism- and molecule-level components. Hence two ways to customize things, which are meant to be mixed:
+
+**Component props and classes** come with the components. Each component imports its own stylesheet from its folder, and that stylesheet targets attributes such as `data-lk-component` and `data-slot`, plus a few modifier classes such as `lk-btn-variant--fill` and `lk-colorgroup--primary`. You normally never write these yourself. You pass props (many components take styling props for things like color and scale), and the component adds the right classes.
+
+```tsx
+<Button variant="outline" color="secondary" fontClass="label" label="Save" />
+```
+
+Component styles are written with `:where()`, which gives them zero specificity, so any utility class you add will win without needing `!important`.
+
+**Utility classes** are small, single-purpose classes that come with `liftkit/styles.css`. They don't cover every property, and you can't pass them dynamic values like in Tailwind. Their names mirror Tailwind's naming scheme for ease of use only (they are not Tailwind classes, and LiftKit has no affiliation with Tailwind), and follow the token ladder: `p-sm`, `mt-lg`, `gap-md`, `w-3xl`, `rounded-xs`, `bg-surfacecontainer`, `color-onsurfacevariant`, and the type classes `body`, `title2-bold` and so on.
+
+```tsx
+<div className="flex items-center gap-md p-lg bg-surfacecontainer rounded-sm">
+  <h2 className="title2-bold mb-xs">Wildwood Adventure Park</h2>
+</div>
+```
+
+Spacing and size utilities are `em`-based, so they resolve against the element they're on. The type classes also redefine the spacing ladder to be proportional to their own line height. A `p-sm` inside a `.title2` is relative to that title, not to the page.
+
 ## The four rule groups
 
 - [Color](/docs/design-system/color): semantic roles, defaults, light and dark mode, contrast.
