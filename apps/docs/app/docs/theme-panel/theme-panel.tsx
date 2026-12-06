@@ -304,7 +304,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
           <MenuPortal>
             <MenuPositioner sideOffset={8} align="end">
               <MenuPopup>
-                <MenuItem  onClick={() => downloadThemeCSS(state)}><Icon name="download"/>Download theme-overrides.css</MenuItem>
+                <MenuItem  onClick={() => downloadThemeCSS(state)}><Icon name="download"/>Download custom-theme.css</MenuItem>
                 <MenuItem
                   onClick={async () => {
                     if (!(await copyThemeCSS(state))) return;
@@ -666,7 +666,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
           <AlertDialogHeader>
             <AlertDialogTitle className="title3-bold mb-2xs">Couldn&apos;t load that file</AlertDialogTitle>
             <AlertDialogDescription className="body mb-sm">
-              It isn&apos;t a theme exported from Customize. Choose the theme-overrides.css you downloaded from here.
+              It isn&apos;t a theme exported from Customize. Choose the custom-theme.css you downloaded from here.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

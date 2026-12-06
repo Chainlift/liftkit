@@ -141,7 +141,7 @@ function buildInputsComment(state: ThemeState): string {
 export function exportThemeCSS(state: ThemeState): string {
   const resolved = resolveTheme(state);
 
-  let css = `/* LiftKit theme overrides, made with LiftKit Customize.\n`;
+  let css = `/* LiftKit custom theme, made with LiftKit Customize.\n`;
   css += `   Import this file once, in your app's root file, in place of "liftkit/styles.css": it loads that stylesheet\n`;
   css += `   first, then replaces the values below. To edit it later, open Customize and use Load theme CSS. */\n`;
   css += `@import "liftkit/styles.css";\n`;
@@ -176,7 +176,7 @@ function downloadFile(filename: string, text: string, type: string): void {
  * Trigger a file download of the theme as one CSS file.
  */
 export function downloadThemeCSS(state: ThemeState): void {
-  downloadFile("theme-overrides.css", exportThemeCSS(state), "text/css");
+  downloadFile("custom-theme.css", exportThemeCSS(state), "text/css");
 }
 
 /** Copy the theme CSS (what the download would contain) to the clipboard. Resolves false if the browser refuses. */

@@ -26,14 +26,14 @@ This creates a `liftkit/` folder (inside `src/` if you have one) with:
 - `components/`: where components are copied to
 - `lib/` and `types/`: small helpers and the global types the components use
 - `index.ts`: exports everything you add, so you can import from one place
-- `theme-overrides.css`: your theme (it starts out as the default)
+- `custom-theme.css`: your theme (it starts out as the default)
 - `config.json`: what you have installed, so updates know what changed
 
-It also makes sure your `tsconfig.json` includes the types, and offers to import `theme-overrides.css` in your app's root file (it recognizes Next.js and Vite). If it can't tell, it prints the line for you to add:
+It also makes sure your `tsconfig.json` includes the types, and offers to import `custom-theme.css` in your app's root file (it recognizes Next.js and Vite). If it can't tell, it prints the line for you to add:
 
 ```tsx
 // app/layout.tsx (Next.js) or your entry file
-import "../liftkit/theme-overrides.css";
+import "../liftkit/custom-theme.css";
 ```
 
 Import it once. It loads LiftKit's base stylesheet first, then your theme.
@@ -60,7 +60,7 @@ export default function Page() {
 
 ## Make it yours
 
-[Customize](/customize) designs a theme with live controls. Export it and save the file over `liftkit/theme-overrides.css`. To edit the theme later, load that file back into Customize. See [Getting started](/docs/getting-started#apply-a-theme-from-customize).
+[Customize](/customize) designs a theme with live controls. Export it and save the file over `liftkit/custom-theme.css`. To edit the theme later, load that file back into Customize. See [Getting started](/docs/getting-started#apply-a-theme-from-customize).
 
 ## Keep it up to date
 

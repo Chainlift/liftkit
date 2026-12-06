@@ -69,7 +69,7 @@ function importLine(rootFile, themeFile) {
 }
 
 async function addThemeImport(ctx) {
-  const themeFile = join(ctx.dir, "theme-overrides.css");
+  const themeFile = join(ctx.dir, "custom-theme.css");
   const rootFile = findRootFile(ctx.projectRoot);
   if (!rootFile) {
     log.info(`\nImport the theme once, in your app's root file:\n\n  import "<path to>/${relative(ctx.projectRoot, themeFile).replaceAll("\\", "/")}";\n`);
@@ -77,7 +77,7 @@ async function addThemeImport(ctx) {
   }
   const line = importLine(rootFile, themeFile);
   const code = readText(rootFile);
-  if (code.includes("theme-overrides.css")) {
+  if (code.includes("custom-theme.css")) {
     log.step(`${relative(ctx.projectRoot, rootFile)} already imports the theme`);
     return;
   }
@@ -131,7 +131,7 @@ export async function init(flags, cwd) {
   log.info(`${ctx.dry ? "Would set up" : "Setting up"} LiftKit in ${rel}/`);
 
   for (const file of [...registry.lib, ...registry.types]) installFile(ctx, file);
-  if (!existsSync(join(dir, "theme-overrides.css")) && !ctx.dry) writeText(join(dir, "theme-overrides.css"), STARTER_THEME);
+  if (!existsSync(join(dir, "custom-theme.css")) && !ctx.dry) writeText(join(dir, "custom-theme.css"), STARTER_THEME);
   if (!existsSync(join(dir, "index.ts")) && !ctx.dry) writeText(join(dir, "index.ts"), BARREL_HEADER);
   saveConfig(ctx);
 

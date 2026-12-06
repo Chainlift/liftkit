@@ -33,7 +33,7 @@ npx liftkit init
 npx liftkit add button select
 ```
 
-`init` creates a `liftkit/` folder (in `src/` if you have one) and imports `liftkit/theme-overrides.css` in your root file. That file loads LiftKit's base styles (tokens, normalize, utility classes) and then your theme. `add` copies each component and the ones it needs, and installs the packages they use.
+`init` creates a `liftkit/` folder (in `src/` if you have one) and imports `liftkit/custom-theme.css` in your root file. That file loads LiftKit's base styles (tokens, normalize, utility classes) and then your theme. `add` copies each component and the ones it needs, and installs the packages they use.
 
 ```tsx
 import { Button } from "@/liftkit"; // or the relative path to your liftkit/ folder
@@ -47,7 +47,7 @@ export default function Page() {
 
 ## Apply a theme from Customize
 
-Export a theme from Customize (the download button in its panel header) to get `theme-overrides.css`, and save it over `liftkit/theme-overrides.css`. The file imports `liftkit/styles.css` first and then re-declares the values Customize controls on `:root`, so the theme wins and upgrading `liftkit` never touches it. To change it later, load the file back into Customize with the upload button, adjust it and download it again. The full walkthrough is in the docs' Getting Started page.
+Export a theme from Customize (the download button in its panel header) to get `custom-theme.css`, and save it over `liftkit/custom-theme.css`. The file imports `liftkit/styles.css` first and then re-declares the values Customize controls on `:root`, so the theme wins and upgrading `liftkit` never touches it. To change it later, load the file back into Customize with the upload button, adjust it and download it again. The full walkthrough is in the docs' Getting Started page.
 
 ## Next.js
 
