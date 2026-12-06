@@ -8,11 +8,7 @@ import { FontClassSpecimens } from "@/components/mdx/font-class-specimens";
 import { OpticalCorrection, SizeLadder, SpacingFollowsText } from "@/components/mdx/layout-visuals";
 import { ContactShadowCompare, ShadowOpacity, ShadowScale } from "@/components/mdx/elevation-visuals";
 
-function getTableHeaderClass() {
-
-
-
-}
+function getTableHeaderClass() {}
 
 /** Links to other sites open in a new tab. Internal links, #anchors and mailto: are left alone. */
 function MdxLink(props: React.ComponentProps<"a">) {
@@ -45,7 +41,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     // .mdx-list scopes docsPage.css's inline code and link styles to Markdown lists, so it doesn't reach lists in demos
     ul: (props) => <ul className="mdx-list" {...props} />,
     ol: (props) => <ol className="mdx-list" {...props} />,
-    li: (props) => <li className="body" {...props}/>,
+    li: (props) => <li className="body" {...props} />,
+    blockquote: (props) => <blockquote className="p-md bg-surfacevariant color-onsurfacevariant border-none rounded-sm" {...props} />,
     ...components,
   };
 }

@@ -31,9 +31,6 @@
     border-radius: var(--lk-base-3xs);
   }
 
-
-
-
   /* Headings (the table of contents scrolls to them) stop below the sticky header, not under it */
   main :is(h1, h2, h3, h4) {
     scroll-margin-top: calc(var(--site-header-height, 0px) + var(--lk-base-md));
@@ -62,9 +59,12 @@
   }
 
   blockquote {
-    margin: 0px 0px var(--lk-base-xl) 0px;
-    border-left: 4px solid var(--lk-warning);
+    margin: 0px 0px 0px 0px;
     padding-left: var(--lk-base-md);
+
+    p:last-child {
+      margin-bottom: 0px;
+    }
   }
 
   p > a,
