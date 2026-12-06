@@ -29,6 +29,12 @@ mkdirSync(resolve(root, "dist"), { recursive: true });
 writeFileSync(resolve(root, "dist/styles.css"), out);
 console.log(`dist/styles.css  ${(out.length / 1024).toFixed(1)} kB`);
 
+// The tokens on their own, for projects that keep their own copy of liftkit-core.css (and update it with
+// `npx liftkit theme`). Same content as the tokens inside styles.css.
+const core = inline(css("liftkit-core.css"));
+writeFileSync(resolve(root, "dist/liftkit-core.css"), core);
+console.log(`dist/liftkit-core.css  ${(core.length / 1024).toFixed(1)} kB`);
+
 // Global types (LkFontClass, color/shape unions, ...) live in ambient .d.ts files.
 cpSync(resolve(root, "src/types"), resolve(root, "dist/types"), { recursive: true });
 const typeFiles = readdirSync(resolve(root, "dist/types")).filter((f) => f.endsWith(".d.ts"));

@@ -18,12 +18,6 @@ import {
   GoldenBox,
   Icon,
   IconButton,
-  Menu,
-  MenuItem,
-  MenuPopup,
-  MenuPortal,
-  MenuPositioner,
-  MenuTrigger,
   ScrollArea,
   ScrollAreaContent,
   ScrollAreaCorner,
@@ -45,7 +39,8 @@ import { PresetSelect } from "./preset-select";
 import { SchemeVariantSelect } from "./scheme-variant-select";
 import { useTheme } from "./theme-context";
 import type { ResetSection, ThemeSeedColors } from "./types";
-import { downloadThemeCSS, downloadThemeFiles, downloadThemeJSON } from "./theme-export";
+import { downloadThemeCSS } from "./theme-export";
+import { parseThemeCSS } from "./theme-import";
 
 // Structural widths are fixed (rem), not length tokens: length tokens grow with the Scale Factor's powers, so the
 // panel would collapse or balloon while you drag the very sliders it contains. Fonts, spacing, and corners still
@@ -124,8 +119,11 @@ const FONT_SLOT_DESCRIPTIONS: Record<number, string> = {
   3: 'Typeface used in "-mono" font class variants.',
 };
 
-/** The Customizer's control panel, shown as a fixed sidebar on the /customizer page. */
-export function ThemePanel() {
+/**
+ * The Customizer's control panel. On wide screens it's a fixed-width sidebar on the /customizer page; below the header
+ * breakpoint it's shown in a full-screen dialog (customizer-panel-button.tsx), where `fullWidth` lets it fill the dialog.
+ */
+export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
   const { state, dispatch } = useTheme();
   // The open subscreen, or null for the main screen
   const [screen, setScreen] = useState<Screen | null>(null);
@@ -139,6 +137,9 @@ export function ThemePanel() {
     viewportRef.current?.scrollTo({ top: 0 });
   }, [screen?.id, seedRole?.key, fontClass?.key]);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  // Set when the file chosen in "Load theme CSS" isn't a theme exported from the Customizer
+  const [loadFailed, setLoadFailed] = useState(false);
+  const loadInputRef = useRef<HTMLInputElement>(null);
   // What the Reset button at the bottom of a subscreen resets: the innermost screen that's open
   /** One typeface item: its name, what it's for, a reset button and the font picker. */
   const typefaceItem = ({ value: slot, label }: (typeof FONT_SLOTS)[number]) => (
@@ -215,7 +216,7 @@ export function ThemePanel() {
     <aside
       // lk-panel-pinned (see PanelScaleStyle) keeps the scale factor from resizing the panel as you drag its slider
       className="lk-panel-pinned flex-v flex-none h-full overflow-hidden bg-surfacecontainerlowest shadow-2xs rounded-sm "
-      style={PANEL_WIDTH}
+      style={fullWidth ? { width: "100%" } : PANEL_WIDTH}
     >
       <PanelHeader
         title={fontClass ? fontClass.label : seedRole ? seedRole.label : screen ? screen.title : "Customizer"}
@@ -249,19 +250,46 @@ export function ThemePanel() {
              showTooltip tooltipContent="Reset theme"
           />
         )}
-        <Menu>
-          <MenuTrigger
-            render={<IconButton iconName="download" fontClass="heading" aria-label="Export theme" showTooltip tooltipContent="Export" title="Export" />}
-          />
-          <MenuPortal>
-            <MenuPositioner align="end" sideOffset={8}>
-              <MenuPopup>
-                <MenuItem onClick={() => downloadThemeCSS(state)}>Customized liftkit-core.css</MenuItem>
-                <MenuItem onClick={() => downloadThemeJSON(state)}>Download JSON</MenuItem>
-              </MenuPopup>
-            </MenuPositioner>
-          </MenuPortal>
-        </Menu>
+        <IconButton
+          iconName="upload"
+          fontClass="heading"
+          aria-label="Load theme CSS"
+          title="Load theme CSS"
+          showTooltip
+          tooltipContent="Load theme CSS"
+          onClick={() => loadInputRef.current?.click()}
+        />
+        {/* Hidden: the button above opens it. Cleared after each pick so the same file can be loaded again. */}
+        <input
+          ref={loadInputRef}
+          type="file"
+          accept=".css,text/css"
+          hidden
+          onChange={async (event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (!file) return;
+            const loaded = parseThemeCSS(await file.text());
+            if (!loaded) {
+              setLoadFailed(true);
+              return;
+            }
+            // LOAD takes a whole state: the file's inputs over the defaults, so the panel doesn't keep stale values
+            dispatch({ type: "LOAD", state: { ...DEFAULT_THEME_STATE, ...loaded } });
+            setScreen(null);
+            setSeedRole(null);
+            setFontClass(null);
+          }}
+        />
+        <IconButton
+          iconName="download"
+          fontClass="heading"
+          aria-label="Download theme CSS"
+          title="Download theme CSS"
+          showTooltip
+          tooltipContent="Download theme-overrides.css"
+          onClick={() => downloadThemeCSS(state)}
+        />
       </PanelHeader>
 
       <ScrollArea className="lk-panel-screen w-full max-w-full fill-container overflow-hidden">
@@ -600,6 +628,22 @@ export function ThemePanel() {
               >
                 Reset
               </AlertDialogAction>
+            </div>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={loadFailed} onOpenChange={setLoadFailed}>
+        <AlertDialogContent render={<Card scaleFactor="title3" opticalCorrection="top" />}>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="title3-bold mb-2xs">Couldn&apos;t load that file</AlertDialogTitle>
+            <AlertDialogDescription className="body mb-sm">
+              It isn&apos;t a theme exported from the Customizer. Choose the theme-overrides.css you downloaded from here.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <div className="flex items-center justify-end gap-sm">
+              <AlertDialogClose>OK</AlertDialogClose>
             </div>
           </AlertDialogFooter>
         </AlertDialogContent>

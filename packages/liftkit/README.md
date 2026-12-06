@@ -42,13 +42,16 @@ import "liftkit/styles.css";
 
 ## Apply a Customizer theme
 
-If your project keeps its own copy of `liftkit-core.css`, you can write a theme from the Customizer into it. Export the theme there (the Export button downloads `liftkit-theme.json`), then run:
+Export a theme from the Customizer (the download button in its panel header) to get `theme-overrides.css`. Save it in
+your project and import it once in your root file, in place of the stylesheet:
 
-```sh
-npx liftkit theme liftkit-theme.json --core path/to/liftkit-core.css
+```tsx
+import "./theme-overrides.css"; // replaces: import "liftkit/styles.css";
 ```
 
-It swaps only the values the Customizer controls (the scale factor, the light and dark palettes, the fonts and the font class weights and sizes) and leaves the rest of your file alone. A property your file doesn't have is added to the first `:root` block, with a warning. The previous file is saved as `liftkit-core.css.bak`. Add `--dry-run` to see the changes without writing anything. Without `--core`, it uses the one `liftkit-core.css` under the current folder.
+The file imports `liftkit/styles.css` first and then re-declares the values the Customizer controls on `:root`, so the
+theme wins and upgrading `liftkit` never touches it. To change it later, load the file back into the Customizer with the
+upload button, adjust it and download it again. The full walkthrough is in the docs' Getting Started page.
 
 ## Use a component
 

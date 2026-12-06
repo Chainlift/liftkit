@@ -79,39 +79,17 @@ function buildFontRules(
   ].join("\n");
 }
 
-/**
- * Generate a complete CSS file with both light and dark schemes.
- */
-export function exportThemeCSS(state: ThemeState): string {
-  const resolved = resolveTheme(state);
-
-  let css = `/* LiftKit Theme — Generated ${new Date().toISOString()} */\n`;
-  css += `/* Seeds: primary=${state.seedColors.primary}, secondary=${state.seedColors.secondary}, tertiary=${state.seedColors.tertiary} */\n\n`;
-
-  css += buildFontsImport(state.fontFamilies);
-
-  const fontRules = buildFontRules(
-    state.fontFamilies,
-    state.fontAssignments,
-    state.fontClassOverrides,
-    state.fontSizeSteps,
-    "  ",
-  );
-  css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}\n${fontRules}\n}\n\n`;
-  css += `@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}\n  }\n}\n`;
-
-  return css;
-}
+/** Marks the comment at the end of an exported file that holds the panel's inputs (read back by theme-import.ts). */
+export const INPUTS_MARKER = "liftkit-theme:inputs";
 
 /**
- * Every input the theme panel holds, as a JSON file. The field names match ThemePreset (presets.ts), so an export can
- * become a preset by pasting it in and adding an id and a name. `basedOnPreset` is the preset the theme started from
- * (it may have been modified since), or null.
+ * The panel's inputs as embedded in an exported CSS file, so the file can be loaded back into the Customizer. The field
+ * names match ThemePreset (presets.ts), so the block can become a preset by adding an id and a name. `basedOnPreset` is
+ * the preset the theme started from (it may have been modified since), or null.
  */
-export interface ThemeExportJSON {
+export interface ThemeCSSInputs {
   format: "liftkit-theme";
-  version: 2;
-  exportedAt: string;
+  version: 1;
   basedOnPreset: string | null;
   colorMode: ColorMode;
   schemeVariant: SchemeVariant;
@@ -127,63 +105,12 @@ export interface ThemeExportJSON {
   fontAssignments: FontAssignments;
   fontClassOverrides: FontClassOverrides;
   fontSizeSteps: FontSizeSteps;
-  /** Every CSS property the theme sets, computed, for `npx liftkit theme` to write into a liftkit-core.css. */
-  tokens: ThemeExportTokens;
 }
 
-/**
- * The theme as plain CSS custom properties (names with their `--lk-` prefix), so the command line tool needs no color
- * engine: it only swaps values in the user's liftkit-core.css.
- */
-export interface ThemeExportTokens {
-  /** Set in :root: the scale, the font slots and class mappings, and the font class weights and sizes. */
-  root: Record<string, string>;
-  /** The light palette, as --lk-light-* properties. */
-  light: Record<string, string>;
-  /** The dark palette, as --lk-dark-* properties. */
-  dark: Record<string, string>;
-  /** The Google Fonts @import line for the chosen families, or null when there are none. */
-  fontsImport: string | null;
-}
-
-/** The `--name: value;` declarations in some CSS, as a map. */
-function declarations(css: string): Record<string, string> {
-  const found: Record<string, string> = {};
-  for (const match of css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) found[match[1]] = match[2].trim();
-  return found;
-}
-
-function buildExportTokens(state: ThemeState): ThemeExportTokens {
-  const resolved = resolveTheme(state);
-  // liftkit-core.css derives these two from onsurface (a translucent version of it), so it has no palette value for them
-  const derived = new Set(["onsurfacelow", "onsurfacelowest"]);
-  const prefixed = (scheme: "light" | "dark") =>
-    Object.fromEntries(
-      Object.entries(resolved[scheme])
-        .filter(([name]) => !derived.has(name))
-        .map(([name, hex]) => [`--lk-${scheme}-${name}`, hex]),
-    );
-  const fontRules = buildFontRules(
-    state.fontFamilies,
-    state.fontAssignments,
-    state.fontClassOverrides,
-    state.fontSizeSteps,
-    "  ",
-  );
-  return {
-    root: declarations(`${buildScaleRules(state)}\n${fontRules}`),
-    light: prefixed("light"),
-    dark: prefixed("dark"),
-    fontsImport: buildFontsImport(state.fontFamilies).trim() || null,
-  };
-}
-
-/** The panel's inputs as JSON text. */
-export function exportThemeJSON(state: ThemeState): string {
-  const data: ThemeExportJSON = {
+function buildInputsComment(state: ThemeState): string {
+  const inputs: ThemeCSSInputs = {
     format: "liftkit-theme",
-    version: 2,
-    exportedAt: new Date().toISOString(),
+    version: 1,
     basedOnPreset: state.activePresetId,
     colorMode: state.colorMode,
     schemeVariant: state.schemeVariant,
@@ -199,9 +126,40 @@ export function exportThemeJSON(state: ThemeState): string {
     fontAssignments: state.fontAssignments,
     fontClassOverrides: state.fontClassOverrides,
     fontSizeSteps: state.fontSizeSteps,
-    tokens: buildExportTokens(state),
   };
-  return JSON.stringify(data, null, 2) + "\n";
+  // A "*/" in the JSON would end the comment early; "*\/" is the same string in JSON
+  const json = JSON.stringify(inputs, null, 2).replace(/\*\//g, "*\\/");
+  return `/* ${INPUTS_MARKER}\n${json}\n*/\n`;
+}
+
+/**
+ * The theme as one CSS file, meant to be saved in the user's project and imported once in their root file, in place of
+ * `liftkit/styles.css`. It imports that stylesheet first, then re-declares the values the Customizer controls on
+ * :root (and in the dark scheme), so the later declarations win. The panel's inputs are embedded at the end so the file
+ * can be loaded back into the Customizer. No timestamp, so exporting the same theme twice gives the same file.
+ */
+export function exportThemeCSS(state: ThemeState): string {
+  const resolved = resolveTheme(state);
+
+  let css = `/* LiftKit theme overrides, made with the LiftKit Customizer.\n`;
+  css += `   Import this file once, in your app's root file, in place of "liftkit/styles.css": it loads that stylesheet\n`;
+  css += `   first, then replaces the values below. To edit it later, open the Customizer and use Load theme CSS. */\n`;
+  css += `@import "liftkit/styles.css";\n`;
+  // A Google Fonts @import (when there are families) must come before any rule; it ends with a blank line
+  css += buildFontsImport(state.fontFamilies) || "\n";
+
+  const fontRules = buildFontRules(
+    state.fontFamilies,
+    state.fontAssignments,
+    state.fontClassOverrides,
+    state.fontSizeSteps,
+    "  ",
+  );
+  css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}\n${fontRules}\n}\n\n`;
+  css += `@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}\n  }\n}\n\n`;
+  css += buildInputsComment(state);
+
+  return css;
 }
 
 function downloadFile(filename: string, text: string, type: string): void {
@@ -215,37 +173,8 @@ function downloadFile(filename: string, text: string, type: string): void {
 }
 
 /**
- * Trigger a file download of the generated CSS.
+ * Trigger a file download of the theme as one CSS file.
  */
 export function downloadThemeCSS(state: ThemeState): void {
-  downloadFile("liftkit-theme.css", exportThemeCSS(state), "text/css");
-}
-
-/**
- * Trigger a file download of the panel's inputs as JSON.
- */
-export function downloadThemeJSON(state: ThemeState): void {
-  downloadFile(
-    "liftkit-theme.json",
-    exportThemeJSON(state),
-    "application/json",
-  );
-}
-
-/**
- * The panel's Export: the CSS and the JSON, as two downloads. The second waits a moment, because some browsers drop
- * a download that starts in the same instant as another. (Chrome asks once whether the site may download multiple
- * files.)
- */
-export function downloadThemeFiles(state: ThemeState): void {
-  downloadThemeCSS(state);
-  setTimeout(() => downloadThemeJSON(state), 150);
-}
-
-/**
- * Copy the generated CSS to the clipboard.
- */
-export async function copyThemeCSS(state: ThemeState): Promise<void> {
-  const css = exportThemeCSS(state);
-  await navigator.clipboard.writeText(css);
+  downloadFile("theme-overrides.css", exportThemeCSS(state), "text/css");
 }

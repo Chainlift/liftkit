@@ -16,7 +16,7 @@ import {
 } from "./defaults";
 import { THEME_STORAGE_KEY } from "./theme-boot";
 
-interface PersistedTheme {
+export interface PersistedTheme {
   version: 1;
   masterSeed: string;
   seedColors: ThemeState["seedColors"];
@@ -98,29 +98,34 @@ function loadFontAssignments(saved: unknown): FontAssignments {
   return out;
 }
 
+/** Turns saved or imported inputs into a theme state, filling anything missing from the defaults and dropping bad values. */
+export function parsePersistedTheme(parsed: PersistedTheme): Partial<ThemeState> {
+  return {
+    masterSeed: parsed.masterSeed ?? DEFAULT_THEME_STATE.masterSeed,
+    seedColors: { ...DEFAULT_THEME_STATE.seedColors, ...parsed.seedColors },
+    toneOverrides: loadToneOverrides(parsed.toneOverrides),
+    sameTones: parsed.sameTones === true,
+    colorMode: parsed.colorMode ?? "system",
+    schemeVariant: parsed.schemeVariant ?? "tonalSpot",
+    scaleFactor: parsed.scaleFactor ?? DEFAULT_THEME_STATE.scaleFactor,
+    baseFontSize: parsed.baseFontSize === "1vw" ? "1vw" : "1rem",
+    minFontSizePx: parsed.minFontSizePx ?? DEFAULT_THEME_STATE.minFontSizePx,
+    maxFontSizePx: parsed.maxFontSizePx ?? DEFAULT_THEME_STATE.maxFontSizePx,
+    fontFamilies: loadFontFamilies(parsed.fontFamilies),
+    fontAssignments: loadFontAssignments(parsed.fontAssignments),
+    fontClassOverrides: sanitizeFontClassOverrides(parsed.fontClassOverrides),
+    fontSizeSteps: sanitizeFontSizeSteps(parsed.fontSizeSteps),
+    activePresetId: parsed.activePresetId ?? null,
+  };
+}
+
 export function loadTheme(): Partial<ThemeState> | null {
   try {
     const raw = localStorage.getItem(THEME_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as PersistedTheme;
     if (parsed.version !== 1) return null;
-    return {
-      masterSeed: parsed.masterSeed ?? DEFAULT_THEME_STATE.masterSeed,
-      seedColors: { ...DEFAULT_THEME_STATE.seedColors, ...parsed.seedColors },
-      toneOverrides: loadToneOverrides(parsed.toneOverrides),
-      sameTones: parsed.sameTones === true,
-      colorMode: parsed.colorMode ?? "system",
-      schemeVariant: parsed.schemeVariant ?? "tonalSpot",
-      scaleFactor: parsed.scaleFactor ?? DEFAULT_THEME_STATE.scaleFactor,
-      baseFontSize: parsed.baseFontSize === "1vw" ? "1vw" : "1rem",
-      minFontSizePx: parsed.minFontSizePx ?? DEFAULT_THEME_STATE.minFontSizePx,
-      maxFontSizePx: parsed.maxFontSizePx ?? DEFAULT_THEME_STATE.maxFontSizePx,
-      fontFamilies: loadFontFamilies(parsed.fontFamilies),
-      fontAssignments: loadFontAssignments(parsed.fontAssignments),
-      fontClassOverrides: sanitizeFontClassOverrides(parsed.fontClassOverrides),
-      fontSizeSteps: sanitizeFontSizeSteps(parsed.fontSizeSteps),
-      activePresetId: parsed.activePresetId ?? null,
-    };
+    return parsePersistedTheme(parsed);
   } catch {
     return null;
   }

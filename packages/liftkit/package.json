@@ -20,6 +20,7 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./liftkit-core.css": "./src/css/liftkit-core.css",
     "./css/*": "./src/css/*"
   },
   "scripts": {
@@ -45,12 +46,9 @@
     "tsdown": "^0.23.7",
     "typescript": "^7.0.2"
   },
-  "bin": {
-    "liftkit": "./bin/liftkit.mjs"
-  },
   "files": [
     "dist",
-    "bin"
+    "AGENTS.md"
   ],
   "publishConfig": {
     "exports": {
@@ -59,6 +57,7 @@
         "import": "./dist/index.js"
       },
       "./styles.css": "./dist/styles.css",
+      "./liftkit-core.css": "./dist/liftkit-core.css",
       "./*": {
         "types": "./dist/components/*/*.d.ts",
         "import": "./dist/components/*/*.js"

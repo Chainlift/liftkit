@@ -215,6 +215,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     state.fontFamilies,
     state.fontAssignments,
     state.activePresetId,
+    state.fontClassOverrides,
+    state.fontSizeSteps,
+    state.sameTones,
     pristine,
   ]);
 

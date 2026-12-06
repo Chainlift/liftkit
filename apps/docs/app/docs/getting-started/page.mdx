@@ -56,6 +56,43 @@ export default function Page() {
 }
 ```
 
+## Apply a Customizer theme
+
+The [Customizer](/customizer) lets you pick colors, fonts and scale, and see the result live. To use a theme in your own project, export it as one CSS file and import that file.
+
+### 1. Export the theme
+
+In the Customizer, click the download button in the panel header. It downloads `theme-overrides.css`.
+
+### 2. Save it in your project
+
+Put it anywhere in your source, for example next to your root file as `src/theme-overrides.css`.
+
+### 3. Import it in place of the stylesheet
+
+The file begins with `@import "liftkit/styles.css";`, so importing it loads LiftKit's stylesheet first and then the theme. Replace the stylesheet import in your root file with the theme file:
+
+```tsx
+// app/layout.tsx (Next.js) or your entry file
+import "./theme-overrides.css"; // replaces: import "liftkit/styles.css";
+```
+
+Import it once. The order matters, and the file takes care of it: LiftKit's default tokens and the theme's values are declared on `:root` with the same specificity, so the one that comes later wins, and the theme's come last.
+
+### What's in the file
+
+`theme-overrides.css` only holds the values the Customizer controls: the scale factor, the light and dark color palettes, the three font families and which font class uses which, the base font size, and any font class sizes, weights, line heights and letter spacing you changed. It is not a complete stylesheet. The size ladder, the steps, shadows, normalize and the utility classes still come from `liftkit/styles.css`, and anything derived from the scale factor follows your value.
+
+Because the file lives in your project and only overrides values, upgrading `liftkit` doesn't touch it. A token added in a later release keeps LiftKit's default until you export again.
+
+If your theme uses Google Fonts, the file also has the matching `@import url(...)` line, placed before any rules, which is where CSS requires it.
+
+### Edit the theme later
+
+The panel's inputs (your seed colors, scheme variant, tone overrides, font choices and the rest) are saved in a comment at the end of the file. To change the theme later, open the Customizer, click the upload button in the panel header and choose your `theme-overrides.css`. The panel loads your inputs, you adjust them, and you download the file again. Loading replaces whatever the panel currently holds.
+
+Avoid editing the generated values by hand, since the next export replaces the file. Put your own tokens and classes in a separate CSS file that you import after it.
+
 ## Key Differences from Other Design Systems
 
 
