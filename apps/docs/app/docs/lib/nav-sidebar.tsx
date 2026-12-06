@@ -56,7 +56,7 @@ export function NavSidebar({
                     aria-current={pathname === item.href ? "page" : undefined}
                   >
                     <div
-                      className={`px-sm py-2xs relative color-onsurfacelow border-l border-color-outlinevariant overflow-hidden rounded-r-circle ${pathname === item.href ? " bg-surfacecontainerhigh border-color-onsurface" : ""}`}
+                      className={`${inMenu ? "px-md py-xs" : "px-sm py-2xs"} relative color-onsurfacelow border-l border-color-outlinevariant overflow-hidden rounded-r-circle ${pathname === item.href ? " bg-surfacecontainerhigh border-color-onsurface" : ""}`}
                     >
                       <span className={inMenu ? "body" : "subheading"}>
                         {item.title}
