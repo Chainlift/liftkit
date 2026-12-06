@@ -26,7 +26,7 @@
   "scripts": {
     "build": "tsdown && node scripts/postbuild.mjs",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "node scripts/check-publisher.mjs && npm run build"
   },
   "peerDependencies": {
     "react": "^19",
