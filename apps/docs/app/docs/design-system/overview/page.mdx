@@ -19,7 +19,7 @@ Under the hood, LiftKit's system starts with a single global scale factor.
   --lk-scalefactor: 1.618;
 }
 ```
-The default value is $s = \varphi \approx 1.618$, the golden ratio. I chose this value because it looks the best to me, and it's what I originally designed it with. But you can set it to whatever you like: any value is safe. Every size is a power of $s$, so any scale factor gives decimals like $\sqrt{s}\approx 1.272$ or $\sqrt[8]{s}\approx 1.062$ (nothing in LiftKit depends on $\varphi$), and a smaller value just makes the steps between sizes flatter.
+The default value is $x = \varphi \approx 1.618$, the golden ratio. I chose this value because it looks the best to me, and it's what I originally designed it with. But you can set it to whatever you like: any value is safe. Every size is a power of $x$, so any scale factor gives decimals like $\sqrt{x}\approx 1.272$ or $\sqrt[8]{x}\approx 1.062$ (nothing in LiftKit depends on $\varphi$), and a smaller value just makes the steps between sizes flatter.
 
 ### The tokens in liftkit-core.css
 
@@ -27,7 +27,7 @@ Everything LiftKit does is defined in one file, `liftkit-core.css`, and each lay
 
 #### 1. Steps
 
-The scale factor $s$ is turned into a handful of "steps": the whole step $s$, the half step $\sqrt{s}$, the quarter step $\sqrt[4]{s}$ and the eighth step $\sqrt[8]{s}$. Each also has a `-dec` version, which is the step minus one: $\sqrt{s} - 1$, for example.
+The scale factor $x$ is turned into a handful of "steps": the whole step $x$, the half step $\sqrt{x}$, the quarter step $\sqrt[4]{x}$ and the eighth step $\sqrt[8]{x}$. Each also has a `-dec` version, which is the step minus one: $\sqrt{x} - 1$, for example.
 
 ```css
 :root {
@@ -41,7 +41,7 @@ The scale factor $s$ is turned into a handful of "steps": the whole step $s$, th
 
 #### 2. Size tokens
 
-Powers of the scale factor become a ladder of sizes from `5xs` to `5xl`: each size is $s^{n}\,\mathrm{em}$, so `md` ($n = 0$) is `1em`, `lg` ($n = 1$) is $s\,\mathrm{em}$ and `sm` ($n = -1$) is $s^{-1}\,\mathrm{em}$. They're all in `em`, so they're relative to the font size of whatever element uses them. That's what makes a component scale with its text.
+Powers of the scale factor become a ladder of sizes from `5xs` to `5xl`: each size is $x^{n}\,\mathrm{em}$, so `md` ($n = 0$) is `1em`, `lg` ($n = 1$) is $x\,\mathrm{em}$ and `sm` ($n = -1$) is $x^{-1}\,\mathrm{em}$. They're all in `em`, so they're relative to the font size of whatever element uses them. That's what makes a component scale with its text.
 
 ```css
 :root {
@@ -55,7 +55,7 @@ One ladder covers everything: gaps, padding, margins, widths and border radii al
 
 #### 3. Typography
 
-Font sizes, line heights and optical offsets for each font class (`display1` down to `capline`) are built from the same steps. `--lk-title2-font-size`, for example, is $s \times 1\,\mathrm{em}$ (one whole step above body text), and `--lk-body-line-height` is $s$.
+Font sizes, line heights and optical offsets for each font class (`display1` down to `capline`) are built from the same steps. `--lk-title2-font-size`, for example, is $x \times 1\,\mathrm{em}$ (one whole step above body text), and `--lk-body-line-height` is $x$.
 
 Changing `--lk-scalefactor` at the top therefore changes everything underneath it.
 

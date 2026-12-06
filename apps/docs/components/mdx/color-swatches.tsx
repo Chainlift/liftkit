@@ -33,7 +33,7 @@ export function ColorSwatches({ colors }: { colors: LkColor[] }) {
               backgroundSize: "1rem 1rem",
             }}
           />
-          <div className="caption" style={{ overflowWrap: "anywhere" }}>
+          <div className="label mb-2xs" style={{ overflowWrap: "anywhere" }}>
             {name}
           </div>
           {colorProp.has(name) && <div className="caption color-onsurfacelow">color prop</div>}
