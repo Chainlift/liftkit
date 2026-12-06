@@ -16,6 +16,7 @@ export function RandomThemeButton() {
       showTooltip
       tooltipContent="Random theme"
       iconName="dices"
+      aria-label="Random theme"
       iconSizeModifier="halfstep"
       onClick={() => {
         const others = PRESETS.filter((preset) => preset.id !== state.activePresetId);

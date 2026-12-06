@@ -30,7 +30,7 @@ This guide assumes LiftKit is [installed](/docs/install) in one of the following
 LiftKit components are named imports from the package, with curly braces around each component name:
 
 ```tsx
-import { Button, Card, Form, Input } from "liftkit";
+import { Button, Card, Field, FieldLabel, Form, Input } from "liftkit";
 ```
 
 Every LiftKit component is imported this way. Headings and paragraphs are plain HTML elements and need no import.
@@ -50,10 +50,10 @@ The card has built-in padding, so even with no children it renders as a visible 
 Next, add the content:
 
 - A heading and a paragraph, which are plain HTML `<h2>` and `<p>` elements
-- A `Form` containing an `Input`
+- A `Form` containing a `Field`, which pairs a `FieldLabel` with the `Input` so screen readers can tell what to enter
 - A flex row at the bottom holding two buttons
 
-`Form`, `Input`, and `Button` are LiftKit components. The button row is a plain `<div>` with utility classes, because LiftKit has no flex component. `flex` turns it into a flex container, `justify-end` pushes the buttons to the right, and `gap-sm` puts space between them.
+`Form`, `Field`, `FieldLabel`, `Input`, and `Button` are LiftKit components. The button row is a plain `<div>` with utility classes, because LiftKit has no flex component. `flex` turns it into a flex container, `justify-end` pushes the buttons to the right, and `gap-sm` puts space between them.
 
 <CodePreview file="build-a-card/steps/step-3.tsx">
   <Step3 />

@@ -100,8 +100,9 @@ function SelectList({ className, ...props }: SelectPrimitive.List.Props) {
 }
 
 function SelectItem({ className, ...props }: SelectPrimitive.Item.Props) {
-  const fontClass = useContext(SelectFontClassContext);
-  return <SelectPrimitive.Item data-slot="select-item" className={cn(fontClass, className)} {...props} />;
+  // No font class here: the popup already has it, and a font class shrinks relative to the parent's size, so applying
+  // it again on each item would shrink the items a second time.
+  return <SelectPrimitive.Item data-slot="select-item" className={cn(className)} {...props} />;
 }
 
 function SelectItemIndicator({ className, ...props }: SelectPrimitive.ItemIndicator.Props) {
