@@ -197,18 +197,16 @@
   padding: var(--opticCorrectedPadding);
 }
 
-@media (prefers-color-scheme: dark) {
-  :where([data-lk-component="card"]) {
-    /* Special material handling */
+:where([data-lk-component="card"]) {
+  /* Special material handling */
 
-    /* Global material component behaviors are handled in universal/lib/css/material.css. But here, we're adding case-specific rules. */
-    &[data-lk-card-material="glass"] {
-      /* Modifies direct child text elements of the children slot (that way nested components like buttons
+  /* Global material component behaviors are handled in universal/lib/css/material.css. But here, we're adding case-specific rules. */
+  &[data-lk-card-material="glass"] {
+    /* Modifies direct child text elements of the children slot (that way nested components like buttons
        don't inherit color blending props */
-      [data-lk-slot="children"] {
-        mix-blend-mode: plus-lighter;
-        color: var(--lk-onsurface);
-      }
+    [data-lk-slot="children"] {
+      mix-blend-mode: var(--lk-glass-blend-mode);
+      color: var(--lk-glass-text-color);
     }
   }
 }

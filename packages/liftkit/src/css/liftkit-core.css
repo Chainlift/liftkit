@@ -441,15 +441,8 @@
   --lk-shadow-sm-opacity: calc(var(--lk-shadow-md-opacity) / var(--lk-wholestep));
   --lk-shadow-xs-opacity: calc(var(--lk-shadow-sm-opacity) / var(--lk-wholestep));
 
-  /* In dark mode, opacity is higher at the top level and cascades down */
-  @media screen and (prefers-color-scheme: dark) {
-    --lk-shadow-2xl-opacity: 80%;
-    --lk-shadow-xl-opacity: calc(var(--lk-shadow-2xl-opacity) / var(--lk-wholestep));
-    --lk-shadow-lg-opacity: calc(var(--lk-shadow-xl-opacity) / var(--lk-wholestep));
-    --lk-shadow-md-opacity: calc(var(--lk-shadow-lg-opacity) / var(--lk-wholestep));
-    --lk-shadow-sm-opacity: calc(var(--lk-shadow-md-opacity) / var(--lk-wholestep));
-    --lk-shadow-xs-opacity: calc(var(--lk-shadow-sm-opacity) / var(--lk-wholestep));
-  }
+  /* In dark mode, opacity is higher at the top level (80%) and cascades down. Only --lk-shadow-2xl-opacity is
+     overridden, in the dark block at the end of this file; the rest follow from it. */
 
   --lk-shadow-color-2xl: color-mix(in srgb, var(--lk-shadow) var(--lk-shadow-2xl-opacity), transparent);
   --lk-shadow-color-xl: color-mix(in srgb, var(--lk-shadow) var(--lk-shadow-xl-opacity), transparent);
@@ -473,14 +466,18 @@
   --lk-shadow-yoffset-sm: var(--lk-base-xs);
   --lk-shadow-yoffset-xs: var(--lk-base-2xs);
 
-  /* Calculate blur strength. Blur equals y offset * wholestep */
+  /* Calculate blur strength. Blur equals y offset * blur multiplier. In dark mode, shadow blur is weaker in order to
+     reduce banding (the multiplier is 1; see the dark block at the end of this file). TODO: find better solution,
+     banding still happening at 2xl */
 
-  --lk-shadow-blur-2xl: calc(var(--lk-shadow-yoffset-2xl) * var(--lk-wholestep));
-  --lk-shadow-blur-xl: calc(var(--lk-shadow-yoffset-xl) * var(--lk-wholestep));
-  --lk-shadow-blur-lg: calc(var(--lk-shadow-yoffset-lg) * var(--lk-wholestep));
-  --lk-shadow-blur-md: calc(var(--lk-shadow-yoffset-md) * var(--lk-wholestep));
-  --lk-shadow-blur-sm: calc(var(--lk-shadow-yoffset-sm) * var(--lk-wholestep));
-  --lk-shadow-blur-xs: calc(var(--lk-shadow-yoffset-xs) * var(--lk-wholestep));
+  --lk-shadow-blur-multiplier: var(--lk-wholestep);
+
+  --lk-shadow-blur-2xl: calc(var(--lk-shadow-yoffset-2xl) * var(--lk-shadow-blur-multiplier));
+  --lk-shadow-blur-xl: calc(var(--lk-shadow-yoffset-xl) * var(--lk-shadow-blur-multiplier));
+  --lk-shadow-blur-lg: calc(var(--lk-shadow-yoffset-lg) * var(--lk-shadow-blur-multiplier));
+  --lk-shadow-blur-md: calc(var(--lk-shadow-yoffset-md) * var(--lk-shadow-blur-multiplier));
+  --lk-shadow-blur-sm: calc(var(--lk-shadow-yoffset-sm) * var(--lk-shadow-blur-multiplier));
+  --lk-shadow-blur-xs: calc(var(--lk-shadow-yoffset-xs) * var(--lk-shadow-blur-multiplier));
 
   /* 2xs is an exception to all of these calculation rules, because it only has a contact shadow. */
 
@@ -498,16 +495,38 @@
   --lk-shadow-2xl:
     var(--lk-contact-shadow), 0 var(--lk-shadow-yoffset-2xl) var(--lk-shadow-blur-2xl) 0 var(--lk-shadow-color-2xl);
 
-  /* In dark mode, shadow blur is weaker in order to reduce banding. TODO: find better solution, banding still happening at 2xl */
+  /* Scheme-dependent component tokens. Components never check the color scheme themselves: whatever differs between
+     light and dark is a token here, with its dark value in the dark block at the end of this file. That way forcing a
+     scheme only means setting the tokens, and no media query has to be fought. */
 
-  @media screen and (prefers-color-scheme: dark) {
-    --lk-shadow-blur-2xl: calc(var(--lk-shadow-yoffset-2xl));
-    --lk-shadow-blur-xl: calc(var(--lk-shadow-yoffset-xl));
-    --lk-shadow-blur-lg: calc(var(--lk-shadow-yoffset-lg));
-    --lk-shadow-blur-md: calc(var(--lk-shadow-yoffset-md));
-    --lk-shadow-blur-sm: calc(var(--lk-shadow-yoffset-sm));
-    --lk-shadow-blur-xs: calc(var(--lk-shadow-yoffset-xs));
-  }
+  /* Popups (popover, menu, select, combobox, autocomplete, context menu, preview card). In light, the outline sits
+     outside the popup alongside a shadow. In dark, the outline sits inside and there is no shadow. */
+  --lk-popup-outline-offset: 0px;
+  --lk-popup-shadow: var(--lk-shadow-md);
+
+  /* A popup's arrow draws its outline twice, once outside the popup's edge and once inside. Light uses the outer
+     stroke, dark the inner one. */
+  --lk-popup-arrow-outer-stroke: var(--lk-outlinevariant);
+  --lk-popup-arrow-inner-stroke: none;
+
+  /* Tooltips always have a shadow; only dark mode adds an outline. */
+  --lk-tooltip-outline: none;
+
+  /* Opacity of the black scrim behind dialogs and alert dialogs. */
+  --lk-dialog-scrim-opacity: 0.2;
+
+  /* Inset shadow for recessed controls such as a switch track, and the same shadow when the control is checked. */
+  --lk-inset-shadow: var(--lk-outline) 0 1.5px 2px inset;
+  --lk-inset-shadow-checked: var(--lk-inset-shadow);
+
+  /* Frosted glass cards blend their content with the backdrop in dark mode. */
+  --lk-glass-blend-mode: normal;
+  --lk-glass-text-color: currentcolor;
+
+  /* Text on the shadow and scrim colors, which are black in both schemes. inverseonsurface is light only in the light
+     scheme; in the dark scheme, onsurface is. */
+  --lk-onshadow: var(--lk-inverseonsurface);
+  --lk-onscrim: var(--lk-inverseonsurface);
 
   /* 
       --lk-shadow-2xl: 
@@ -594,6 +613,24 @@
     --lk-outline: var(--lk-dark-outline);
     --lk-error: var(--lk-dark-error);
     --lk-primary: var(--lk-dark-primary);
+
+    /* Shadows: a higher opacity at the top, and weaker blur to reduce banding */
+    --lk-shadow-2xl-opacity: 80%;
+    --lk-shadow-blur-multiplier: 1;
+
+    /* Scheme-dependent component tokens (see the light values above) */
+    --lk-popup-outline-offset: -1px;
+    --lk-popup-shadow: none;
+    --lk-popup-arrow-outer-stroke: none;
+    --lk-popup-arrow-inner-stroke: var(--lk-outlinevariant);
+    --lk-tooltip-outline: 1px solid var(--lk-outlinevariant);
+    --lk-dialog-scrim-opacity: 0.7;
+    --lk-inset-shadow: rgb(0 0 0 / 75%) 0 1.5px 2px inset;
+    --lk-inset-shadow-checked: none;
+    --lk-glass-blend-mode: plus-lighter;
+    --lk-glass-text-color: var(--lk-onsurface);
+    --lk-onshadow: var(--lk-onsurface);
+    --lk-onscrim: var(--lk-onsurface);
   }
 }
 

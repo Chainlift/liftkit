@@ -108,14 +108,9 @@
     min-width: calc(var(--anchor-width) + 1rem);
   }
 
-  @media (prefers-color-scheme: light) {
-    outline: 1px solid var(--lk-outlinevariant);
-    box-shadow: var(--lk-shadow-md);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    outline: 1px solid var(--lk-outlinevariant);
-  }
+  outline: 1px solid var(--lk-outlinevariant);
+  outline-offset: var(--lk-popup-outline-offset);
+  box-shadow: var(--lk-popup-shadow);
 }
 
 :where([data-slot="select-list"]) {

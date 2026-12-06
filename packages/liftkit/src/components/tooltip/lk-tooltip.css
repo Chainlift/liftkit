@@ -58,10 +58,8 @@
 
   box-shadow: var(--lk-shadow-md);
 
-  @media (prefers-color-scheme: dark) {
-    outline: 1px solid var(--lk-outlinevariant);
-    outline-offset: -1px;
-  }
+  outline: var(--lk-tooltip-outline);
+  outline-offset: -1px;
 }
 
 :where([data-slot="tooltip-arrow"]) {

@@ -33,19 +33,11 @@
     background-color: var(--lk-successcontainer);
   }
 
-  @media (prefers-color-scheme: light) {
-    box-shadow: var(--lk-outline) 0 1.5px 2px inset;
-    outline-color: var(--lk-outline);
-  }
+  outline-color: var(--lk-outline);
+  box-shadow: var(--lk-inset-shadow);
 
-  @media (prefers-color-scheme: dark) {
-    box-shadow: rgb(0 0 0 / 75%) 0 1.5px 2px inset;
-    outline-color: var(--lk-outline);
-    background-image: linear-gradient(to right, var(--lk-successcontainer) 35%, var(--lk-outlinevariant) 65%);
-
-    &[data-checked] {
-      box-shadow: none;
-    }
+  &[data-checked] {
+    box-shadow: var(--lk-inset-shadow-checked);
   }
 
   &:focus-visible {

@@ -132,24 +132,12 @@ if there are any.
 
 .bg-shadow {
   background-color: var(--lk-shadow);
-  color: var(--lk-inverseonsurface);
-
-  /* The background is black in both schemes, so the text must be light in both. inverseonsurface is light only in the
-     light scheme; in the dark scheme, onsurface is. */
-  @media (prefers-color-scheme: dark) {
-    color: var(--lk-onsurface);
-  }
+  color: var(--lk-onshadow);
 }
 
 .bg-scrim {
   background-color: var(--lk-scrim);
-  color: var(--lk-inverseonsurface);
-
-  /* The background is black in both schemes, so the text must be light in both. inverseonsurface is light only in the
-     light scheme; in the dark scheme, onsurface is. */
-  @media (prefers-color-scheme: dark) {
-    color: var(--lk-onsurface);
-  }
+  color: var(--lk-onscrim);
 }
 
 .bg-inversesurface {
