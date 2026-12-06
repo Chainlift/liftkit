@@ -208,7 +208,7 @@
 
   @media (hover: hover) {
     &:hover {
-      background-color: var(--lk-surfacedim);
+      background-color: var(--lk-surfacecontainerlow);
     }
   }
 
@@ -217,6 +217,7 @@
     color: var(--lk-secondary);
     font-weight: var(--lk-body-bold-font-weight);
     background-color: var(--lk-secondarycontainer);
+    color: var(--lk-onsecondarycontainer);
   }
 
   &:focus-visible {
