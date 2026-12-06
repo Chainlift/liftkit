@@ -115,7 +115,7 @@ Under the hood, LiftKit's system starts with a single global scale factor.
   --lk-scalefactor: 1.618;
 }
 ```
-The default value is 1.618, phi, also known as the golden ratio. I chose this value because it looks the best to me, and it's what I originally designed it with. But you can set it to whatever you like. 1.25 gives you easier computed values to work with.
+The default value is 1.618, phi, also known as the golden ratio. I chose this value because it looks the best to me, and it's what I originally designed it with. But you can set it to whatever you like: any value is safe. Every size is a power of it, so any scale factor gives decimals like 1.272 or 1.062 (nothing in LiftKit depends on phi), and a smaller value just makes the steps between sizes flatter.
 
 ### The tokens in liftkit-core.css
 
