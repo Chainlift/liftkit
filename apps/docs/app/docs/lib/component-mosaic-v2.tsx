@@ -174,6 +174,7 @@ import {
   ToolbarSeparator,
 } from "liftkit";
 import "./component-mosaic-v2.css";
+import { RichCodeBlock } from "@/app/docs/lib/rich-code-block";
 
 type IconName = React.ComponentProps<typeof Icon>["name"];
 
@@ -1384,6 +1385,27 @@ function SafetyCard() {
   );
 }
 
+const STATUS_FEED_SAMPLE = `// Post a ride's status to the park's live feed
+await fetch("/api/rides/thunder-loop/status", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    status: "open",
+    waitMinutes: 45,
+    updatedBy: "control-room",
+  }),
+});`;
+
+function StatusFeedCard() {
+  return (
+    <MosaicCard title="Status feed" description="Post a ride's status from your own tools.">
+      <div style={{ height: "17rem" }} className="rounded-md overflow-hidden border border-color-outlinevariant">
+        <RichCodeBlock codeForClientHighlighting={STATUS_FEED_SAMPLE} preHighlightedCode={STATUS_FEED_SAMPLE.replace(/&/g, "&amp;").replace(/</g, "&lt;")} lang="tsx" />
+      </div>
+    </MosaicCard>
+  );
+}
+
 /**
  * A showcase of LiftKit components arranged as an amusement park operations dashboard: live ride status, crowding,
  * weather, staffing, maintenance, and guest requests. Cards flow into balanced columns that collapse as the space
@@ -1409,6 +1431,7 @@ export function ComponentMosaicV2() {
         <PlanVisitCard />
         <MapLegendCard />
         <ControlRoomCard />
+        <StatusFeedCard />
         <AnnouncementsCard />
         <SafetyCard />
       </div>
