@@ -1,0 +1,35 @@
+export const metadata = {
+  title: "Color",
+  description: "LiftKit's color roles, how to use them, and how light and dark mode work.",
+};
+
+# Color
+
+LiftKit has a large set of semantic color tokens, modeled on Material 3. Every role is a CSS variable (`--lk-primary`), a background class (`bg-primary`), a text class (`color-primary`) and a border class (`border-color-primary`). See all 61 on the [Color tokens](/docs/reference/colors) reference page, with swatches that follow the current theme.
+
+## Roles
+
+Most roles come in pairs: a color and an `on` color for what's drawn on top of it (`primary` and `onprimary`, `primarycontainer` and `onprimarycontainer`). The roles with a pair are the ones the `color` prop of Button, Badge and Card accepts.
+
+- **primary, secondary, tertiary**: your brand colors. The container versions are softer.
+- **error, success, warning, info**: status colors, with the same pair and container structure as the brand colors.
+- **surface** and the `surfacecontainer` steps: backgrounds, from lowest to highest. Text on them uses `onsurface`.
+- **`onsurfacelow` and `onsurfacelowest`**: text at reduced emphasis.
+- **outline and outlinevariant**: borders and dividers.
+- **inverse tokens** (`inversesurface`, `inverseonsurface`, `inverseprimary`): the tones of the opposite color mode, for things that stand out from the page, like a toast.
+- **fixed roles** (`primaryfixed`, `secondaryfixed`, `tertiaryfixed` and their `on` colors): tones that stay the same in light and dark mode.
+- **scrim and shadow**: the dim layer behind a modal, and shadow color.
+
+The fixed roles and the less common roles (`outline`, `scrim`, `shadow`, `inverseprimary`) are supported for public use.
+
+## Defaults and the Customizer
+
+The default colors are monochrome. They come from black, and there's no blue in the palette. The [Customizer](/customizer) derives every role from seed colors you choose, using a Material-style method, and exports the result. The presets in the Customizer exist only on this site, on purpose: they aren't part of the npm package.
+
+## Light and dark mode
+
+The tokens switch with the system setting (`prefers-color-scheme`). LiftKit has no built-in way to force one mode over the other: to force light or dark, write that in your own global CSS.
+
+## Contrast
+
+Contrast isn't a design goal of LiftKit. `onsurfacelow` and `onsurfacelowest` are `onsurface` at 72% and 62% opacity, and they may not meet WCAG AA on every surface, including the dark ones. Faded text is hard to read for some people, including people with low vision, so check the colors you ship.

@@ -1,0 +1,39 @@
+export const metadata = {
+  title: "Layout",
+  description: "LiftKit's size ladder, optical corrections, GoldenBox, borders and utility classes.",
+};
+
+# Layout
+
+## Two spacing systems
+
+Spacing works two ways, and they're meant to be mixed:
+
+1. **The size steps** (`--lk-base-5xs` up to `--lk-base-5xl`) behave like a normal, fixed-unit scale. They're ems, so they scale with the font size of the element that uses them.
+2. **Utility classes on text** (`mb-sm`, `p-md`) resolve against that element's own font size. Medium (`1em`) is the default unit, and every other step is a factor or multiple of it.
+
+Which step to use for which job depends on context.
+
+### Tiny steps and unitless tokens
+
+`4xs` and `5xs` are the next steps down the same ladder, with no special calculation: the scale factor to the -5 and -6 powers. They're always tiny, usually about 1 to 2px. The "2px and 1px at 16px" comment in the code is a hint, not a rule.
+
+There are unitless versions of some steps (`sm`, `xs`, `2xs`, `lg`, `xl`, `2xl`). Use them only for custom `calc()` work: division and multiplication need unitless numbers. LiftKit uses them internally too, because other tokens reference them.
+
+## Optical corrections and GoldenBox
+
+A line height adds empty space above and below text, so a title at the top of a card looks lower than its padding suggests. An **optical correction** reduces the padding on a chosen side by the difference between the font class's line height and its cap height, assuming a `font-size-adjust` ratio of 0.545 (the default).
+
+[GoldenBox](/docs/components/goldenbox) applies this. It's a `div` with padding and border radius derived from the computed line height, in pixels, of the font class you give it, instead of from `1rem`. Its `opticalCorrection` prop (`top`, `bottom`, `left`, `right`, `x`, `y`, `all` or `none`) chooses which sides get corrected. It's what makes optical corrections work on [Card](/docs/components/card).
+
+## Borders
+
+Borders are fixed at 1px (`--lk-border-width`). They follow neither the font size nor the scale factor. Borders were originally tied into the token system, but multiple border widths are rare in modern design systems, and deriving a width just above or below 1px added nothing.
+
+## Page width
+
+LiftKit has no page-width or container token. To constrain the page or a content column, write your own CSS (or use the [Container](/docs/components/container) component).
+
+## Utility classes
+
+Component styles use `:where()`, so they have no specificity and any utility class wins without `!important`. To add your own utility classes, put them in your own CSS file and import it after LiftKit's, so it takes precedence. That's the current approach and may change. The existing classes are listed on the Utilities pages.
