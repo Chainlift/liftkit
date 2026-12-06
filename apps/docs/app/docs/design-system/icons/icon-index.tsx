@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import * as lucide from "lucide-react";
-import { Button, Input } from "liftkit";
+import { Button, Input, StateLayer } from "liftkit";
 
 const PAGE = 240;
 
@@ -14,7 +14,7 @@ const exportName = (name: string) =>
     .join("");
 
 /**
- * A searchable grid of every Lucide icon. Clicking one copies its name. The drawings are lucide-react's static
+ * A searchable grid of every Lucide icon. Clicking one copies its name and briefly shows "Copied!" in place of the label. The drawings are lucide-react's static
  * components rather than LiftKit's Icon, which loads each icon on demand and would fetch thousands of files here.
  */
 export function IconIndex({ names }: { names: string[] }) {
@@ -48,7 +48,6 @@ export function IconIndex({ names }: { names: string[] }) {
       />
       <p className="caption color-onsurfacelow mb-md" aria-live="polite">
         {matches.length} {matches.length === 1 ? "icon" : "icons"}
-        {copied && <> · Copied <code>{copied}</code></>}
       </p>
       <div
         className="mb-md"
@@ -62,13 +61,14 @@ export function IconIndex({ names }: { names: string[] }) {
               type="button"
               onClick={() => copy(name)}
               title={`Copy "${name}"`}
-              className="flex-v items-center gap-xs p-sm rounded-md bg-surfacecontainerlow cursor-pointer border border-color-outlinevariant"
+              className="flex-v items-center gap-xs p-sm rounded-xs bg-surfacecontainerlow cursor-pointer border border-color-outlinevariant relative overflow-hidden"
               style={{ color: "inherit", font: "inherit" }}
             >
               {Glyph && <Glyph size={24} />}
-              <span className="caption" style={{ overflowWrap: "anywhere", textAlign: "center", textTransform: "none" }}>
-                {name}
+              <span className="caption" aria-live="polite" style={{ overflowWrap: "anywhere", textAlign: "center", textTransform: "none" }}>
+                {copied === name ? "Copied!" : name}
               </span>
+              <StateLayer/>
             </button>
           );
         })}
