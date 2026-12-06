@@ -25,6 +25,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "LiftKit",
   description: "The UI framework for perfectionists. Components built on Base UI with golden-ratio scaling, optical correction, and Material-based color.",
+  // Two favicons, picked by the system color scheme. (No app/favicon.ico: it would add a third icon with no media query.)
+  icons: {
+    icon: [
+      { url: "/favicon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function RootLayout({

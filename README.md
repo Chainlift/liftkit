@@ -1,31 +1,45 @@
-<!-- markdownlint-disable -->
-<div align="center">
-  <a href="https://github.com/chainlift/liftkit">
-    <img src="https://cdn.prod.website-files.com/657f62adb6ceeafe578853be/68748d8bdb8b734290a3db92_h-lockup-transparent.svg" width="240px" alt="LiftKit">
-  </a>
-  <p><strong>The UI Framework for Perfectionists</strong></p>
-</div>
-<!-- markdownlint-restore -->
+# LiftKit
+
+LiftKit is a UI kit for React devs who want to be different. It gives you the only design system crafted specifically for people who crave total creative freedom but still need some guardrails to keep them safe. With its powerful visual custom kit builder, detailed docs, and intuitive utility classes for hooking into the system, LiftKit gets you to the fun part of building without the hard work. The perfect solution for indie devs and personal projects.
+
+- [Docs](https://liftkitui.com/docs)
+- [Customizer](https://liftkitui.com/customizer): customize your LiftKit theme
 
 > [!WARNING]
-> **LiftKit v2 is in alpha** and available on npm: [`npm i liftkit`](https://www.npmjs.com/package/liftkit). The v1 code is preserved at the [`v1-legacy`](https://github.com/Chainlift/liftkit/tree/v1-legacy) tag.
+> **LiftKit v2 is in alpha**, so the API may change. The v1 code is preserved at the [`v1-legacy`](https://github.com/Chainlift/liftkit/tree/v1-legacy) tag.
 
-## What is LiftKit?
+## Install
 
-LiftKit is a design system and React component library. At its core is a system of formulas for scaling, spacing, and color that enforces design best practices automatically: golden-ratio proportions, optical correction, and smooth Material-based color ramps.
+Verified to work with Next and vanilla React 19+.
 
-v2 components wrap [Base UI](https://base-ui.com) primitives, so accessibility, keyboard navigation, and focus management are handled for you.
+1. Install LiftKit's core engine:
 
-## Repository layout
+```bash
+npm i liftkit
+```
 
-| Path | What it is |
-| --- | --- |
-| [`packages/liftkit`](packages/liftkit) | The component library (`liftkit`) |
-| [`apps/docs`](apps/docs) | The documentation site |
+2. Then, add the components you need:
+
+```bash
+npx liftkit add all     # add all components
+npx liftkit add button  # add just a button. swap in any other component name
+```
+
+## Learn
+
+Visit [liftkitui.com/docs](https://liftkitui.com/docs) for guides, tutorials, component docs, and other references.
+
+## Customize
+
+Your entire LiftKit theme lives in a single CSS file. Generate your own at [liftkitui.com/customizer](https://liftkitui.com/customizer), or upload your existing theme file to tweak it on the site. No account required.
+
+## Report bugs
+
+Just [raise an issue](https://github.com/Chainlift/liftkit/issues) here on the repository.
 
 ## Development
 
-Requires Node 22+ and [pnpm](https://pnpm.io) 10.
+This repo is a pnpm workspace: [`packages/liftkit`](packages/liftkit) is the package and [`apps/docs`](apps/docs) is the docs site. Requires Node 22+ and [pnpm](https://pnpm.io) 10.
 
 ```bash
 pnpm install
