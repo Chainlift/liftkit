@@ -1,11 +1,12 @@
 "use client";
 
+import type { Highlighter } from "shiki/bundle/web";
 import { lkShikiTheme } from "./shiki-theme.mjs";
 import { useEffect, useState } from "react";
 
 declare global {
   // eslint-disable-next-line no-var
-  var __shikiClientHighlighter: Promise<any> | undefined;
+  var __shikiClientHighlighter: Promise<Highlighter> | undefined;
 }
 
 function getHighlighter() {

@@ -99,6 +99,8 @@ import TooltipDemo from "./tooltip/demo";
 export type ComponentDoc = {
   meta: ComponentDocMeta;
   /** The live demo. Its source file (demo.tsx) is also the code sample. */
+  // Each demo takes its own component's props, so there is no one props type to name here.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   Demo: ComponentType<any>;
 };
 

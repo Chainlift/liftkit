@@ -1,5 +1,8 @@
 "use client";
 
+/* Knob values are heterogeneous (boolean, string, number) and each control narrows its own, so they stay `any`. */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { useState } from "react";
 import type { Control } from "@/app/docs/lib/component-doc";
 import { GoldenBox } from "liftkit";

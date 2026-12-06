@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import { Input } from "liftkit";
 import "./tone-input.css";
 
@@ -33,7 +33,11 @@ export function ToneInput({
   const [draft, setDraft] = useState(String(value));
 
   // Follow the tone when it changes from outside (a reset, a preset).
-  useEffect(() => setDraft(String(value)), [value]);
+  const [seenValue, setSeenValue] = useState(value);
+  if (seenValue !== value) {
+    setSeenValue(value);
+    setDraft(String(value));
+  }
 
   function parse(text: string): number | null {
     if (!/^\d{1,3}$/.test(text.trim())) return null;

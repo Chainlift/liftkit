@@ -66,7 +66,7 @@ export function RichCodeBlock({
         <ScrollAreaViewport>
           <ScrollAreaContent>
             {clientHtml ? (
-              <div ref={preRef as any} dangerouslySetInnerHTML={{ __html: clientHtml }} />
+              <div ref={preRef as unknown as React.Ref<HTMLDivElement>} dangerouslySetInnerHTML={{ __html: clientHtml }} />
 
             ) : (
               <pre ref={preRef}>

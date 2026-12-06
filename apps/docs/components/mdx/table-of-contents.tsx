@@ -29,8 +29,11 @@ export function TableOfContents() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // The headings only exist in the DOM after the new page renders.
+    /* eslint-disable react-hooks/set-state-in-effect */
     setItems(getHeadings());
     setActiveId("");
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [pathname]);
 
   // useEffect(() => {

@@ -63,6 +63,8 @@ export function useSlogan(): string | null {
   useEffect(() => {
     if (SLOGANS.length === 0) return;
     if (routeSlogan?.pathname !== pathname) routeSlogan = { pathname, slogan: pickSlogan(SLOGANS) };
+    // Picked on the client only, so the server and first client render match.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSlogan(routeSlogan.slogan);
   }, [pathname]);
 

@@ -187,6 +187,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
+    // localStorage can only be read on the client, after hydration, so the server and first client render match.
+    /* eslint-disable react-hooks/set-state-in-effect */
     const persisted = loadTheme();
     if (persisted) {
       dispatch({ type: "LOAD", state: persisted as ThemeState });
@@ -195,6 +197,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setPristine(true);
     }
     setLoaded(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   // Debounced save on state change

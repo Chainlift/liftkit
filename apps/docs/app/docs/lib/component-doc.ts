@@ -33,6 +33,7 @@ export type Control =
  */
 export type SubComponentEntry = {
   /** The actual React component (for potential future use) */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   Component?: React.ComponentType<any>;
   /** Description of what this sub-component does */
   description?: string;

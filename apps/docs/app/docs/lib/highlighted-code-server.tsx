@@ -1,9 +1,9 @@
-import { createHighlighter } from "shiki";
+import { createHighlighter, type Highlighter } from "shiki";
 import { lkShikiTheme } from "./shiki-theme.mjs";
 
 declare global {
   // eslint-disable-next-line no-var
-  var __shikiServerHighlighter: Promise<any> | undefined;
+  var __shikiServerHighlighter: Promise<Highlighter> | undefined;
 }
 
 function getHighlighter() {
