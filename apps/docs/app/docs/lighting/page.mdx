@@ -17,7 +17,15 @@ The shadow opacity comes from the scale factor: in light mode the largest shadow
 
 ## The contact shadow
 
-Every shadow includes `--lk-contact-shadow`, a 1px hairline around the element, so every shadowed element gets it. There's no option to turn it off; doing so currently means editing the shadow utility CSS.
+Every shadow includes `--lk-contact-shadow`, a 1px hairline around the element, so every shadowed element gets it. It's a token, and each shadow token is built from it, so to turn it off everywhere, override the token in your own CSS (loaded after LiftKit's):
+
+```css
+:root {
+  --lk-contact-shadow: 0 0 0 0 transparent;
+}
+```
+
+The soft shadows stay; `shadow-2xs`, which is only the contact shadow, becomes invisible.
 
 ## Dark mode
 
