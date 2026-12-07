@@ -97,7 +97,7 @@ export default function Customize() {
             defaultValue="components"
             className="flex-v w-full h-full bg-surfacecontainerlowest rounded-sm border border-color-outlinevariant"
           >
-            <TabsList className="border-b border-color-outlinevariant ">
+            <TabsList className="overflow-auto border-b border-color-outlinevariant ">
               <TabsTab value="components">Sample layout</TabsTab>
               <TabsTab value="all-components">List view</TabsTab>
               <TabsTab value="font-classes">Font Classes</TabsTab>
