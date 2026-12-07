@@ -6,3 +6,52 @@
     display: none;
   }
 }
+
+/* Font Classes tab: the name column is a fixed rem track so the previews line up whatever the font class. */
+div.customize-font-row {
+  grid-template-columns: 9rem minmax(0, 1fr);
+}
+
+/* Tokens tab: the box has no width of its own, so the wide sheet inside doesn't stretch the tab; min-width: 100% fills
+   the space the tab gives it, and the sheet scrolls sideways inside. */
+div.customize-tokens-scroll {
+  width: 0;
+  min-width: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lk-outline) transparent;
+}
+
+/* Narrow screens: on the Font Classes tab the name stacks above its preview, and the preview wraps instead of cutting
+   off with an ellipsis. On the Colors tab a row is the name above its swatches, and the 19 swatches wrap onto more
+   lines instead of running off the right edge. */
+@media (max-width: 640px) {
+  div.customize-font-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--lk-base-xs);
+  }
+
+  div.customize-font-row p {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  div.customize-color-row {
+    flex-direction: column;
+    gap: var(--lk-base-xs);
+  }
+
+  div.customize-color-row > div:first-child {
+    width: auto;
+    height: auto;
+  }
+
+  div.customize-color-swatches {
+    flex-wrap: wrap;
+  }
+
+  div.customize-color-swatches > div {
+    flex: 1 0 var(--lk-base-lg);
+  }
+}

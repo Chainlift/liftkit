@@ -1,0 +1,19 @@
+/* Name and demo columns, 34:66 (all-components.tsx). fr units split the space left after the gap, so the demo column
+   never spills past the row. On narrow screens the name stacks above its demo. The element in the selector beats the
+   utility classes (display, padding) that the row also carries. */
+div.all-components-row {
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+}
+
+@media (max-width: 640px) {
+  div.all-components-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-block: var(--lk-base-lg);
+  }
+
+  /* A demo that is wider than the screen (the toolbar, the navigation menu) scrolls inside its row */
+  div.all-components-row > div:last-child {
+    overflow-x: auto;
+  }
+}

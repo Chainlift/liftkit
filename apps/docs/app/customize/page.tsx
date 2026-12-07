@@ -55,15 +55,10 @@ function FontClassList({ suffix }: { suffix: "" | "-bold" | "-mono" }) {
               : undefined
           }
         >
-          {/* A grid, so every row's name cell is the same width. The fixed rem track keeps the
-                previews lined up whatever the font class; minmax(0, 1fr) lets .nowrap cut long text
-                with an ellipsis instead of widening the column. */}
-          <div
-            className="display-grid items-center gap-xl"
-            style={{
-              gridTemplateColumns: "9rem minmax(0, 1fr)",
-            }}
-          >
+          {/* A grid, so every row's name cell is the same width (customize.css: a fixed rem track keeps the
+                previews lined up whatever the font class; minmax(0, 1fr) lets .nowrap cut long text with an
+                ellipsis instead of widening the column). On narrow screens the name stacks above the preview. */}
+          <div className="customize-font-row display-grid items-center gap-xl">
             <span className="label">{fontClassName(fontClass)}</span>
             <p className={`${fontClass}${suffix} nowrap`}>
               Lorem ipsum dolor sit amet
@@ -97,7 +92,7 @@ export default function Customize() {
             defaultValue="components"
             className="flex-v w-full h-full bg-surfacecontainerlowest rounded-sm border border-color-outlinevariant"
           >
-            <TabsList className="border-b border-color-outlinevariant ">
+            <TabsList className="overflow-auto border-b border-color-outlinevariant ">
               <TabsTab value="components">Sample layout</TabsTab>
               <TabsTab value="all-components">List view</TabsTab>
               <TabsTab value="font-classes">Font Classes</TabsTab>
@@ -112,7 +107,7 @@ export default function Customize() {
                   style={{ minHeight: "100%" }}
                 >
                   <TabsPanel value="components" className="flex-grow">
-                    <Section padding="xl" className="w-full self-stretch ">
+                    <Section padding="lg" className="w-full self-stretch ">
                       <ComponentMosaicV2 />
                     </Section>
                   </TabsPanel>
@@ -154,7 +149,10 @@ export default function Customize() {
                   </TabsPanel>
                   <TabsPanel value="tokens" className="flex-grow">
                     <Section padding="xl" className="w-full self-stretch ">
-                      <SystemSheet />
+                      {/* The lines are drawn at their real widths, so the sheet scrolls sideways inside this box (customize.css) instead of widening the whole tab */}
+                      <div className="customize-tokens-scroll">
+                        <SystemSheet />
+                      </div>
                     </Section>
                   </TabsPanel>
                 </ScrollAreaContent>

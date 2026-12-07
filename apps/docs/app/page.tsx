@@ -27,7 +27,7 @@ export default function Home() {
           </div>
         </Container>
       </Section>
-      <Section padding="2xl">
+      <Section padding="lg">
         <ComponentMosaicV2 />
       </Section>
     </div>

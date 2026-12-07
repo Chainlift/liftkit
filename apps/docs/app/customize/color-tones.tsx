@@ -50,11 +50,11 @@ export function ColorTones() {
   return (
     <div className="flex-v gap-lg w-full">
       {rows.map(({ key, label, swatches }) => (
-        <div key={key} className="flex-h gap-md w-full">
+        <div key={key} className="customize-color-row flex-h gap-md w-full">
           <div className="w-3xl h-xl flex items-center">
             <p className="label color-onsurfacevariant">{label}</p>
           </div>
-          <div className="flex-h gap-xs fill-container">
+          <div className="customize-color-swatches flex-h gap-xs fill-container">
             {swatches.map(({ tone, hex }) => (
               <div
                 key={tone}

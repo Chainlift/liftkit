@@ -77,6 +77,18 @@ export function SiteHeader({
     };
   }, []);
 
+  // The home link's contents: the logo with the version badge, and the slogan under them. The wide header wraps it in a
+  // navigation link and the mobile menu in a link that closes the sheet.
+  const homeLinkContent = (
+    <>
+      <div className="flex items-center gap-sm">
+        <LiftKitLogo className="h-md" />{" "}
+        <Badge fontClass="caption" color="surfacecontainerhighest" startIcon="rocket" label="v2.0.0-alpha.1" />
+      </div>
+      <NavbarSlogan />
+    </>
+  );
+
   return (
     // A grid (logo, page links, actions): the page links are centered, and the actions sit at the right edge
     <div ref={headerRef} className="site-header">
@@ -92,11 +104,7 @@ export function SiteHeader({
                 className="flex flex-col  gap-xs color-onsurface items-start"
                 render={<NextLink href="/" />}
               >
-                <div className="flex items-center gap-sm">
-                  <LiftKitLogo className="h-md" />{" "}
-                  <Badge fontClass="caption" color="surfacecontainerhighest" startIcon="rocket" label="v2.0.0-alpha.1" />
-                </div>
-                <NavbarSlogan />
+                {homeLinkContent}
               </NavigationMenuLink>
             </NavigationMenuItem>
 
@@ -139,6 +147,7 @@ export function SiteHeader({
           pages={PAGES.map(({ label, href }) => ({ label, href }))}
           search={children}
           docsNav={nav}
+          homeLink={homeLinkContent}
           // On /customize the sidebar panel is hidden at this width, so its dialog opens from here
           extraActions={pathname.startsWith("/customize") ? <CustomizePanelButton /> : undefined}
         />
