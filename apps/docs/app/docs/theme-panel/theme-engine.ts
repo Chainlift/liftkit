@@ -125,11 +125,13 @@ function resolveScheme(
  */
 export function resolveTheme(state: ThemeState): ResolvedTheme {
   const palettes = getPalettes(state.seedColors);
+  const light = resolveScheme(palettes, state.toneOverrides.light, "light");
+  const dark = resolveScheme(palettes, state.toneOverrides.dark, "dark");
 
-  return {
-    light: resolveScheme(palettes, state.toneOverrides.light, "light"),
-    dark: resolveScheme(palettes, state.toneOverrides.dark, "dark"),
-  };
+  // A locked Color scheme gives both token sets the locked scheme's values, so the other scheme can never show.
+  if (state.colorScheme === "light") return { light, dark: light };
+  if (state.colorScheme === "dark") return { light: dark, dark };
+  return { light, dark };
 }
 
 /**

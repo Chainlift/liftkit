@@ -23,6 +23,7 @@ export interface PersistedTheme {
   toneOverrides: ThemeState["toneOverrides"];
   sameTones?: boolean;
   colorMode: ThemeState["colorMode"];
+  colorScheme?: ThemeState["colorScheme"];
   schemeVariant: ThemeState["schemeVariant"];
   scaleFactor?: number;
   baseFontSize?: ThemeState["baseFontSize"];
@@ -44,6 +45,7 @@ export function saveTheme(state: ThemeState): void {
       toneOverrides: state.toneOverrides,
       sameTones: state.sameTones,
       colorMode: state.colorMode,
+      colorScheme: state.colorScheme,
       schemeVariant: state.schemeVariant,
       scaleFactor: state.scaleFactor,
       baseFontSize: state.baseFontSize,
@@ -106,6 +108,8 @@ export function parsePersistedTheme(parsed: PersistedTheme): Partial<ThemeState>
     toneOverrides: loadToneOverrides(parsed.toneOverrides),
     sameTones: parsed.sameTones === true,
     colorMode: parsed.colorMode ?? "system",
+    colorScheme:
+      parsed.colorScheme === "light" || parsed.colorScheme === "dark" ? parsed.colorScheme : "system",
     schemeVariant: parsed.schemeVariant ?? "tonalSpot",
     scaleFactor: parsed.scaleFactor ?? DEFAULT_THEME_STATE.scaleFactor,
     baseFontSize: parsed.baseFontSize === "1vw" ? "1vw" : "1rem",
