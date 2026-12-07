@@ -43,6 +43,7 @@ import { FontClassTokenList } from "./font-class-token-list";
 import { FontSlotPicker } from "./font-slot-picker";
 import { PresetSelect } from "./preset-select";
 import { SchemeVariantSelect } from "./scheme-variant-select";
+import { ColorSchemeSelect } from "./color-scheme-select";
 import { useTheme } from "./theme-context";
 import type { ResetSection, ThemeSeedColors } from "./types";
 import { copyThemeCSS, downloadThemeCSS } from "./theme-export";
@@ -411,6 +412,9 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                         }
                       />
                       <ControlListItem
+                        goldenBoxProps={{
+                          className: "border-b border-color-outlinevariant",
+                        }}
                         title="Scheme variant"
                         description="How the key colors are derived from the master color."
                         titleMeta={
@@ -427,6 +431,23 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                         }
                       >
                         <SchemeVariantSelect />
+                      </ControlListItem>
+                      <ControlListItem
+                        title="Color scheme"
+                        titleMeta={
+                          <ResetFieldButton
+                            label="color scheme"
+                            disabled={state.colorScheme === DEFAULT_THEME_STATE.colorScheme}
+                            onReset={() =>
+                              dispatch({
+                                type: "SET_COLOR_SCHEME",
+                                scheme: DEFAULT_THEME_STATE.colorScheme,
+                              })
+                            }
+                          />
+                        }
+                      >
+                        <ColorSchemeSelect />
                       </ControlListItem>
                     </Card>
                   </div>

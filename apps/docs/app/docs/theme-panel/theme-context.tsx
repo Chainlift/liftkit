@@ -79,6 +79,8 @@ function themeReducer(state: ThemeState, action: ThemeAction): ThemeState {
     }
     case "SET_COLOR_MODE":
       return { ...state, colorMode: action.mode };
+    case "SET_COLOR_SCHEME":
+      return { ...state, colorScheme: action.scheme };
     case "SET_SCHEME_VARIANT":
       return {
         ...state,
@@ -210,6 +212,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     state.seedColors,
     state.toneOverrides,
     state.colorMode,
+    state.colorScheme,
     state.schemeVariant,
     state.scaleFactor,
     state.baseFontSize,

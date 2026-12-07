@@ -24,9 +24,10 @@ export function resetSection(
   const defaults = DEFAULT_THEME_STATE;
   switch (section.scope) {
     case "color":
-      // The light/dark mode isn't part of it
+      // The previewed light/dark mode isn't part of it, but the Color scheme setting is (it sits on the Color screen)
       return {
         ...state,
+        colorScheme: defaults.colorScheme,
         masterSeed: defaults.masterSeed,
         schemeVariant: defaults.schemeVariant,
         seedColors: defaults.seedColors,
