@@ -113,7 +113,7 @@ export function SiteMobileMenu({
                   <NextLink
                     href="/"
                     aria-label="LiftKit home"
-                    className="flex flex-col gap-xs color-onsurface items-start mb-lg"
+                    className="flex flex-col gap-xs color-onsurface items-start mb-lg border-none p-0 bg-transparent"
                   />
                 }
               >
@@ -130,7 +130,7 @@ export function SiteMobileMenu({
                 <DialogClose
                   key={href}
                   nativeButton={false}
-                  render={<NextLink href={href} className="heading-bold color-onsurface mb-sm" style={{ display: "block" }} />}
+                  render={<NextLink href={href} className="heading-bold color-onsurface mb-sm border-none p-0 bg-transparent" style={{ display: "block" }} />}
                 >
                   {label}
                 </DialogClose>
