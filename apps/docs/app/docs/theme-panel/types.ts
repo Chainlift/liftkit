@@ -13,6 +13,13 @@ export interface ThemeSeedColors {
 
 export type ColorMode = "system" | "light" | "dark";
 
+/**
+ * The Color scheme setting: which scheme the theme ships in. "system" follows the visitor's OS; "light" or "dark" locks
+ * the theme to that scheme (both token sets get the same values). Not the same as `colorMode`, which is only the mode
+ * being previewed and edited in the panel.
+ */
+export type ColorScheme = "system" | "light" | "dark";
+
 /** The two color schemes a token's tone can be set for. */
 export type Scheme = "light" | "dark";
 
@@ -89,7 +96,10 @@ export interface ThemeState {
   toneOverrides: ToneOverrides;
   /** When on, a token has one tone for both modes: editing it sets light and dark together. */
   sameTones: boolean;
+  /** The mode being previewed and edited (the navbar switch, the tone tabs). Overridden by `colorScheme` while that is locked. */
   colorMode: ColorMode;
+  /** The scheme the theme ships in. While it is "light" or "dark", the other scheme's tokens are set to match it. */
+  colorScheme: ColorScheme;
   schemeVariant: SchemeVariant;
   scaleFactor: number;
   /** The root font size: "1rem" (the browser's) or "1vw" (fluid, held between the min and max below). */
@@ -127,6 +137,7 @@ export type ThemeAction =
   | { type: "SET_SAME_TONES"; value: boolean }
   | { type: "CLEAR_TONE_OVERRIDE"; scheme: Scheme; token: string }
   | { type: "SET_COLOR_MODE"; mode: ColorMode }
+  | { type: "SET_COLOR_SCHEME"; scheme: ColorScheme }
   | { type: "SET_SCHEME_VARIANT"; variant: SchemeVariant }
   | { type: "SET_SCALE_FACTOR"; value: number }
   | { type: "SET_BASE_FONT_SIZE"; value: BaseFontSize }

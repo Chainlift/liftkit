@@ -156,7 +156,12 @@ export function TokenToneList({
         >
           <TabsList className="mb-md">
             {SCHEMES.map(({ value, label }) => (
-              <TabsTab key={value} value={value}>
+              // While Color scheme is locked, the other scheme's tab is disabled: its tones don't apply to anything
+              <TabsTab
+                key={value}
+                value={value}
+                disabled={state.colorScheme !== "system" && value !== state.colorScheme}
+              >
                 {label}
               </TabsTab>
             ))}

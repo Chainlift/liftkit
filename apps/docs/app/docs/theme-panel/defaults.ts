@@ -66,6 +66,7 @@ export const DEFAULT_THEME_STATE: ThemeState = {
   toneOverrides: { light: {}, dark: {} },
   sameTones: false,
   colorMode: "system",
+  colorScheme: "system",
   schemeVariant: "tonalSpot",
   scaleFactor: DEFAULT_SCALE_FACTOR,
   baseFontSize: "1rem",

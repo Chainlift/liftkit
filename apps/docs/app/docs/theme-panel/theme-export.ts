@@ -1,5 +1,6 @@
 import type {
   ColorMode,
+  ColorScheme,
   FontAssignments,
   FontClassOverrides,
   FontFamilies,
@@ -11,7 +12,7 @@ import type {
 } from "./types";
 import { resolveTheme } from "./theme-engine";
 import { getCategoryFor, googleFamilyParam } from "./font-catalog";
-import { buildScaleRules } from "./theme-css";
+import { buildLockedSchemeRules, buildScaleRules } from "./theme-css";
 import { FAMILY_2_FALLBACK, MONOSPACE_FALLBACK } from "./defaults";
 import {
   buildFontClassOverrideRules,
@@ -92,6 +93,7 @@ export interface ThemeCSSInputs {
   version: 1;
   basedOnPreset: string | null;
   colorMode: ColorMode;
+  colorScheme: ColorScheme;
   schemeVariant: SchemeVariant;
   scaleFactor: number;
   baseFontSize: ThemeState["baseFontSize"];
@@ -113,6 +115,7 @@ function buildInputsComment(state: ThemeState): string {
     version: 1,
     basedOnPreset: state.activePresetId,
     colorMode: state.colorMode,
+    colorScheme: state.colorScheme,
     schemeVariant: state.schemeVariant,
     scaleFactor: state.scaleFactor,
     baseFontSize: state.baseFontSize,
@@ -155,8 +158,13 @@ export function exportThemeCSS(state: ThemeState): string {
     state.fontSizeSteps,
     "  ",
   );
-  css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}\n${fontRules}\n}\n\n`;
-  css += `@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}\n  }\n}\n\n`;
+  // A locked Color scheme: resolveTheme already gave both palettes the same values; each block also carries that
+  // scheme's shadow and component tokens and its color-scheme, so nothing of the other scheme is left.
+  const locked = state.colorScheme === "system" ? null : state.colorScheme;
+  const lockedLight = locked ? `\n${buildLockedSchemeRules(locked, "  ")}` : "";
+  const lockedDark = locked ? `\n${buildLockedSchemeRules(locked, "    ")}` : "";
+  css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}${lockedLight}\n${fontRules}\n}\n\n`;
+  css += `@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}${lockedDark}\n  }\n}\n\n`;
   css += buildInputsComment(state);
 
   return css;

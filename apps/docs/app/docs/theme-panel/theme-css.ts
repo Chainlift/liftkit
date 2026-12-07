@@ -7,6 +7,7 @@ import {
 import type {
   BaseFontSize,
   ColorMode,
+  ColorScheme,
   FontAssignments,
   FontClassOverrides,
   FontFamilies,
@@ -87,6 +88,29 @@ const SCHEME_TOKENS: Record<"light" | "dark", Record<string, string>> = {
     "onscrim": "var(--lk-onsurface)",
   },
 };
+
+/**
+ * The mode to show: a locked Color scheme wins over the previewed mode (the navbar switch and the tone tabs), which
+ * only matters while the scheme follows the system.
+ */
+export function effectiveColorMode(
+  colorScheme: ColorScheme,
+  colorMode: ColorMode,
+): ColorMode {
+  return colorScheme === "system" ? colorMode : colorScheme;
+}
+
+/**
+ * What a locked Color scheme adds to each of the two token sets (the :root block and the dark media query block), next
+ * to the palette: that scheme's shadow and component tokens, and its `color-scheme`. Both blocks get the same lines, so
+ * the other scheme can't show.
+ */
+export function buildLockedSchemeRules(
+  scheme: "light" | "dark",
+  indent: string,
+): string {
+  return `${buildCssBlock(SCHEME_TOKENS[scheme], indent)}\n${indent}color-scheme: ${scheme};`;
+}
 
 /** Colors and scale settings, for the selected color mode. */
 export function buildThemeCss(

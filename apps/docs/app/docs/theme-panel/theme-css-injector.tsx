@@ -10,7 +10,7 @@ import {
   THEME_CACHE_KEY,
   type ThemeCssCache,
 } from "./theme-boot";
-import { buildFontCss, buildFontsHref, buildThemeCss } from "./theme-css";
+import { buildFontCss, buildFontsHref, buildThemeCss, effectiveColorMode } from "./theme-css";
 
 /** Creates the <style> with this id if it isn't there yet (the boot script may have added it), then sets its CSS. */
 function upsertStyle(id: string, css: string) {
@@ -28,11 +28,11 @@ export function ThemeCSSInjector() {
 
   const resolved = useMemo(
     () => resolveTheme(state),
-    [state.seedColors, state.toneOverrides, state.schemeVariant],
+    [state.seedColors, state.toneOverrides, state.schemeVariant, state.colorScheme],
   );
   const themeCss = useMemo(
     () =>
-      buildThemeCss(resolved, state.colorMode, {
+      buildThemeCss(resolved, effectiveColorMode(state.colorScheme, state.colorMode), {
         scaleFactor: state.scaleFactor,
         baseFontSize: state.baseFontSize,
         minFontSizePx: state.minFontSizePx,
@@ -40,6 +40,7 @@ export function ThemeCSSInjector() {
       }),
     [
       resolved,
+      state.colorScheme,
       state.colorMode,
       state.scaleFactor,
       state.baseFontSize,
