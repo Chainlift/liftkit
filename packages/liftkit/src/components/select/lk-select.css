@@ -8,7 +8,7 @@
 } */
 
 :where([data-slot="select-value"][data-placeholder]) {
-  opacity: 0.6;
+  color: var(--lk-onsurfacelowest);
 }
 
 /* Not in the :where() rule below, so a font class (the fontClass prop) can't change it. That keeps the trigger the
@@ -187,7 +187,7 @@
 :where([data-slot="select-scroll-up-arrow"]),
 :where([data-slot="select-scroll-down-arrow"]) {
   width: 100%;
-  background: canvas;
+  background: var(--lk-surface);
   z-index: 1;
   text-align: center;
   cursor: default;

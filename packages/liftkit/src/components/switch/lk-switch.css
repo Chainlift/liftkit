@@ -13,7 +13,7 @@
   outline: 1px solid;
   outline-offset: -1px;
   background-color: transparent;
-  background-image: linear-gradient(to right, var(--lk-successcontainer) 35%, var(--lk-outlinevariant) 65%);
+  background-image: linear-gradient(to right, var(--lk-successcontainer) 35%, var(--lk-surfacecontainerhighest) 65%);
   background-size: 320% 100%; /* wide enough that the green/grey edge always sits outside the track */
   background-position-x: 100%;
   background-repeat: no-repeat;
@@ -61,7 +61,9 @@
   aspect-ratio: 1 / 1;
   height: 100%;
   border-radius: 100%;
-  box-shadow: var(--lk-shadow-sm);
+  z-index: 1;
+  outline: 1px solid var(--lk-outline);
+
   background-color: var(--lk-surfacebright);
   transition: transform 150ms ease;
 
