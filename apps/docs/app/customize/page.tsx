@@ -112,7 +112,7 @@ export default function Customize() {
                   style={{ minHeight: "100%" }}
                 >
                   <TabsPanel value="components" className="flex-grow">
-                    <Section padding="xl" className="w-full self-stretch ">
+                    <Section padding="lg" className="w-full self-stretch ">
                       <ComponentMosaicV2 />
                     </Section>
                   </TabsPanel>
