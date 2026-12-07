@@ -25,3 +25,9 @@
   /* Zero specificity, so a font class (the fontClass prop) can set the size; otherwise it matches its surroundings. */
   font-size: 1em;
 }
+
+/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
+:where([data-lk-component="textarea"])::placeholder {
+  color: var(--lk-onsurfacelowest);
+  opacity: 1;
+}

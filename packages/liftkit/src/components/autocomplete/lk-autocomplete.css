@@ -102,3 +102,9 @@
   line-height: var(--lk-base-md);
   color: var(--lk-onsurfacevariant);
 }
+
+/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
+:where([data-slot="autocomplete-input"])::placeholder {
+  color: var(--lk-onsurfacelowest);
+  opacity: 1;
+}

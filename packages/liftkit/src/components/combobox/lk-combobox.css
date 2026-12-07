@@ -216,3 +216,9 @@ and I'm not contradicting it right now.
   color: var(--lk-onsurfacelowest);
   padding: var(--lk-base-md);
 }
+
+/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
+:where([data-slot="combobox-input-group"])::placeholder {
+  color: var(--lk-onsurfacelowest);
+  opacity: 1;
+}
