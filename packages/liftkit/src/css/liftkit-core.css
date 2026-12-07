@@ -502,7 +502,7 @@
   /* Popups (popover, menu, select, combobox, autocomplete, context menu, preview card). In light, the outline sits
      outside the popup alongside a shadow. In dark, the outline sits inside and there is no shadow. */
   --lk-popup-outline-offset: 0px;
-  --lk-popup-shadow: var(--lk-shadow-md);
+  --lk-popup-shadow: var(--lk-shadow-xl);
 
   /* A popup's arrow draws its outline twice, once outside the popup's edge and once inside. Light uses the outer
      stroke, dark the inner one. */
