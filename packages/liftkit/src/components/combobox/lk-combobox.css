@@ -64,7 +64,7 @@ and I'm not contradicting it right now.
   right: var(--lk-base-sm);
   border-radius: var(--lk-base-xs);
   border: none;
-  color: var(--lk-outline);
+  color: var(--lk-onsurfacelowest);
   padding: 0;
 }
 
@@ -76,7 +76,7 @@ and I'm not contradicting it right now.
   justify-content: center;
   width: var(--lk-base-lg);
   height: var(--lk-base-xl);
-  color: var(--lk-outline);
+  color: var(--lk-onsurfacelowest);
   border: none;
   padding: 0;
   border-radius: var(--lk-base-xs);
@@ -213,6 +213,6 @@ and I'm not contradicting it right now.
 
 :where([data-slot="combobox-empty"]:not(:empty)) {
   line-height: var(--lk-base-md);
-  color: var(--lk-outline);
+  color: var(--lk-onsurfacelowest);
   padding: var(--lk-base-md);
 }
