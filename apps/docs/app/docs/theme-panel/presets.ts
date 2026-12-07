@@ -1,5 +1,5 @@
 import { DEFAULT_FONT_ASSIGNMENTS } from "./defaults";
-import type { FontAssignments, FontFamilies, SchemeVariant, ThemeSeedColors, ThemeState, ToneOverrides } from "./types";
+import type { ColorScheme, FontAssignments, FontFamilies, SchemeVariant, ThemeSeedColors, ThemeState, ToneOverrides } from "./types";
 
 /**
  * A preset is a fixed set of inputs the Theme panel would otherwise collect
@@ -15,6 +15,8 @@ export interface ThemePreset {
   masterSeed: string;
   seedColors: ThemeSeedColors;
   schemeVariant?: SchemeVariant;
+  /** Which scheme the theme ships in. Leave it out for "system" (Match system); applying a preset always sets it. */
+  colorScheme?: ColorScheme;
   scaleFactor?: number;
   /** The three font slots, as Google Fonts family names (they must be in content/google-fonts.json). "" = inherit. */
   fontFamilies: FontFamilies;
@@ -108,10 +110,11 @@ export const PRESETS: ThemePreset[] = [
       info: "#004ee7",
     },
     schemeVariant: "fidelity",
+    colorScheme: "light",
     scaleFactor: 1.618,
     fontFamilies: ["Lato", "Poppins", ""],
     fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
-    // From an export of the Theme panel (floptropica.css). Its color mode (Light at export) isn't part of a preset.
+    // From an export of the Theme panel (floptropica.css). Its previewed color mode isn't part of a preset; its Color scheme (Light) is.
     toneOverrides: {
       light: {
         surface: 50,
@@ -650,7 +653,7 @@ export function findPreset(id: string | null): ThemePreset | undefined {
 }
 
 /**
- * True if any field the preset carries (colors, scale, fonts, font mappings, tone overrides) differs from the
+ * True if any field the preset carries (colors, color scheme, scale, fonts, font mappings, tone overrides) differs from the
  * current state. Used to decide whether to show a "(modified)" marker next to the preset's name.
  */
 export function isPresetModified(
@@ -659,6 +662,7 @@ export function isPresetModified(
     masterSeed: string;
     seedColors: ThemeSeedColors;
     schemeVariant: SchemeVariant;
+    colorScheme: ColorScheme;
     scaleFactor: number;
     fontFamilies: FontFamilies;
     fontAssignments: FontAssignments;
@@ -670,6 +674,7 @@ export function isPresetModified(
     if (state.seedColors[key].toLowerCase() !== preset.seedColors[key].toLowerCase()) return true;
   }
   if (preset.schemeVariant && state.schemeVariant !== preset.schemeVariant) return true;
+  if (state.colorScheme !== (preset.colorScheme ?? "system")) return true;
   if (preset.scaleFactor !== undefined && state.scaleFactor !== preset.scaleFactor) return true;
   if (preset.fontFamilies.some((family, i) => state.fontFamilies[i] !== family)) return true;
   for (const group of Object.keys(preset.fontAssignments) as (keyof FontAssignments)[]) {
@@ -691,6 +696,8 @@ export function applyPreset(state: ThemeState, preset: ThemePreset): ThemeState 
     masterSeed: preset.masterSeed,
     seedColors: preset.seedColors,
     schemeVariant: preset.schemeVariant ?? state.schemeVariant,
+    // A preset without one means Match system, so a locked preset's scheme doesn't stick to the next one
+    colorScheme: preset.colorScheme ?? "system",
     scaleFactor: preset.scaleFactor ?? state.scaleFactor,
     fontFamilies: preset.fontFamilies,
     fontAssignments: preset.fontAssignments,
