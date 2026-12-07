@@ -43,12 +43,15 @@ export function SiteMobileMenu({
   pages,
   search,
   docsNav,
+  homeLink,
   extraActions,
 }: {
   pages: { label: string; href: string }[];
   search?: ReactNode;
   /** On docs pages, the sidebar's sections: the sidebar is hidden at this width, so they're listed here. */
   docsNav?: ComponentProps<typeof NavSidebar>["nav"];
+  /** The home link's contents (logo, version badge and slogan), shown at the top of the sheet as a link to "/". */
+  homeLink?: ReactNode;
   /** Extra buttons for the bar only (not the sheet), before the shared actions. */
   extraActions?: ReactNode;
 }) {
@@ -103,6 +106,20 @@ export function SiteMobileMenu({
             {actions}
           </div>
           <div className="p-md">
+            {homeLink && (
+              <DialogClose
+                nativeButton={false}
+                render={
+                  <NextLink
+                    href="/"
+                    aria-label="LiftKit home"
+                    className="flex flex-col gap-xs color-onsurface items-start mb-lg"
+                  />
+                }
+              >
+                {homeLink}
+              </DialogClose>
+            )}
             {search && (
               <div className="mb-lg" style={{ "--site-search-width": "100%" } as React.CSSProperties}>
                 {search}
