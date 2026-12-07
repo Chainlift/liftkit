@@ -94,14 +94,14 @@ export const PRESETS: ThemePreset[] = [
   },
   {
     id: "floptropica",
-    name: "Neon Midway",
+    name: "Floptropica",
     masterSeed: "#ff00c8",
     seedColors: {
-      primary: "#00fffb",
+      primary: "#99fffd",
       secondary: "#cd61ff",
       tertiary: "#ffdd00",
       error: "#ba1a1a",
-      neutral: "#ff0080",
+      neutral: "#ff4da6",
       neutralVariant: "#ff0084",
       success: "#006b55",
       warning: "#7d5800",
@@ -109,9 +109,9 @@ export const PRESETS: ThemePreset[] = [
     },
     schemeVariant: "fidelity",
     scaleFactor: 1.618,
-    fontFamilies: ["Inter", "", ""],
+    fontFamilies: ["Lato", "Poppins", ""],
     fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
-    // From an export of the Theme panel (floptropica.json). Its color mode (Light at export) isn't part of a preset.
+    // From an export of the Theme panel (floptropica.css). Its color mode (Light at export) isn't part of a preset.
     toneOverrides: {
       light: {
         surface: 50,
@@ -130,13 +130,13 @@ export const PRESETS: ThemePreset[] = [
         surfaceContainer: 46,
         surfaceContainerHigh: 44,
         surfaceContainerHighest: 42,
-        onSurfaceLow: 86,
+        onSurfaceLow: 93,
         onSurfaceLowest: 90,
         onSurface: 100,
         surfaceVariant: 24,
         onSurfaceVariant: 80,
-        outline: 64,
-        outlineVariant: 58,
+        outline: 80,
+        outlineVariant: 70,
         warning: 90,
         onWarning: 10,
         success: 80,
@@ -147,6 +147,8 @@ export const PRESETS: ThemePreset[] = [
         onError: 10,
         shadow: 10,
         scrim: 0,
+        surfaceBright: 57,
+        surfaceDim: 49,
       },
       dark: {
         surface: 50,
