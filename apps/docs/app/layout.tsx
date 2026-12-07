@@ -25,12 +25,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "LiftKit",
   description: "The UI framework for perfectionists. Components built on Base UI with golden-ratio scaling, optical correction, and Material-based color.",
-  // Two favicons, picked by the system color scheme. (No app/favicon.ico: it would add a third icon with no media query.)
+  // A favicon per system color scheme: an SVG (sharp at any size), with a 32px PNG for browsers that ignore SVG icons.
+  // (No app/favicon.ico: it would add an icon with no media query.) The Apple touch icon is the 180px webclip.
   icons: {
     icon: [
-      { url: "/favicon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
-      { url: "/favicon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+      { url: "/favicon-on-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-on-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+      { url: "/favicon-on-light.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-on-dark.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: dark)" },
     ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
