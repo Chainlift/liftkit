@@ -88,3 +88,9 @@
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
+
+/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
+:where([data-slot="number-field-input"])::placeholder {
+  color: var(--lk-onsurfacelowest);
+  opacity: 1;
+}

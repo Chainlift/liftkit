@@ -47,3 +47,9 @@
   line-height: var(--lk-caption-line-height);
   color: var(--lk-onsurfacelow);
 }
+
+/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
+:where([data-slot="field"] input)::placeholder {
+  color: var(--lk-onsurfacelowest);
+  opacity: 1;
+}

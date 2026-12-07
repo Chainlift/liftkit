@@ -26,3 +26,9 @@
   font-size: 1em;
   /* padding-block: var(--lk-base-sm); */
 }
+
+/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
+:where([data-slot="input"])::placeholder {
+  color: var(--lk-onsurfacelowest);
+  opacity: 1;
+}
