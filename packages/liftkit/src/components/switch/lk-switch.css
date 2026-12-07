@@ -21,7 +21,7 @@
   transition-timing-function: cubic-bezier(0.26, 0.75, 0.38, 0.45);
   transition-duration: 125ms;
 
-  &:active {
+  &:active:not([data-disabled]) {
     background-color: var(--lk-error);
   }
 
@@ -29,8 +29,13 @@
     background-position-x: 0%;
   }
 
-  &[data-checked]:active {
+  &[data-checked]:active:not([data-disabled]) {
     background-color: var(--lk-successcontainer);
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   outline-color: var(--lk-outline);
@@ -57,7 +62,7 @@
   height: 100%;
   border-radius: 100%;
   box-shadow: var(--lk-shadow-sm);
-  background-color: var(--lk-surface);
+  background-color: var(--lk-surfacebright);
   transition: transform 150ms ease;
 
   &[data-checked] {
