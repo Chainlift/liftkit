@@ -11,6 +11,11 @@
   background-color: var(--lk-surface);
 }
 
+/* It scrolls away with the hero on the home page, rather than sticking */
+.site-header.bg-primary {
+  position: static;
+}
+
 /* On the home page the header is bg-primary, continuing the hero. The parts that pick their own color (nav links, the
    slogan, the text buttons, which paint with primary) take onprimary instead. The search, badge and switch bring their
    own backgrounds, so they stay as they are. The mobile menu's sheet is portaled out of the header and isn't affected. */
