@@ -121,7 +121,7 @@ export function LiftHillBackground() {
         <path ref={frontsRef} className="lift-hill-front" d={still.fronts} />
         <path ref={topsRef} d={still.tops} />
         {/* Last, since the chain trough lies on top of the ties */}
-        <path d={top(TROUGH_HALF_WIDTH, NEAR_Z, CREST_Z)} />
+        <path className="lift-hill-trough" d={top(TROUGH_HALF_WIDTH, NEAR_Z, CREST_Z)} />
       </svg>
     </div>
   );

@@ -31,6 +31,10 @@
   fill: var(--lk-tertiaryfixeddim);
 }
 
+.lift-hill-trough {
+  fill: var(--lk-surface);
+}
+
 /* Button has no on-color groups, so the inverse pairing is set here */
 .lift-hill-hero .lk-btn {
   --lk-btn-bg: var(--lk-onprimary);
