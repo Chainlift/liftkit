@@ -12,26 +12,27 @@
 }
 
 /* It scrolls away with the hero on the home page, rather than sticking */
-.site-header.bg-primary {
+.site-header.bg-primaryfixeddim {
   position: static;
+  color: var(--lk-onprimary);
 }
 
-/* On the home page the header is bg-primary, continuing the hero. The parts that pick their own color (nav links, the
+/* On the home page the header is bg-primaryfixeddim, continuing the hero. The parts that pick their own color (nav links, the
    slogan, the text buttons, which paint with primary) take onprimary instead. The search, badge and switch bring their
    own backgrounds, so they stay as they are. The mobile menu's sheet is portaled out of the header and isn't affected. */
-.site-header.bg-primary [data-slot="navigation-menu"],
-.site-header.bg-primary [data-slot="navigation-menu-link"],
-.site-header.bg-primary .navbar-slogan {
+.site-header.bg-primaryfixeddim [data-slot="navigation-menu"],
+.site-header.bg-primaryfixeddim [data-slot="navigation-menu-link"],
+.site-header.bg-primaryfixeddim .navbar-slogan {
   color: inherit;
 }
 
-.site-header.bg-primary .lk-colorgroup--primary {
+.site-header.bg-primaryfixeddim .lk-colorgroup--primary {
   --lk-color-token: var(--lk-onprimary);
   --lk-color-ontoken: var(--lk-primary);
 }
 
 @media (hover: hover) {
-  .site-header.bg-primary [data-slot="navigation-menu-link"]:hover {
+  .site-header.bg-primaryfixeddim [data-slot="navigation-menu-link"]:hover {
     background-color: color-mix(in srgb, var(--lk-onprimary) 10%, transparent);
   }
 }

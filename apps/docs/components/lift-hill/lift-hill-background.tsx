@@ -150,7 +150,7 @@ export function LiftHillBackground() {
           </linearGradient>
         </defs>
       </svg>
-      {/* A blurred box of the background color over the distance, so the track fades into it. It has its own SVG so the
+      {/* A blurred box of the background color (primaryfixeddim) over the distance, so the track fades into it. It has its own SVG so the
           blur isn't redrawn with every frame of the ties. */}
       <svg className="lift-hill-haze" viewBox="-1163 -600 2326 1200">
         <filter

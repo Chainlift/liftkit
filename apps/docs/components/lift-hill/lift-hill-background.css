@@ -8,6 +8,11 @@
   padding-bottom: var(--lift-hill-horizon);
 }
 
+/* The background utility brings its own text color; the hero keeps onprimary */
+.lift-hill-hero.bg-primaryfixeddim {
+  color: var(--lk-onprimary);
+}
+
 .lift-hill {
   position: absolute;
   inset: 0;
@@ -44,7 +49,7 @@
 }
 
 .lift-hill-haze > rect {
-  fill: var(--lk-primary);
+  fill: var(--lk-primaryfixeddim);
 }
 
 /* Button has no on-color groups, so the inverse pairing is set here */

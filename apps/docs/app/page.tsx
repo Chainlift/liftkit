@@ -13,7 +13,7 @@ export default function Home() {
       <SiteHeader>
         <SiteSearch />
       </SiteHeader>
-      <Section className="lift-hill-hero bg-primary text-align-center" padding="3xl">
+      <Section className="lift-hill-hero bg-primaryfixeddim text-align-center" padding="3xl">
         <LiftHillBackground />
         <Container maxWidth="none" className="items-center">
           <div className="flex-v" style={{width: "clamp(320px, 50vw, 992px)"}}>
