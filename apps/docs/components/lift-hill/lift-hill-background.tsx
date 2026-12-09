@@ -128,14 +128,13 @@ export function LiftHillBackground() {
         <path ref={topsRef} d={still.tops} />
         {/* Last, since the chain trough lies on top of the ties */}
         <path fill="url(#lift-hill-trough-color)" d={top(TROUGH_HALF_WIDTH, NEAR_Z, CREST_Z)} />
-        {/* The side and center tracks run from the background's color in the distance to tertiaryfixeddim up close */}
         <defs>
           {/* One gradient across the whole width serves both side rails */}
           <linearGradient id="lift-hill-rail-color" gradientUnits="userSpaceOnUse" x1={-RAIL_EDGE_X} x2={RAIL_EDGE_X}>
-            <stop className="lift-hill-near-stop" offset={0} />
+            <stop className="lift-hill-rail-stop" offset={0} />
             <stop className="lift-hill-far-stop" offset={0.5 - RAIL_END_X / (2 * RAIL_EDGE_X)} />
             <stop className="lift-hill-far-stop" offset={0.5 + RAIL_END_X / (2 * RAIL_EDGE_X)} />
-            <stop className="lift-hill-near-stop" offset={1} />
+            <stop className="lift-hill-rail-stop" offset={1} />
           </linearGradient>
           <linearGradient
             id="lift-hill-trough-color"
@@ -146,11 +145,11 @@ export function LiftHillBackground() {
             y2={TROUGH_NEAR_Y}
           >
             <stop className="lift-hill-far-stop" offset={0} />
-            <stop className="lift-hill-near-stop" offset={1} />
+            <stop className="lift-hill-trough-stop" offset={1} />
           </linearGradient>
         </defs>
       </svg>
-      {/* A blurred box of the background color (primaryfixeddim) over the distance, so the track fades into it. It has its own SVG so the
+      {/* A blurred box of the background color over the distance, so the track fades into it. It has its own SVG so the
           blur isn't redrawn with every frame of the ties. */}
       <svg className="lift-hill-haze" viewBox="-1163 -600 2326 1200">
         <filter

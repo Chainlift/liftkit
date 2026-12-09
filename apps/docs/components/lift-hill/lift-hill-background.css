@@ -8,11 +8,6 @@
   padding-bottom: var(--lift-hill-horizon);
 }
 
-/* The background utility brings its own text color; the hero keeps onprimary */
-.lift-hill-hero.bg-primaryfixeddim {
-  color: var(--lk-onprimary);
-}
-
 .lift-hill {
   position: absolute;
   inset: 0;
@@ -32,12 +27,17 @@
   fill: var(--lk-tertiarycontainer);
 }
 
+/* The side and center tracks run from the background's color in the distance to their own color up close */
 .lift-hill-far-stop {
-  stop-color: var(--lk-primary);
+  stop-color: var(--lk-surface);
 }
 
-.lift-hill-near-stop {
-  stop-color: var(--lk-tertiaryfixeddim);
+.lift-hill-rail-stop {
+  stop-color: var(--lk-secondarycontainer);
+}
+
+.lift-hill-trough-stop {
+  stop-color: var(--lk-primary);
 }
 
 .lift-hill-front {
@@ -49,11 +49,5 @@
 }
 
 .lift-hill-haze > rect {
-  fill: var(--lk-primaryfixeddim);
-}
-
-/* Button has no on-color groups, so the inverse pairing is set here */
-.lift-hill-hero .lk-btn {
-  --lk-btn-bg: var(--lk-onprimary);
-  --lk-btn-fg: var(--lk-primary);
+  fill: var(--lk-surface);
 }
