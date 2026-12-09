@@ -69,6 +69,9 @@
   outline: 1px solid var(--lk-outline);
 
   background-color: var(--lk-surfacebright);
+  /* The thumb brings its own background, so it sets its content's color too: otherwise an icon in it takes whatever
+     color surrounds the switch */
+  color: var(--lk-onsurface);
   transition: transform 150ms ease;
 
   &[data-checked] {
