@@ -117,7 +117,7 @@ export function LiftHillBackground() {
   return (
     <div className="lift-hill" aria-hidden="true">
       <svg ref={svgRef} viewBox="-1163 -600 2326 1200">
-        <path d={rail(-1) + rail(1)} />
+        <path className="lift-hill-rails" d={rail(-1) + rail(1)} />
         <path ref={frontsRef} className="lift-hill-front" d={still.fronts} />
         <path ref={topsRef} d={still.tops} />
         {/* Last, since the chain trough lies on top of the ties */}

@@ -27,6 +27,10 @@
   fill: var(--lk-tertiarycontainer);
 }
 
+.lift-hill-rails {
+  fill: var(--lk-secondarycontainer);
+}
+
 .lift-hill-front {
   fill: var(--lk-tertiaryfixeddim);
 }
