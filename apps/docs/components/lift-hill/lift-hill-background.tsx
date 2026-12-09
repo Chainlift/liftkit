@@ -30,6 +30,8 @@ const RAIL_SLOPE = 120 / RAIL_EDGE_X; // half the rail's height, per unit away f
 const HAZE = { x: -520, y: -200, width: 1040, height: 300 };
 const HAZE_BLUR = "100 40";
 
+const TROUGH_NEAR_Y = 349; // where the center track leaves the bottom of the hero, on a desktop screen
+
 const FIRST_TIE_Z = NEAR_Z - TIE_DEPTH;
 const TIE_COUNT = Math.ceil((CREST_Z - FIRST_TIE_Z) / TIE_SPACING) + 1;
 
@@ -121,11 +123,32 @@ export function LiftHillBackground() {
   return (
     <div className="lift-hill" aria-hidden="true">
       <svg ref={svgRef} viewBox="-1163 -600 2326 1200">
-        <path className="lift-hill-rails" d={rail(-1) + rail(1)} />
+        <path fill="url(#lift-hill-rail-color)" d={rail(-1) + rail(1)} />
         <path ref={frontsRef} className="lift-hill-front" d={still.fronts} />
         <path ref={topsRef} d={still.tops} />
         {/* Last, since the chain trough lies on top of the ties */}
-        <path className="lift-hill-trough" d={top(TROUGH_HALF_WIDTH, NEAR_Z, CREST_Z)} />
+        <path fill="url(#lift-hill-trough-color)" d={top(TROUGH_HALF_WIDTH, NEAR_Z, CREST_Z)} />
+        {/* The side and center tracks run from the background's color in the distance to tertiaryfixeddim up close */}
+        <defs>
+          {/* One gradient across the whole width serves both side rails */}
+          <linearGradient id="lift-hill-rail-color" gradientUnits="userSpaceOnUse" x1={-RAIL_EDGE_X} x2={RAIL_EDGE_X}>
+            <stop className="lift-hill-near-stop" offset={0} />
+            <stop className="lift-hill-far-stop" offset={0.5 - RAIL_END_X / (2 * RAIL_EDGE_X)} />
+            <stop className="lift-hill-far-stop" offset={0.5 + RAIL_END_X / (2 * RAIL_EDGE_X)} />
+            <stop className="lift-hill-near-stop" offset={1} />
+          </linearGradient>
+          <linearGradient
+            id="lift-hill-trough-color"
+            gradientUnits="userSpaceOnUse"
+            x1={0}
+            x2={0}
+            y1={TIE_DROP / CREST_Z}
+            y2={TROUGH_NEAR_Y}
+          >
+            <stop className="lift-hill-far-stop" offset={0} />
+            <stop className="lift-hill-near-stop" offset={1} />
+          </linearGradient>
+        </defs>
       </svg>
       {/* A blurred box of the background color over the distance, so the track fades into it. It has its own SVG so the
           blur isn't redrawn with every frame of the ties. */}

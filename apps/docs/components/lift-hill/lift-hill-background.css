@@ -27,16 +27,16 @@
   fill: var(--lk-tertiarycontainer);
 }
 
-.lift-hill-rails {
-  fill: var(--lk-secondarycontainer);
+.lift-hill-far-stop {
+  stop-color: var(--lk-primary);
+}
+
+.lift-hill-near-stop {
+  stop-color: var(--lk-tertiaryfixeddim);
 }
 
 .lift-hill-front {
   fill: var(--lk-tertiaryfixeddim);
-}
-
-.lift-hill-trough {
-  fill: var(--lk-surface);
 }
 
 .lift-hill-haze {
