@@ -27,7 +27,7 @@ const RAIL_EDGE_X = 1163; // the edge of the viewBox
 const RAIL_SLOPE = 120 / RAIL_EDGE_X; // half the rail's height, per unit away from the vanishing point
 
 // The box that hazes out the distance, around the vanishing point, and how far its edges blur (across, then down)
-const HAZE = { x: -400, y: -200, width: 800, height: 300 };
+const HAZE = { x: -520, y: -200, width: 1040, height: 300 };
 const HAZE_BLUR = "100 40";
 
 const FIRST_TIE_Z = NEAR_Z - TIE_DEPTH;
