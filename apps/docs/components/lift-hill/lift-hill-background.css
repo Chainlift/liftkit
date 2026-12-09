@@ -1,0 +1,34 @@
+/* The home hero with the chain lift behind it. --lift-hill-horizon is the room under the hero's content, and the
+   vanishing point sits at the top of it, so it stays just below the "Get started" button at every width. */
+.lift-hill-hero {
+  --lift-hill-horizon: clamp(12rem, 15vw, 24rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: var(--lift-hill-horizon);
+}
+
+.lift-hill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Centered on the vanishing point (the viewBox's origin). The minimum width keeps the track from shrinking to a
+   sliver on phones; the hero crops the sides. */
+.lift-hill > svg {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - var(--lift-hill-horizon));
+  width: max(100%, 60rem);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  fill: var(--lk-tertiarycontainer);
+}
+
+/* Button has no on-color groups, so the inverse pairing is set here */
+.lift-hill-hero .lk-btn {
+  --lk-btn-bg: var(--lk-onprimary);
+  --lk-btn-fg: var(--lk-primary);
+}

@@ -8,6 +8,10 @@
   padding: 1px;
 
   width: calc(var(--lk-base-lg) * var(--lk-halfstep));
+  /* The default width (at the default scale factor and body size) in rem, so a low scale factor can't shrink the track
+     until there's no room to slide. The height and thumb still scale down. */
+  --lk-switch-min-width: 2.058rem;
+  min-width: var(--lk-switch-min-width);
   height: calc(var(--lk-base-md) * var(--lk-halfstep));
   border-radius: 100em;
   outline: 1px solid;
@@ -69,6 +73,11 @@
 
   &[data-checked] {
     /* track width minus track height (the thumb's size), so it lands at the end at any scale factor */
-    transform: translateX(calc((var(--lk-base-lg) - var(--lk-base-md)) * var(--lk-halfstep)));
+    transform: translateX(
+      calc(
+        max(var(--lk-base-lg) * var(--lk-halfstep), var(--lk-switch-min-width)) - var(--lk-base-md) *
+          var(--lk-halfstep)
+      )
+    );
   }
 }
