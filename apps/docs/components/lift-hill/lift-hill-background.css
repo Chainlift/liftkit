@@ -51,3 +51,18 @@
 .lift-hill-haze > rect {
   fill: var(--lk-surface);
 }
+
+/* A second blurred box along the hero's bottom edge, so the track and passing ties melt into the page below instead of
+   being sliced off. It hangs past the bottom and sides, where the hero clips it, so only its top edge fades.
+   --lift-hill-fade is how far up from the bottom that edge sits. */
+.lift-hill::after {
+  --lift-hill-fade: calc(var(--lift-hill-horizon) * 0.3);
+  content: "";
+  position: absolute;
+  inset-inline: calc(-1 * var(--lift-hill-horizon));
+  top: calc(100% - var(--lift-hill-fade));
+  height: calc(var(--lift-hill-fade) * 3);
+  background-color: var(--lk-surface);
+  filter: blur(calc(var(--lift-hill-fade) * 0.4));
+  will-change: transform;
+}
