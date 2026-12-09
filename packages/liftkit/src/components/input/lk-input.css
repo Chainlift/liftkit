@@ -27,8 +27,9 @@
   /* padding-block: var(--lk-base-sm); */
 }
 
-/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
-:where([data-slot="input"])::placeholder {
-  color: var(--lk-onsurfacelowest);
+/* Placeholder text: onsurfacelow at full opacity (browsers fade it by default). Not wrapped in :where(), so it beats
+   normalize.css's placeholder rule whichever stylesheet loads first. */
+[data-slot="input"]::placeholder {
+  color: var(--lk-onsurfacelow);
   opacity: 1;
 }
