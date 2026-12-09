@@ -4,7 +4,31 @@
   position: sticky;
   top: 0;
   z-index: 1;
+}
+
+/* Zero specificity, so a background utility on the header wins */
+:where(.site-header) {
   background-color: var(--lk-surface);
+}
+
+/* On the home page the header is bg-primary, continuing the hero. The parts that pick their own color (nav links, the
+   slogan, the text buttons, which paint with primary) take onprimary instead. The search, badge and switch bring their
+   own backgrounds, so they stay as they are. The mobile menu's sheet is portaled out of the header and isn't affected. */
+.site-header.bg-primary [data-slot="navigation-menu"],
+.site-header.bg-primary [data-slot="navigation-menu-link"],
+.site-header.bg-primary .navbar-slogan {
+  color: inherit;
+}
+
+.site-header.bg-primary .lk-colorgroup--primary {
+  --lk-color-token: var(--lk-onprimary);
+  --lk-color-ontoken: var(--lk-primary);
+}
+
+@media (hover: hover) {
+  .site-header.bg-primary [data-slot="navigation-menu-link"]:hover {
+    background-color: color-mix(in srgb, var(--lk-onprimary) 10%, transparent);
+  }
 }
 
 /* At 992px and below the header's links collapse into the mobile menu (site-mobile-menu.tsx, WIDE_QUERY). The
