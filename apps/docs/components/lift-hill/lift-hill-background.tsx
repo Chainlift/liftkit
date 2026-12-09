@@ -26,6 +26,10 @@ const RAIL_END_X = 220;
 const RAIL_EDGE_X = 1163; // the edge of the viewBox
 const RAIL_SLOPE = 120 / RAIL_EDGE_X; // half the rail's height, per unit away from the vanishing point
 
+// The box that hazes out the distance, around the vanishing point, and how far its edges blur (across, then down)
+const HAZE = { x: -400, y: -200, width: 800, height: 300 };
+const HAZE_BLUR = "100 40";
+
 const FIRST_TIE_Z = NEAR_Z - TIE_DEPTH;
 const TIE_COUNT = Math.ceil((CREST_Z - FIRST_TIE_Z) / TIE_SPACING) + 1;
 
@@ -122,6 +126,22 @@ export function LiftHillBackground() {
         <path ref={topsRef} d={still.tops} />
         {/* Last, since the chain trough lies on top of the ties */}
         <path className="lift-hill-trough" d={top(TROUGH_HALF_WIDTH, NEAR_Z, CREST_Z)} />
+      </svg>
+      {/* A blurred box of the background color over the distance, so the track fades into it. It has its own SVG so the
+          blur isn't redrawn with every frame of the ties. */}
+      <svg className="lift-hill-haze" viewBox="-1163 -600 2326 1200">
+        <filter
+          id="lift-hill-blur"
+          x="-50%"
+          y="-50%"
+          width="200%"
+          height="200%"
+          // Keeps the box exactly the background's color
+          colorInterpolationFilters="sRGB"
+        >
+          <feGaussianBlur stdDeviation={HAZE_BLUR} />
+        </filter>
+        <rect {...HAZE} filter="url(#lift-hill-blur)" />
       </svg>
     </div>
   );

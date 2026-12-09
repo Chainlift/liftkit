@@ -39,6 +39,14 @@
   fill: var(--lk-surface);
 }
 
+.lift-hill-haze {
+  will-change: transform;
+}
+
+.lift-hill-haze > rect {
+  fill: var(--lk-primary);
+}
+
 /* Button has no on-color groups, so the inverse pairing is set here */
 .lift-hill-hero .lk-btn {
   --lk-btn-bg: var(--lk-onprimary);
