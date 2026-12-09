@@ -52,6 +52,21 @@
   fill: var(--lk-surface);
 }
 
+/* The same down both sides, for a vignette: a frame with only left and right borders, hung past the hero and blurred.
+   --lift-hill-side-fade is how far in from each side its soft edge sits. */
+.lift-hill::before {
+  --lift-hill-side-fade: 7vw;
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1 * var(--lift-hill-horizon));
+  border-style: solid;
+  border-color: var(--lk-surface);
+  border-width: 0 calc(var(--lift-hill-horizon) + var(--lift-hill-side-fade));
+  filter: blur(calc(var(--lift-hill-side-fade) * 0.6));
+  will-change: transform;
+}
+
 /* A second blurred box along the hero's bottom edge, so the track and passing ties melt into the page below instead of
    being sliced off. It hangs past the bottom and sides, where the hero clips it, so only its top edge fades.
    --lift-hill-fade is how far up from the bottom that edge sits. */
