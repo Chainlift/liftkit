@@ -397,7 +397,7 @@ export const PRESETS: ThemePreset[] = [
       info: "#18ffff",
     },
     schemeVariant: "monochrome",
-    scaleFactor: 1.25,
+    scaleFactor: 1.4,
     fontFamilies: ["Fira Code", "JetBrains Mono", "JetBrains Mono"],
     fontAssignments: {
       ...DEFAULT_FONT_ASSIGNMENTS,
@@ -462,7 +462,7 @@ export const PRESETS: ThemePreset[] = [
       info: "#00b0ff",
     },
     schemeVariant: "rainbow",
-    scaleFactor: 1.85,
+    scaleFactor: 1.75,
     fontFamilies: ["Space Grotesk", "Poppins", "Space Mono"],
     fontAssignments: {
       ...DEFAULT_FONT_ASSIGNMENTS,
@@ -514,7 +514,7 @@ export const PRESETS: ThemePreset[] = [
       info: "#2563c9",
     },
     schemeVariant: "tonalSpot",
-    scaleFactor: 1.35,
+    scaleFactor: 1.4,
     fontFamilies: ["IBM Plex Mono", "Roboto", "Roboto"],
     fontAssignments: {
       ...DEFAULT_FONT_ASSIGNMENTS,
@@ -594,7 +594,7 @@ export const PRESETS: ThemePreset[] = [
       info: "#2563c9",
     },
     schemeVariant: "tonalSpot",
-    scaleFactor: 1.3,
+    scaleFactor: 1.4,
     fontFamilies: ["DM Sans", "DM Sans", "Fira Code"],
     fontAssignments: DEFAULT_FONT_ASSIGNMENTS,
   },
@@ -614,7 +614,7 @@ export const PRESETS: ThemePreset[] = [
       info: "#0050ff",
     },
     schemeVariant: "vibrant",
-    scaleFactor: 2,
+    scaleFactor: 1.75,
     fontFamilies: ["Space Mono", "Work Sans", "Space Mono"],
     fontAssignments: {
       ...DEFAULT_FONT_ASSIGNMENTS,
