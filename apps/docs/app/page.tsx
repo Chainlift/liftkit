@@ -5,6 +5,7 @@ import { SiteSearch } from "@/components/site-search";
 import { ComponentMosaicV2 } from "@/app/docs/lib/component-mosaic-v2";
 import { LiftKitLogo } from "@/components/liftkit-logo";
 import { RandomSlogan } from "@/components/random-slogan";
+import { LiftHillBackground } from "@/components/lift-hill/lift-hill-background";
 
 export default function Home() {
   return (
@@ -12,12 +13,13 @@ export default function Home() {
       <SiteHeader>
         <SiteSearch />
       </SiteHeader>
-      <Section className="text-align-center" padding="3xl">
+      <Section className="lift-hill-hero bg-primary text-align-center" padding="3xl">
+        <LiftHillBackground />
         <Container maxWidth="none" className="items-center">
           <div className="flex-v" style={{width: "clamp(320px, 50vw, 992px)"}}>
             <LiftKitLogo className="self-center" />
             <div>
-              <RandomSlogan className="display2-bold mt-sm mb-sm color-onsurfacelow"  />
+              <RandomSlogan className="display2-bold mt-sm mb-sm color-onprimary" />
             </div>
           </div>
           <div>
