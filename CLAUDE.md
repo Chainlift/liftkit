@@ -31,7 +31,7 @@ Developers install `liftkit` from npm but own the component source. The publishe
 - `scripts/build-registry.mjs` generates `dist/registry.json` from `src/` on every build: each component's files, npm dependencies, the components it needs (found from its relative imports), barrel exports and `lib/` and `types/`. It fails the build if a component imports something the fixed `liftkit/` folder layout can't satisfy, so keep imports relative and inside `components/`, `lib/` and `types/`.
 - `bin/liftkit.mjs` (modules in `bin/cli/`): `init`, `add`, `list`, `diff`, `update`. A project's `liftkit/` folder holds `components/`, `lib/`, `types/`, `index.ts` (barrel), `custom-theme.css` and `config.json` (installed versions and file hashes, which `update` uses for three-way merges).
 - The docs show `from "@/liftkit"` in code samples (`toProjectImports` in `app/docs/lib/demo-source.ts`) while the docs themselves still import from the workspace package.
-- Publish with `pnpm publish --tag next`; `npm publish` is blocked by `scripts/check-publisher.mjs`.
+- Publish by publishing a GitHub release, never by hand: `.github/workflows/release.yml` publishes to npm. Merge the version bump first, then create a release tagged `v<version>` on `main`; marked pre-release it goes to npm's `next` tag, otherwise to `latest`. `npm publish` is blocked by `scripts/check-publisher.mjs`.
 
 ## Tech Stack
 
