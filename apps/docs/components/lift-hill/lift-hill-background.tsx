@@ -36,7 +36,7 @@ const RAIL_X = RAIL_END_X * CREST_Z;
 
 // The box that hazes out the distance, around the far end of the track (lowered by the bend), and how far its edges
 // blur (across, then down)
-const HAZE = { x: -420, y: -200 + BEND * CREST_Z, width: 840, height: 285 };
+const HAZE = { x: -320, y: -160 + BEND * CREST_Z, width: 640, height: 240 };
 const HAZE_BLUR = "100 40";
 
 const TROUGH_NEAR_Y = 349; // where the center track leaves the bottom of the hero, on a desktop screen

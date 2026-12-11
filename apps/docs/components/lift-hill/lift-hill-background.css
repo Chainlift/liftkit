@@ -55,7 +55,7 @@
 /* The same down both sides, for a vignette: a frame with only left and right borders, hung past the hero and blurred.
    --lift-hill-side-fade is how far in from each side its soft edge sits. */
 .lift-hill::before {
-  --lift-hill-side-fade: 7vw;
+  --lift-hill-side-fade: 4vw;
   content: "";
   position: absolute;
   z-index: 1;
@@ -71,7 +71,7 @@
    being sliced off. It hangs past the bottom and sides, where the hero clips it, so only its top edge fades.
    --lift-hill-fade is how far up from the bottom that edge sits. */
 .lift-hill::after {
-  --lift-hill-fade: calc(var(--lift-hill-horizon) * 0.3);
+  --lift-hill-fade: calc(var(--lift-hill-horizon) * 0.18);
   content: "";
   position: absolute;
   inset-inline: calc(-1 * var(--lift-hill-horizon));
