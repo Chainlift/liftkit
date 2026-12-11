@@ -25,7 +25,7 @@ const TROUGH_HALF_WIDTH = 160;
 const CREST_Z = 4.3; // the track disappears over the top of the hill here
 const NEAR_Z = 0.1; // anything closer is below the bottom of the hero
 const SECONDS_PER_TIE = 2.4;
-const BEND = 6;
+const BEND = 30;
 const SAMPLES = 24; // points along each curved edge
 
 const RAIL_END_X = 220;
@@ -34,8 +34,9 @@ const RAIL_SLOPE = 120 / RAIL_EDGE_X; // half the rail's height, per unit away f
 // How far out to the side the rails run, in the world: far enough that their inner ends are at the crest
 const RAIL_X = RAIL_END_X * CREST_Z;
 
-// The box that hazes out the distance, around the vanishing point, and how far its edges blur (across, then down)
-const HAZE = { x: -420, y: -200, width: 840, height: 285 };
+// The box that hazes out the distance, around the far end of the track (lowered by the bend), and how far its edges
+// blur (across, then down)
+const HAZE = { x: -420, y: -200 + BEND * CREST_Z, width: 840, height: 285 };
 const HAZE_BLUR = "100 40";
 
 const TROUGH_NEAR_Y = 349; // where the center track leaves the bottom of the hero, on a desktop screen
