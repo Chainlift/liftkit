@@ -20,12 +20,15 @@ const STRIPES = ["primary", "secondary", "tertiary"]; // top to bottom
 const SHADE_COLOR = "scrim"; // the folds darken with this token's color, at partial opacity
 
 const REACH = 16; // how far the cloth swings up and down at the free end
+const OVERTONE = 0.35; // size of the second, faster ripple, relative to the first
 const CYCLES = 2.2; // ripples across the flag's length
 const SECONDS_PER_RIPPLE = 3.6; // how long a ripple takes to travel one of its own lengths
 const MAX_SHADE = 0.3;
 const STEEPEST = 0.2; // the slope that gets the full shade: about the steepest the cloth gets at the free end
 
 const [LEFT, , WIDTH, HEIGHT] = LIFTKIT_LOGO.viewBox.split(" ").map(Number);
+// Room above and below the logo for the ripples (the most the cloth can swing, plus a little), or the viewBox would clip them
+const MARGIN = Math.ceil(REACH * (1 + OVERTONE)) + 2;
 const BOTTOM = HEIGHT + 60; // the cloth hangs past the logo, so its swing never uncovers a letter
 const POINTS = 90; // along the flag, for each wavy edge
 const SHADE_STOPS = 100; // color stops along the one gradient that carries the shading
@@ -37,7 +40,7 @@ function swing(x: number, seconds: number): number {
   const pinned = 0.12 + 0.88 * along; // nearly still at the pole
   const phase = 2 * Math.PI * (CYCLES * along - seconds / SECONDS_PER_RIPPLE);
   // A second, faster ripple riding on the first keeps it from looking like a plain sine
-  return REACH * pinned * (Math.sin(phase) + 0.35 * Math.sin(1.7 * phase + 1));
+  return REACH * pinned * (Math.sin(phase) + OVERTONE * Math.sin(1.7 * phase + 1));
 }
 
 /** How steeply the cloth tilts at x, as rise over run. */
@@ -152,7 +155,7 @@ export function WaveLogo(props: ComponentProps<"svg">) {
   }, []);
 
   return (
-    <svg ref={svgRef} viewBox={LIFTKIT_LOGO.viewBox} role="img" aria-label="LiftKit" {...props}>
+    <svg ref={svgRef} viewBox={`${LEFT} ${-MARGIN} ${WIDTH} ${HEIGHT + 2 * MARGIN}`} role="img" aria-label="LiftKit" {...props}>
       <defs>
         <clipPath id="wave-logo-clip">
           <path ref={clipRef} d={logoPath(0)} />
