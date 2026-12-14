@@ -12,6 +12,10 @@
   width: 100%;
 }
 
+.w-100vw {
+  width: 100vw;
+}
+
 .max-w-min {
   max-width: min-content;
 }
