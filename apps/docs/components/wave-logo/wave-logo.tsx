@@ -158,7 +158,7 @@ export function WaveLogo(props: ComponentProps<"svg">) {
     <svg ref={svgRef} viewBox={`${LEFT} ${-MARGIN} ${WIDTH} ${HEIGHT + 2 * MARGIN}`} role="img" aria-label="LiftKit" {...props}>
       <defs>
         <clipPath id="wave-logo-clip">
-          <path ref={clipRef} d={logoPath(0)} />
+          <path ref={clipRef} clipRule="evenodd" d={logoPath(0)} />
         </clipPath>
         {/* One gradient across the flag, rather than slices: slices leave seams where they meet */}
         <linearGradient ref={shadeRef} id="wave-logo-shade">
