@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ComponentProps } from "react";
 import { LIFTKIT_LOGO } from "@/components/liftkit-logo";
+import "./wave-logo.css";
 
 /*
  * Docs-only, not a LiftKit component: the home hero's big LiftKit lockup, filled with a three-striped flag waving in the
@@ -107,7 +108,7 @@ function logoPath(seconds: number): string {
 
 const STRIPE_HEIGHT = HEIGHT / STRIPES.length;
 
-export function WaveLogo(props: ComponentProps<"svg">) {
+export function WaveLogo({ className, ...props }: ComponentProps<"svg">) {
   const secondPathRef = useRef<SVGPathElement>(null);
   const thirdPathRef = useRef<SVGPathElement>(null);
   const clipRef = useRef<SVGPathElement>(null);
@@ -155,7 +156,7 @@ export function WaveLogo(props: ComponentProps<"svg">) {
   }, []);
 
   return (
-    <svg ref={svgRef} viewBox={`${LEFT} ${-MARGIN} ${WIDTH} ${HEIGHT + 2 * MARGIN}`} role="img" aria-label="LiftKit" {...props}>
+    <svg ref={svgRef} viewBox={`${LEFT} ${-MARGIN} ${WIDTH} ${HEIGHT + 2 * MARGIN}`} role="img" aria-label="LiftKit" className={className ? `wave-logo ${className}` : "wave-logo"} {...props}>
       <defs>
         <clipPath id="wave-logo-clip">
           <path ref={clipRef} clipRule="evenodd" d={logoPath(0)} />

@@ -1,0 +1,17 @@
+/* A comet's tail behind the home logo: five ghosts trailing toward the bottom left, each fainter than the one before.
+   A CSS filter does it: every drop-shadow is cast by the picture so far (the logo and the ghosts already added), so the
+   ghosts repeat at whole steps from the logo and fade off on their own. The ghost at each step is the color of that
+   step's shadow, which walks the tail through the theme's tones. The filter runs on the logo as it ripples, so the
+   ghosts ripple with it.
+   --wave-logo-step is the gap between ghosts: across, then down. */
+.wave-logo {
+  --wave-logo-step-x: -0.9vw;
+  --wave-logo-step-y: 0.6vw;
+  --wave-logo-ghost: 45%; /* how much of its color each shadow keeps */
+  overflow: visible;
+  filter: drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-primary) var(--wave-logo-ghost), transparent))
+    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-secondary) var(--wave-logo-ghost), transparent))
+    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-tertiary) var(--wave-logo-ghost), transparent))
+    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-primaryfixeddim) var(--wave-logo-ghost), transparent))
+    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-tertiaryfixeddim) var(--wave-logo-ghost), transparent));
+}
