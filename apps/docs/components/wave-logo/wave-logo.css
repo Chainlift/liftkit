@@ -1,17 +1,17 @@
-/* A comet's tail behind the home logo: five ghosts trailing toward the bottom left, each fainter than the one before.
-   A CSS filter does it: every drop-shadow is cast by the picture so far (the logo and the ghosts already added), so the
-   ghosts repeat at whole steps from the logo and fade off on their own. The ghost at each step is the color of that
-   step's shadow, which walks the tail through the theme's tones. The filter runs on the logo as it ripples, so the
-   ghosts ripple with it.
-   --wave-logo-step is the gap between ghosts: across, then down. */
+/* A solid extrusion behind the home logo, running toward the bottom left, like the letters are cut from a thick slab.
+   A CSS filter does it: every drop-shadow is cast by the picture so far (the logo and the copies already added). So
+   shadows at 1, 2, 4, 8 and 16 times a tiny step add opaque copies at every step from 1 to 31, packed so close they
+   fuse into one solid body. Each shadow is a little darker than the last, so the extrusion shades with depth. The
+   filter runs on the logo as it ripples, so the extrusion ripples with it.
+   --wave-logo-step-x and -y are the smallest step. Keep it near a pixel, or gaps show between the copies. */
 .wave-logo {
-  --wave-logo-step-x: -0.9vw;
-  --wave-logo-step-y: 0.6vw;
-  --wave-logo-ghost: 45%; /* how much of its color each shadow keeps */
+  --wave-logo-step-x: -0.07vw;
+  --wave-logo-step-y: 0.05vw;
+  --wave-logo-side: var(--lk-primary); /* the extrusion's color */
   overflow: visible;
-  filter: drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-primary) var(--wave-logo-ghost), transparent))
-    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-secondary) var(--wave-logo-ghost), transparent))
-    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-tertiary) var(--wave-logo-ghost), transparent))
-    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-primaryfixeddim) var(--wave-logo-ghost), transparent))
-    drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--lk-tertiaryfixeddim) var(--wave-logo-ghost), transparent));
+  filter: drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 20%))
+    drop-shadow(calc(var(--wave-logo-step-x) * 2) calc(var(--wave-logo-step-y) * 2) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 30%))
+    drop-shadow(calc(var(--wave-logo-step-x) * 4) calc(var(--wave-logo-step-y) * 4) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 40%))
+    drop-shadow(calc(var(--wave-logo-step-x) * 8) calc(var(--wave-logo-step-y) * 8) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 50%))
+    drop-shadow(calc(var(--wave-logo-step-x) * 16) calc(var(--wave-logo-step-y) * 16) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 60%));
 }
