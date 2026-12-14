@@ -7,11 +7,88 @@
 .wave-logo {
   --wave-logo-step-x: -0.07vw;
   --wave-logo-step-y: 0.05vw;
-  --wave-logo-side: var(--lk-primary); /* the extrusion's color */
+  --wave-logo-side: var(
+    --lk-surfacecontainerhighest
+  ); /* the extrusion's color */
   overflow: visible;
-  filter: drop-shadow(var(--wave-logo-step-x) var(--wave-logo-step-y) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 20%))
-    drop-shadow(calc(var(--wave-logo-step-x) * 2) calc(var(--wave-logo-step-y) * 2) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 30%))
-    drop-shadow(calc(var(--wave-logo-step-x) * 4) calc(var(--wave-logo-step-y) * 4) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 40%))
-    drop-shadow(calc(var(--wave-logo-step-x) * 8) calc(var(--wave-logo-step-y) * 8) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 50%))
-    drop-shadow(calc(var(--wave-logo-step-x) * 16) calc(var(--wave-logo-step-y) * 16) 0 color-mix(in srgb, var(--wave-logo-side), var(--lk-scrim) 60%));
+  filter: drop-shadow(
+      var(--wave-logo-step-x) var(--wave-logo-step-y) 0
+        color-mix(
+          in srgb,
+          var(--wave-logo-side),
+          var(--lk-surfacecontainerhighest) 100%
+        )
+    )
+    drop-shadow(
+      calc(var(--wave-logo-step-x) * 2) calc(var(--wave-logo-step-y) * 2) 0
+        color-mix(
+          in srgb,
+          var(--wave-logo-side),
+          var(--lk-surfacecontainerhighest) 100%
+        )
+    )
+    drop-shadow(
+      calc(var(--wave-logo-step-x) * 4) calc(var(--wave-logo-step-y) * 4) 0
+        color-mix(
+          in srgb,
+          var(--wave-logo-side),
+          var(--lk-surfacecontainerhighest) 100%
+        )
+    )
+    drop-shadow(
+      calc(var(--wave-logo-step-x) * 8) calc(var(--wave-logo-step-y) * 8) 0
+        color-mix(
+          in srgb,
+          var(--wave-logo-side),
+          var(--lk-surfacecontainerhighest) 100%
+        )
+    )
+    drop-shadow(
+      calc(var(--wave-logo-step-x) * 16) calc(var(--wave-logo-step-y) * 16) 0
+        color-mix(
+          in srgb,
+          var(--wave-logo-side),
+          var(--lk-surfacecontainerhighest) 60%
+        )
+    );
+}
+
+/* The mesh gradient's blobs (wave-logo.tsx) wander slowly back and forth and swell a little, each on its own loop. */
+.wave-logo-blob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: wave-logo-wander;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes wave-logo-wander {
+  to {
+    transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px))
+      scale(var(--grow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-logo-blob {
+    animation: none;
+  }
+}
+
+/* Two drawings, swapped at the width where the site's header collapses (992px, like site-header.css): the wide lockup
+   above it, and below it the square mark, which holds up better when narrow. The page renders both. A hidden one stops
+   drawing itself (wave-logo.tsx), so it costs nothing. */
+.wave-logo[data-drawing="square"] {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .wave-logo[data-drawing="wide"] {
+    display: none;
+  }
+
+  .wave-logo[data-drawing="square"] {
+    display: revert;
+  }
 }
