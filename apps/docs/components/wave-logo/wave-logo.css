@@ -75,20 +75,3 @@
     animation: none;
   }
 }
-
-/* Two drawings, swapped at the width where the site's header collapses (992px, like site-header.css): the wide lockup
-   above it, and below it the square mark, which holds up better when narrow. The page renders both. A hidden one stops
-   drawing itself (wave-logo.tsx), so it costs nothing. */
-.wave-logo[data-drawing="square"] {
-  display: none;
-}
-
-@media (max-width: 992px) {
-  .wave-logo[data-drawing="wide"] {
-    display: none;
-  }
-
-  .wave-logo[data-drawing="square"] {
-    display: revert;
-  }
-}

@@ -7,15 +7,6 @@ export const LIFTKIT_LOGO = {
 };
 
 /**
- * The square LiftKit mark (the rising A on its own), with the transparent padding of its square artwork. Used in place of
- * the lockup where the page is too narrow for it. Fill with the even-odd rule, like the lockup.
- */
-export const LIFTKIT_MARK = {
-  viewBox: "0 0 1081 1081",
-  path: "M435.12,689.71L270,855.16L119.74,855.16L654.16,319.7C713.3,260.45 793.5,227.16 877.12,227.16L959.74,227.16L959.74,333.62L877.12,333.62C873.02,333.62 868.59,333.86 863.88,334.34L863.88,855.16L786.76,855.16L786.76,356.53C765.35,366.41 744.91,379.32 729.29,394.97L688.06,436.28L688.06,855.16L610.94,855.16L610.94,513.55L512.24,612.45L512.24,855.16L435.12,855.16L435.12,689.71Z",
-};
-
-/**
  * The LiftKit lockup (wordmark). Filled with currentColor, so it takes its color from the text color
  * around it, e.g. a `color-primary` class, and follows the theme and dark mode.
  */

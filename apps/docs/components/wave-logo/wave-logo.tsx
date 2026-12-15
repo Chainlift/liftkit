@@ -6,7 +6,7 @@ import {
   type ComponentProps,
   type CSSProperties,
 } from "react";
-import { LIFTKIT_LOGO, LIFTKIT_MARK } from "@/components/liftkit-logo";
+import { LIFTKIT_LOGO } from "@/components/liftkit-logo";
 import "./wave-logo.css";
 
 /*
@@ -14,9 +14,7 @@ import "./wave-logo.css";
  * flag's stripes) and rippling like cloth in a breeze. The logo's outline is a clip path, so the fill only shows inside
  * the letters; the outline itself ripples with the cloth.
  *
- * There are two drawings to choose from: the wide lockup, and the square mark that stands in for it where the page is too
- * narrow (wave-logo.css swaps them at 992px; the page renders both). Everything is tuned on the lockup, in its own units
- * (about 977 wide and 151 tall), and scaled to fit the other drawing's ink.
+ * Sizes are in the logo's own units (about 977 wide and 151 tall).
  *
  * The flag is pinned at its left edge, like it's on a pole, and swings more the further it is from it. Ripples travel
  * toward the free end. Each one is shaded darker on the side that tips away from the light, which is what makes the cloth
@@ -304,26 +302,18 @@ function createArt(drawing: Drawing) {
   };
 }
 
-const ARTS = {
-  /** The lockup: LIFTKIT with its mark */
-  wide: createArt(LIFTKIT_LOGO),
-  /** The mark on its own, in a square */
-  square: createArt(LIFTKIT_MARK),
-};
+const ART = createArt(LIFTKIT_LOGO);
 
 export function WaveLogo({
   className,
   variant = "mesh",
-  drawing = "wide",
   ...props
 }: ComponentProps<"svg"> & {
   /** What fills the letters: a slowly shifting mesh gradient, or scrolling flag stripes. @default "mesh" */
   variant?: "mesh" | "stripes";
-  /** The drawing: the wide lockup, or the square mark. The page shows the wide one above 992px and the square one below. @default "wide" */
-  drawing?: "wide" | "square";
 }) {
-  const art = ARTS[drawing];
-  const id = `wave-logo-${drawing}`; // each drawing has its own gradients and clip, since the page can hold both
+  const art = ART;
+  const id = "wave-logo";
   const backdropRef = useRef<SVGRectElement>(null);
   const stripesRef = useRef<SVGGElement>(null);
   const clipRef = useRef<SVGPathElement>(null);
@@ -373,7 +363,7 @@ export function WaveLogo({
         frame = requestAnimationFrame(draw);
     };
 
-    // Stop drawing while the hero is scrolled out of view, or this drawing is hidden (display: none never intersects)
+    // Stop drawing while the hero is scrolled out of view
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
@@ -400,7 +390,6 @@ export function WaveLogo({
       role="img"
       aria-label="LiftKit"
       className={className ? `wave-logo ${className}` : "wave-logo"}
-      data-drawing={drawing}
       {...props}
     >
       <defs>
