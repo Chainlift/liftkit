@@ -10,6 +10,9 @@
   position: relative;
   border-radius: 100em;
   padding: var(--lk-base-xs);
+  /* A floor for touch screens (0 for a mouse), so the button stays easy to tap at any font size or scale factor */
+  min-inline-size: var(--lk-touch-target);
+  min-block-size: var(--lk-touch-target);
   font-weight: 500;
   background: none;
   overflow: hidden;
