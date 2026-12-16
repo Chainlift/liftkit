@@ -1,0 +1,40 @@
+/* The Intro page's mosaic (mini-mosaic.tsx): components on an 8 by 5 grid of square cells, packed close, and nothing else:
+   no backgrounds, borders, textures or clipping. Every size comes from a LiftKit token or the grid itself. */
+.pop-frame {
+  /* the display measures itself against this: container units on an element refer to its container */
+  container-type: inline-size;
+}
+
+.pop-board {
+  --pop-columns: 8;
+  --pop-gap: var(--lk-base-3xs);
+  display: grid;
+  grid-template-columns: repeat(var(--pop-columns), 1fr);
+  /* square cells: the width less the gaps, over the number of columns */
+  grid-auto-rows: calc(
+    (100cqw - (var(--pop-columns) - 1) * var(--pop-gap)) / var(--pop-columns)
+  );
+  gap: var(--pop-gap);
+}
+
+/* A component keeps its own shape and sits in the middle of its place. Everything in LiftKit is measured in ems, so the
+   font size (a percentage of the display's width) is the component's size. */
+.pop-piece {
+  place-self: center;
+  font-size: calc(var(--pop-size) * 1cqw);
+}
+
+/* Bars and fields (sliders, progress bars, text inputs and text areas) run most of the way across their place */
+.pop-piece:is(
+  [data-slot="slider"],
+  [data-slot="progress"],
+  [data-slot="input"],
+  [data-lk-component="textarea"]
+) {
+  width: 92%;
+}
+
+/* A text area keeps the size the display gave it, rather than letting a drag change it */
+.pop-piece[data-lk-component="textarea"] {
+  resize: none;
+}
