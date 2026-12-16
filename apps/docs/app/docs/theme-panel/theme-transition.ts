@@ -20,6 +20,7 @@ export function swapTheme(update: () => void) {
   const startViewTransition = (
     document as Document & {
       startViewTransition?: (callback: () => Promise<void>) => {
+        ready: Promise<unknown>;
         finished: Promise<unknown>;
       };
     }
@@ -46,8 +47,13 @@ export function swapTheme(update: () => void) {
       new Promise((resolve) => setTimeout(resolve, FONT_WAIT_MS)),
     ]);
   });
-  transition.finished.finally(() => {
-    delete root.dataset.themeSwap;
-    root.style.removeProperty("--theme-swap-duration");
-  });
+  // If the browser can't take a snapshot (say, two elements share a name) it skips the animation; the theme still
+  // changes, so the rejections are swallowed rather than reported as errors
+  transition.ready.catch(() => {});
+  transition.finished
+    .catch(() => {})
+    .finally(() => {
+      delete root.dataset.themeSwap;
+      root.style.removeProperty("--theme-swap-duration");
+    });
 }
