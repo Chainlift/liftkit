@@ -24,7 +24,17 @@
   font-size: calc(var(--pop-size) * 1cqw);
 }
 
-/* Bars (sliders and meters) run most of the way across their place */
-.pop-piece:is([data-slot="slider"], [data-slot="meter"]) {
+/* Bars and fields (sliders, progress bars, text inputs and text areas) run most of the way across their place */
+.pop-piece:is(
+  [data-slot="slider"],
+  [data-slot="progress"],
+  [data-slot="input"],
+  [data-lk-component="textarea"]
+) {
   width: 92%;
+}
+
+/* A text area keeps the size the display gave it, rather than letting a drag change it */
+.pop-piece[data-lk-component="textarea"] {
+  resize: none;
 }

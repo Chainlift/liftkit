@@ -2,13 +2,20 @@
 
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
+  Avatar,
+  Badge,
+  Button,
   Checkbox,
   CheckboxIndicator,
   Icon,
   IconButton,
-  Meter,
-  MeterIndicator,
-  MeterTrack,
+  Input,
+  Progress,
+  ProgressIndicator,
+  ProgressTrack,
+  Radio,
+  RadioGroup,
+  RadioIndicator,
   Slider,
   SliderControl,
   SliderIndicator,
@@ -16,15 +23,16 @@ import {
   SliderTrack,
   Switch,
   SwitchThumb,
+  Textarea,
   Toggle,
-  ToggleGroup,
 } from "liftkit";
 import "./mini-mosaic.css";
 
 /**
  * Docs-only: a mosaic made of nothing but live LiftKit components, for the top of the Intro page. The components are
  * laid out on an 8 by 5 grid at a few sizes, each one filling most of its place in the grid, packed close with nothing
- * between them: no tiles, backgrounds or decoration, and nothing clipped. The color comes from the components
+ * between them: no tiles, backgrounds or decoration, and nothing clipped. Every component appears once: no two pieces
+ * are the same component (so there is a single Icon in it, inside the checkbox, and no groups of repeated parts). The color comes from the components
  * themselves (their color props and parts), so the display follows the theme.
  *
  * Each component's size is its font size (everything in LiftKit is measured in ems), set as a percentage of the
@@ -49,36 +57,35 @@ const PIECES: Piece[] = [
     ),
   },
   {
-    at: [4, 3, 1, 1],
-    size: 4.5,
+    at: [4, 2, 1, 1],
+    size: 4.8,
     render: (p) => (
-      <ToggleGroup aria-label="Style" defaultValue={["bold"]} {...p}>
-        <Toggle value="bold" aria-label="Bold">
-          <Icon name="bold" />
-        </Toggle>
-        <Toggle value="italic" aria-label="Italic">
-          <Icon name="italic" />
-        </Toggle>
-        <Toggle value="underline" aria-label="Underline">
-          <Icon name="underline" />
-        </Toggle>
-      </ToggleGroup>
+      <Badge color="error" startIcon="sparkles" label="NEW" {...p} />
+    ),
+  },
+  {
+    at: [6, 1, 1, 1],
+    size: 4.8,
+    render: (p) => (
+      <Toggle value="bold" defaultPressed aria-label="Bold" {...p}>
+        B
+      </Toggle>
     ),
   },
   {
     at: [7, 1, 1, 1],
-    size: 4.8,
-    render: (p) => (
-      <IconButton iconName="heart" color="error" aria-label="Heart" {...p} />
-    ),
+    size: 3.8,
+    render: (p) => <Avatar {...p}>LK</Avatar>,
   },
   {
-    at: [8, 1, 1, 2],
-    size: 4.8,
+    at: [8, 1, 1, 1],
+    size: 7,
     render: (p) => (
-      <Switch defaultChecked aria-label="Switch" {...p}>
-        <SwitchThumb />
-      </Switch>
+      <RadioGroup defaultValue="on" aria-label="Radio" {...p}>
+        <Radio value="on">
+          <RadioIndicator />
+        </Radio>
+      </RadioGroup>
     ),
   },
   {
@@ -93,60 +100,23 @@ const PIECES: Piece[] = [
     ),
   },
   {
-    at: [6, 2, 2, 1],
-    size: 10,
+    at: [6, 3, 2, 2],
+    size: 5,
     render: (p) => (
-      <Meter value={74} aria-label="Meter" {...p}>
-        <MeterTrack>
-          <MeterIndicator className="bg-tertiary" />
-        </MeterTrack>
-      </Meter>
-    ),
-  },
-  {
-    at: [6, 1, 3, 1],
-    size: 4.8,
-    render: (p) => (
-      <IconButton iconName="sun" color="warning" aria-label="Sun" {...p} />
-    ),
-  },
-  {
-    at: [7, 2, 3, 1],
-    size: 3.3,
-    render: (p) => (
-      <div
-        className={`flex-h items-center gap-xs ${p.className}`}
-        style={p.style}
-      >
-        <IconButton iconName="cloud" color="info" aria-label="Cloud" />
-        <IconButton iconName="leaf" color="success" aria-label="Leaf" />
-        <IconButton iconName="moon" color="tertiary" aria-label="Moon" />
-      </div>
+      <Textarea rows={2} placeholder="Notes" aria-label="Notes" {...p} />
     ),
   },
   {
     at: [1, 2, 4, 2],
     size: 9.7,
     render: (p) => (
-      <Switch aria-label="Switch" {...p}>
+      <Switch defaultChecked aria-label="Switch" {...p}>
         <SwitchThumb />
       </Switch>
     ),
   },
   {
-    at: [3, 1, 4, 1],
-    size: 4.8,
-    render: (p) => (
-      <IconButton
-        iconName="sparkles"
-        color="secondary"
-        aria-label="Sparkles"
-        {...p}
-      />
-    ),
-  },
-  {
-    at: [4, 3, 4, 1],
+    at: [3, 3, 4, 1],
     size: 7,
     render: (p) => (
       <Slider defaultValue={48} {...p}>
@@ -160,43 +130,27 @@ const PIECES: Piece[] = [
     ),
   },
   {
-    at: [7, 2, 4, 2],
-    size: 9.5,
+    at: [6, 3, 4, 1],
+    size: 4.6,
     render: (p) => (
-      <IconButton iconName="zap" color="tertiary" aria-label="Zap" {...p} />
+      <Button color="tertiary" startIcon="rocket" label="Launch" {...p} />
     ),
   },
   {
-    at: [3, 1, 5, 1],
-    size: 6.9,
+    at: [3, 3, 5, 1],
+    size: 10,
     render: (p) => (
-      <Checkbox aria-label="Checkbox" {...p}>
-        <CheckboxIndicator>
-          <Icon name="check" width="0.8em" height="0.8em" />
-        </CheckboxIndicator>
-      </Checkbox>
+      <Progress value={42} aria-label="Progress" {...p}>
+        <ProgressTrack>
+          <ProgressIndicator className="bg-info" />
+        </ProgressTrack>
+      </Progress>
     ),
   },
   {
-    at: [4, 1, 5, 1],
+    at: [6, 3, 5, 1],
     size: 4.8,
-    render: (p) => (
-      <IconButton iconName="flame" color="error" aria-label="Flame" {...p} />
-    ),
-  },
-  {
-    at: [5, 2, 5, 1],
-    size: 7,
-    render: (p) => (
-      <Slider defaultValue={35} {...p}>
-        <SliderControl>
-          <SliderTrack>
-            <SliderIndicator className="bg-info" />
-            <SliderThumb aria-label="Brightness" />
-          </SliderTrack>
-        </SliderControl>
-      </Slider>
-    ),
+    render: (p) => <Input placeholder="Type here" aria-label="Text" {...p} />,
   },
 ];
 
