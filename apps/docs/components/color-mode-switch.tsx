@@ -15,7 +15,7 @@ export function ColorModeSwitch() {
   return (
     <Switch
       // The font class sizes the whole switch: its track, thumb and icon
-      className="title3"
+      className="title2"
       aria-label="Dark mode"
       checked={scheme === "dark"}
       // While Color scheme is locked to light or dark there is nothing to switch; the switch rests on the locked mode

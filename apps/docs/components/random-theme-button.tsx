@@ -32,7 +32,7 @@ export function RandomThemeButton() {
       tooltipContent="Random theme"
       iconName="dices"
       aria-label="Random theme"
-      fontClass="title3"
+      fontClass="title2"
       onClick={randomTheme}
     />
   );
