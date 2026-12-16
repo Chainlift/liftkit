@@ -74,15 +74,16 @@ The heading gets two utility classes:
 
 The heading level (`h2`, `h3`, and so on) doesn't change the styling. The class controls the appearance, so choose the level based on the document's structure.
 
-## Step 5: Style the paragraph
+## Step 5: Style the paragraph and space the content
 
-The paragraph already gets LiftKit's body style by default, so it doesn't need a body class. Change its color, and add a bottom margin to separate it from the form:
+The paragraph already gets LiftKit's body style by default, so it doesn't need a body class. Change its color, then wrap the paragraph, the form, and the button row in a column that spaces them out with a gap:
 
 <CodePreview file="build-a-card/steps/step-5.tsx">
   <Step5 />
 </CodePreview>
 
-`color-onsurfacelow` overrides only the text color. The body typography stays in place. Give the `Form` a `mb-md` too, so the input doesn't sit against the buttons.
+- `color-onsurfacelow` overrides only the text color. The body typography stays in place.
+- The wrapper is a plain `<div>` with utility classes. `flex-v` stacks its children in a column, and `gap-md` puts the same space between each pair of them, so the paragraph, the form, and the buttons are spaced in one place instead of a margin on each.
 
 ## Step 6: Leave the input alone
 
