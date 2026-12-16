@@ -70,6 +70,11 @@
   --lk-base-xl-unitless: calc(var(--lk-base-lg-unitless) * var(--lk-scalefactor));
   --lk-base-2xl-unitless: calc(var(--lk-base-xl-unitless) * var(--lk-scalefactor));
 
+  /* The smallest a touch target gets: a floor for the size of anything you tap. It's 0 for a mouse, which needs none, and
+     is set under (pointer: coarse) below. A part sets min-inline-size and min-block-size to it, so it only grows on a
+     touch screen. */
+  --lk-touch-target: 0;
+
   /*Increments*/
 
   /* Colors */
@@ -547,6 +552,14 @@
   --lk-labelBoxHeight: calc(var(--lk-label-font-size) * var(--lk-label-line-height));
   --lk-captionBoxHeight: calc(var(--lk-caption-font-size) * var(--lk-caption-line-height));
   --lk-caplineBoxHeight: calc(var(--lk-capline-font-size) * var(--lk-capline-line-height));
+}
+
+/* On a touch screen the floor is the xl size plus an eighth step, measured from the root font size instead of the
+   element's, so every control gets the same one and it follows the scale factor. That's about 44px at the defaults. */
+@media (pointer: coarse) {
+  :root {
+    --lk-touch-target: calc(var(--lk-base-xl-unitless) * var(--lk-eighthstep) * var(--lk-base-font-size));
+  }
 }
 
 @media (prefers-color-scheme: dark) {
