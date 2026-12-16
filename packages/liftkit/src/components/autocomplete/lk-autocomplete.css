@@ -103,8 +103,9 @@
   color: var(--lk-onsurfacevariant);
 }
 
-/* Placeholder text: onsurfacelowest at full opacity (browsers fade it by default; Firefox applies its own opacity) */
-:where([data-slot="autocomplete-input"])::placeholder {
-  color: var(--lk-onsurfacelowest);
+/* Placeholder text: onsurfacelow at full opacity (browsers fade it by default). Not wrapped in :where(), so it beats
+   normalize.css's placeholder rule whichever stylesheet loads first. */
+[data-slot="autocomplete-input"]::placeholder {
+  color: var(--lk-onsurfacelow);
   opacity: 1;
 }
