@@ -4,11 +4,12 @@
    utility class on the same element. */
 @media (max-width: 992px) {
   .random-slogan.home-slogan {
-    --lk-fc-line-height: var(--lk-heading-line-height);
-    letter-spacing: var(--lk-heading-letter-spacing);
-    font-size: var(--lk-heading-font-size);
-    font-weight: var(--lk-heading-bold-font-weight);
-    line-height: var(--lk-heading-line-height);
+    --lk-fc-line-height: var(--lk-title2-line-height);
+ letter-spacing: var(--lk-title2-letter-spacing);
+    font-size: var(--lk-title2-font-size);
+    font-weight: var(--lk-title2-bold-font-weight);
+    line-height: var(--lk-title2-line-height);
+
   }
 
   .lk-btn.home-cta {
@@ -17,5 +18,20 @@
     font-size: var(--lk-title3-font-size);
     font-weight: var(--lk-title3-font-weight);
     line-height: var(--lk-title3-line-height);
+  }
+}
+
+/* The two buttons under the slogan: side by side in equal columns, and one above the other (still equal) at mobile
+   widths. A grid's fr columns come out as wide as the widest button, so the pair stays balanced at any label length or
+   font size, and the grid only takes the width it needs. */
+.home-ctas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--lk-base-sm);
+}
+
+@media (max-width: 992px) {
+  .home-ctas {
+    grid-template-columns: 1fr;
   }
 }
