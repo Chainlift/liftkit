@@ -303,6 +303,7 @@ function AnnounceButton() {
   const toasts = useToastManager();
   return (
     <Button
+      color="secondarycontainer"
       startIcon="megaphone"
       onClick={() =>
         toasts.add({
