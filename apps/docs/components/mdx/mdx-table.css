@@ -1,0 +1,5 @@
+/* Markdown tables lay their columns out automatically: each column takes the width its content asks for, and the extra
+   room is shared out, instead of every column getting an equal share. */
+.mdx-table [data-lk-component="table"] {
+  table-layout: auto;
+}
