@@ -16,7 +16,10 @@ export default function Home() {
       <Section className="bg-surface text-align-center" padding="lg">
         <Container maxWidth="none" className="items-center">
           <div className="flex-v " style={{ width: "100vw" }}>
-            <WaveLogo className="self-center mb-lg" style={{ width: "95vw" }} />
+            <WaveLogo
+              className="home-logo self-center mb-lg"
+              style={{ width: "95vw" }}
+            />
             <RandomSlogan className="home-slogan relative display2-bold mt-sm mb-md color-secondary" />
           </div>
           <div>
