@@ -91,9 +91,9 @@ export function SiteHeader({
 
   return (
     // A grid (logo, page links, actions): the page links are centered, and the actions sit at the right edge
-    <div ref={headerRef} className="site-header">
+    <div ref={headerRef} className={pathname === "/" ? "site-header site-header-home" : "site-header"}>
       <div
-        className="site-header-wide p-xs display-grid items-center gap-md "
+        className="site-header-wide px-xs py-sm display-grid items-center gap-md "
         style={{ gridTemplateColumns: "minmax(auto, 1fr) auto minmax(auto, 1fr)" }}
       >
         <NavigationMenu>
@@ -112,7 +112,7 @@ export function SiteHeader({
         </NavigationMenu>
 
         {/* The page links, centered in the middle column */}
-        <NavigationMenu style={{ justifySelf: "center" }}>
+        <NavigationMenu className="py-xs" style={{ justifySelf: "center" }}>
           <NavigationMenuList className="gap-sm justify-between">
             {PAGES.map(({ label, href, isActive }) => (
               <NavigationMenuItem key={href}>

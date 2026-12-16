@@ -33,7 +33,7 @@ export function CustomizePanelButton() {
           <IconButton
             variant="text"
             iconName="palette"
-            iconSizeModifier="halfstep"
+            fontClass="title2"
             aria-label="Open Customize panel"
             showTooltip
             tooltipContent="Customize panel"
