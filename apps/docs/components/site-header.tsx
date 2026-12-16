@@ -93,7 +93,7 @@ export function SiteHeader({
     // A grid (logo, page links, actions): the page links are centered, and the actions sit at the right edge
     <div ref={headerRef} className={pathname === "/" ? "site-header site-header-home" : "site-header"}>
       <div
-        className="site-header-wide p-xs display-grid items-center gap-md "
+        className="site-header-wide px-xs py-sm display-grid items-center gap-md "
         style={{ gridTemplateColumns: "minmax(auto, 1fr) auto minmax(auto, 1fr)" }}
       >
         <NavigationMenu>

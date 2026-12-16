@@ -89,7 +89,7 @@ export function SiteMobileMenu({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <div
-        className="p-xs display-grid items-center gap-md"
+        className="px-xs py-sm display-grid items-center gap-md"
         style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
       >
         <DialogTrigger render={<IconButton variant="text" iconName="menu" aria-label="Menu" fontClass="title3" />} />
@@ -104,7 +104,7 @@ export function SiteMobileMenu({
       <DialogPortal>
         <DialogPopup style={FULL_SCREEN} className="flex-v">
           <DialogTitle className="sr-only">Menu</DialogTitle>
-          <div className="p-xs flex-h items-center justify-between gap-md">
+          <div className="px-xs py-sm flex-h items-center justify-between gap-md">
             <DialogClose render={<Button variant="text" startIcon="x" label="Menu" />} />
             {actions}
           </div>
