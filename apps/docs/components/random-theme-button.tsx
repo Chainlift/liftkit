@@ -41,5 +41,5 @@ export function RandomThemeButton() {
 /** Docs-only: a labelled button that does what RandomThemeButton does. Other props go to the Button. */
 export function RandomizeButton(props: ComponentProps<typeof Button>) {
   const randomTheme = useRandomTheme();
-  return <Button label="Randomize" onClick={randomTheme} {...props} />;
+  return <Button label="Try me!" onClick={randomTheme} {...props} />;
 }

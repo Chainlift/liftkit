@@ -30,7 +30,7 @@ export default function Home() {
                 nativeButton={false}
                 label="Make your own"
               ></Button>
-              <RandomizeButton fontClass="title2" variant="text" className="home-cta" />
+              <RandomizeButton fontClass="title2" variant="outline" className="home-cta" />
             </div>
           </div>
           <div>
