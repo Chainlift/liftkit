@@ -1,77 +1,30 @@
-/* The Intro page's pop art mosaic (mini-mosaic.tsx): 8 by 5 square cells, with the tiles packed in edge to edge, split
-   by thin dark seams like panels in a comic. Every size comes from a LiftKit token or the grid itself. */
+/* The Intro page's mosaic (mini-mosaic.tsx): components on an 8 by 5 grid of square cells, packed close, and nothing else:
+   no backgrounds, borders, textures or clipping. Every size comes from a LiftKit token or the grid itself. */
 .pop-frame {
-  /* the board measures its cells against this */
+  /* the display measures itself against this: container units on an element refer to its container */
   container-type: inline-size;
 }
 
 .pop-board {
   --pop-columns: 8;
-  --pop-seam: var(--lk-base-3xs);
+  --pop-gap: var(--lk-base-3xs);
   display: grid;
   grid-template-columns: repeat(var(--pop-columns), 1fr);
-  /* square cells: the width less the seams, over the number of columns */
+  /* square cells: the width less the gaps, over the number of columns */
   grid-auto-rows: calc(
-    (100cqw - (var(--pop-columns) - 1) * var(--pop-seam)) / var(--pop-columns)
+    (100cqw - (var(--pop-columns) - 1) * var(--pop-gap)) / var(--pop-columns)
   );
-  gap: var(--pop-seam);
-  /* the gaps show this, as the seams */
-  background-color: var(--lk-onsurface);
-  border: var(--pop-seam) solid var(--lk-onsurface);
-  border-radius: var(--lk-base-sm);
-  overflow: hidden;
+  gap: var(--pop-gap);
 }
 
-.pop-tile {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  /* the contents are sized from the tile's smaller side */
-  container-type: size;
+/* A component keeps its own shape and sits in the middle of its place. Everything in LiftKit is measured in ems, so the
+   font size (a percentage of the display's width) is the component's size. */
+.pop-piece {
+  place-self: center;
+  font-size: calc(var(--pop-size) * 1cqw);
 }
 
-/* Printed textures in the tile's own text color, faint, like ink */
-.pop-dots::before,
-.pop-stripes::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.pop-dots::before {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, currentColor 24%, transparent) 0 28%,
-    transparent 30%
-  );
-  background-size: 14cqmin 14cqmin;
-}
-
-.pop-stripes::before {
-  background-image: repeating-linear-gradient(
-    45deg,
-    color-mix(in srgb, currentColor 16%, transparent) 0 4cqmin,
-    transparent 4cqmin 10cqmin
-  );
-}
-
-/* What sits on a tile goes above its texture. The font size is --pop-size percent of the tile's smaller side, and the
-   components are all measured in ems, so they grow and shrink with it. */
-.pop-content {
-  position: relative;
-  font-size: calc(var(--pop-size) * 1cqmin);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Bars (sliders and meters) run most of the way across the tile */
-.pop-wide {
-  width: 78%;
-}
-
-.pop-wide > * {
-  width: 100%;
+/* Bars (sliders and meters) run most of the way across their place */
+.pop-piece:is([data-slot="slider"], [data-slot="meter"]) {
+  width: 92%;
 }

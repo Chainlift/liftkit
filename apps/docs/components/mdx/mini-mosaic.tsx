@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
   Checkbox,
   CheckboxIndicator,
@@ -22,27 +22,21 @@ import {
 import "./mini-mosaic.css";
 
 /**
- * Docs-only: a pop art mosaic of live LiftKit components for the top of the Intro page. Flat theme-colored tiles are
- * packed edge to edge on an 8 by 5 grid, in a few sizes, each holding one component with no text on it, and the
- * display follows the theme because every piece is a real component.
+ * Docs-only: a mosaic made of nothing but live LiftKit components, for the top of the Intro page. The components are
+ * laid out on an 8 by 5 grid at a few sizes, each one filling most of its place in the grid, packed close with nothing
+ * between them: no tiles, backgrounds or decoration, and nothing clipped. The color comes from the components
+ * themselves (their color props and parts), so the display follows the theme.
  *
- * Each tile's contents are sized from the tile (mini-mosaic.css sets the font size in units of the tile's smaller side),
- * so the components stay in proportion to their tile at any width and Scale Factor.
- *
- * Contrast: a component on a tile uses the container of the tile's color (or the reverse), since a role and its container
- * stay about 50 tone steps apart in light and dark mode and in any theme.
+ * Each component's size is its font size (everything in LiftKit is measured in ems), set as a percentage of the
+ * display's width (mini-mosaic.css), so the whole display scales with its width and the Scale Factor only nudges the
+ * proportions. The sizes below were worked out so each component is a bit smaller than its place.
  */
-type Tile = {
-  /** Where the tile sits: starting column, columns it spans, starting row, rows it spans (1 based) */
+type Piece = {
+  /** Where its place is: starting column, columns it spans, starting row, rows it spans (1 based) */
   at: [number, number, number, number];
-  color: string;
-  /** Printed texture on the tile */
-  pattern?: "dots" | "stripes";
-  /** The font size of the tile's contents, as a percentage of its smaller side: how big the component looks */
+  /** Its font size, as a percentage of the display's width: how big the component is */
   size: number;
-  /** A bar that runs across the tile (slider, meter) rather than sitting in the middle of it */
-  wide?: boolean;
-  content: ReactNode;
+  render: (props: { className: string; style: CSSProperties }) => ReactNode;
 };
 
 function CheckIcon() {
@@ -53,81 +47,20 @@ function CheckIcon() {
   );
 }
 
-const slider = (label: string, value: number) => (
-  <Slider defaultValue={value}>
-    <SliderControl>
-      <SliderTrack>
-        <SliderIndicator />
-        <SliderThumb aria-label={label} />
-      </SliderTrack>
-    </SliderControl>
-  </Slider>
-);
-
-const meter = (value: number) => (
-  <Meter value={value} aria-label="Meter">
-    <MeterTrack>
-      <MeterIndicator />
-    </MeterTrack>
-  </Meter>
-);
-
-const checkbox = (
-  <Checkbox defaultChecked aria-label="Checkbox">
-    <CheckboxIndicator>
-      <CheckIcon />
-    </CheckboxIndicator>
-  </Checkbox>
-);
-
-// Together these cover all 40 cells of the grid: columns 1 to 8 by rows 1 to 5
-const TILES: Tile[] = [
+// Together their places cover all 40 cells of the grid: columns 1 to 8 by rows 1 to 5
+const PIECES: Piece[] = [
   {
     at: [1, 3, 1, 3],
-    color: "primary",
-    pattern: "dots",
-    size: 30,
-    content: (
-      <IconButton iconName="star" color="primarycontainer" aria-label="Star" />
+    size: 14.5,
+    render: (p) => (
+      <IconButton iconName="star" color="primary" aria-label="Star" {...p} />
     ),
   },
   {
     at: [4, 3, 1, 1],
-    color: "secondarycontainer",
-    size: 34,
-    wide: true,
-    content: slider("Volume", 62),
-  },
-  {
-    at: [7, 1, 1, 1],
-    color: "tertiary",
-    size: 30,
-    content: (
-      <IconButton
-        iconName="heart"
-        color="tertiarycontainer"
-        aria-label="Heart"
-      />
-    ),
-  },
-  {
-    at: [8, 1, 1, 2],
-    color: "tertiarycontainer",
-    pattern: "stripes",
-    size: 30,
-    content: (
-      <Switch defaultChecked aria-label="Switch">
-        <SwitchThumb />
-      </Switch>
-    ),
-  },
-  {
-    at: [4, 2, 2, 2],
-    color: "secondary",
-    pattern: "stripes",
-    size: 22,
-    content: (
-      <ToggleGroup aria-label="Style" defaultValue={["bold"]}>
+    size: 4.5,
+    render: (p) => (
+      <ToggleGroup aria-label="Style" defaultValue={["bold"]} {...p}>
         <Toggle value="bold" aria-label="Bold">
           <Icon name="bold" />
         </Toggle>
@@ -141,129 +74,157 @@ const TILES: Tile[] = [
     ),
   },
   {
+    at: [7, 1, 1, 1],
+    size: 4.8,
+    render: (p) => (
+      <IconButton iconName="heart" color="error" aria-label="Heart" {...p} />
+    ),
+  },
+  {
+    at: [8, 1, 1, 2],
+    size: 4.8,
+    render: (p) => (
+      <Switch defaultChecked aria-label="Switch" {...p}>
+        <SwitchThumb />
+      </Switch>
+    ),
+  },
+  {
+    at: [4, 2, 2, 2],
+    size: 15,
+    render: (p) => (
+      <Checkbox defaultChecked aria-label="Checkbox" {...p}>
+        <CheckboxIndicator>
+          <CheckIcon />
+        </CheckboxIndicator>
+      </Checkbox>
+    ),
+  },
+  {
     at: [6, 2, 2, 1],
-    color: "primarycontainer",
-    size: 38,
-    wide: true,
-    content: meter(74),
+    size: 10,
+    render: (p) => (
+      <Meter value={74} aria-label="Meter" {...p}>
+        <MeterTrack>
+          <MeterIndicator className="bg-tertiary" />
+        </MeterTrack>
+      </Meter>
+    ),
   },
   {
     at: [6, 1, 3, 1],
-    color: "secondarycontainer",
-    size: 38,
-    content: checkbox,
+    size: 4.8,
+    render: (p) => (
+      <IconButton iconName="sun" color="warning" aria-label="Sun" {...p} />
+    ),
   },
   {
     at: [7, 2, 3, 1],
-    color: "primary",
-    size: 22,
-    content: (
-      <div className="flex-h items-center gap-xs">
-        <IconButton iconName="sun" color="primarycontainer" aria-label="Sun" />
-        <IconButton
-          iconName="moon"
-          color="secondarycontainer"
-          aria-label="Moon"
-        />
-        <IconButton
-          iconName="cloud"
-          color="tertiarycontainer"
-          aria-label="Cloud"
-        />
+    size: 3.3,
+    render: (p) => (
+      <div
+        className={`flex-h items-center gap-xs ${p.className}`}
+        style={p.style}
+      >
+        <IconButton iconName="cloud" color="info" aria-label="Cloud" />
+        <IconButton iconName="leaf" color="success" aria-label="Leaf" />
+        <IconButton iconName="moon" color="tertiary" aria-label="Moon" />
       </div>
     ),
   },
   {
     at: [1, 2, 4, 2],
-    color: "tertiary",
-    pattern: "dots",
-    size: 28,
-    content: (
-      <Switch className="display1" aria-label="Switch">
+    size: 9.7,
+    render: (p) => (
+      <Switch defaultChecked aria-label="Switch" {...p}>
         <SwitchThumb />
       </Switch>
     ),
   },
   {
     at: [3, 1, 4, 1],
-    color: "secondary",
-    size: 30,
-    content: (
+    size: 4.8,
+    render: (p) => (
       <IconButton
         iconName="sparkles"
-        color="secondarycontainer"
+        color="secondary"
         aria-label="Sparkles"
+        {...p}
       />
     ),
   },
   {
     at: [4, 3, 4, 1],
-    color: "secondarycontainer",
-    size: 38,
-    wide: true,
-    content: meter(48),
+    size: 7,
+    render: (p) => (
+      <Slider defaultValue={48} {...p}>
+        <SliderControl>
+          <SliderTrack>
+            <SliderIndicator className="bg-secondary" />
+            <SliderThumb aria-label="Volume" />
+          </SliderTrack>
+        </SliderControl>
+      </Slider>
+    ),
   },
   {
     at: [7, 2, 4, 2],
-    color: "primarycontainer",
-    pattern: "stripes",
-    size: 30,
-    content: <IconButton iconName="zap" aria-label="Zap" />,
+    size: 9.5,
+    render: (p) => (
+      <IconButton iconName="zap" color="tertiary" aria-label="Zap" {...p} />
+    ),
   },
-  { at: [3, 1, 5, 1], color: "tertiarycontainer", size: 38, content: checkbox },
+  {
+    at: [3, 1, 5, 1],
+    size: 6.9,
+    render: (p) => (
+      <Checkbox defaultChecked aria-label="Checkbox" {...p}>
+        <CheckboxIndicator>
+          <CheckIcon />
+        </CheckboxIndicator>
+      </Checkbox>
+    ),
+  },
   {
     at: [4, 1, 5, 1],
-    color: "primary",
-    size: 30,
-    content: (
-      <IconButton
-        iconName="flame"
-        color="tertiarycontainer"
-        aria-label="Flame"
-      />
+    size: 4.8,
+    render: (p) => (
+      <IconButton iconName="flame" color="error" aria-label="Flame" {...p} />
     ),
   },
   {
     at: [5, 2, 5, 1],
-    color: "primarycontainer",
-    size: 34,
-    wide: true,
-    content: slider("Brightness", 35),
+    size: 7,
+    render: (p) => (
+      <Slider defaultValue={35} {...p}>
+        <SliderControl>
+          <SliderTrack>
+            <SliderIndicator className="bg-info" />
+            <SliderThumb aria-label="Brightness" />
+          </SliderTrack>
+        </SliderControl>
+      </Slider>
+    ),
   },
 ];
 
 export function MiniMosaic() {
   return (
-    // The frame is what the board measures itself against: container units on an element refer to its container
+    // The frame is what the display measures its sizes against: container units on an element refer to its container
     <div className="pop-frame mb-xl">
       <div className="pop-board" role="group" aria-label="LiftKit components">
-        {TILES.map(
-          (
-            {
-              at: [column, columns, row, rows],
-              color,
-              pattern,
-              size,
-              wide,
-              content,
-            },
-            index,
-          ) => (
-            <div
-              key={index}
-              className={`pop-tile bg-${color}${pattern ? ` pop-${pattern}` : ""}`}
-              style={{
-                gridColumn: `${column} / span ${columns}`,
-                gridRow: `${row} / span ${rows}`,
-              }}
-            >
-              <div
-                className={`pop-content${wide ? " pop-wide" : ""}`}
-                style={{ "--pop-size": size } as CSSProperties}
-              >
-                {content}
-              </div>
-            </div>
+        {PIECES.map(
+          ({ at: [column, columns, row, rows], size, render }, index) => (
+            <Fragment key={index}>
+              {render({
+                className: "pop-piece",
+                style: {
+                  gridColumn: `${column} / span ${columns}`,
+                  gridRow: `${row} / span ${rows}`,
+                  "--pop-size": size,
+                } as CSSProperties,
+              })}
+            </Fragment>
           ),
         )}
       </div>
