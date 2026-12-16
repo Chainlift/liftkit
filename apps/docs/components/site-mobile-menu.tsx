@@ -155,6 +155,7 @@ export function SiteMobileMenu({
               <>
                 <Separator className="my-md" />
                 <Card scaleFactor="heading" opticalCorrection="top" color="surfacecontainerlowest">
+                  <p className="capline color-onsurfacelow">Docs content</p>
                   <NavSidebar inMenu nav={docsNav} onNavigate={() => setOpen(false)} />
                 </Card>
               </>
