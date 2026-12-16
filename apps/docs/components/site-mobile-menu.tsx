@@ -21,6 +21,7 @@ import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
 import { NavbarSlogan } from "@/components/random-slogan";
 import { NavSidebar } from "@/app/docs/lib/nav-sidebar";
+import { useDarkerSurface } from "@/components/use-darker-surface";
 
 /** The breakpoint where the header's links collapse into this menu (see site-header.css). */
 const WIDE_QUERY = "(min-width: 993px)";
@@ -61,6 +62,8 @@ export function SiteMobileMenu({
   extraActions?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  // The docs card sits on the sheet (surface), and is the next surface tone darker than it in the current theme
+  const cardColor = useDarkerSurface();
 
   // If the window grows past the breakpoint, the wide header takes over, so close the sheet
   useEffect(() => {
@@ -149,12 +152,12 @@ export function SiteMobileMenu({
               ))}
             </nav>
             {/* A long list of pages: one collapsible section per group, like the sidebar it replaces. The card is the next
-                surface tone darker than the sheet (surface), sized from the largest text inside it, the section titles
+                surface tone darker than the sheet (surface; see useDarkerSurface), sized from the largest text inside it, the section titles
                 (heading), with the top optically corrected since those start the card */}
             {docsNav && (
               <>
                 <Separator className="my-md" />
-                <Card scaleFactor="heading" opticalCorrection="top" color="surfacecontainerlowest">
+                <Card scaleFactor="heading" opticalCorrection="top" color={cardColor}>
                   <p className="capline color-onsurfacelow">Docs content</p>
                   <NavSidebar inMenu nav={docsNav} onNavigate={() => setOpen(false)} />
                 </Card>
