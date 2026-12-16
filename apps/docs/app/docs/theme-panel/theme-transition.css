@@ -1,6 +1,6 @@
 /* A theme swap as a view transition (theme-transition.ts). The page cross-fades, and the elements below are given a
    name, only for the length of the swap, so the browser morphs each from its old box to its new one: the header on every
-   page, and on the home page the logo, slogan and button. Names stay off the rest of the time because a named element
+   page, and on the home page the logo, slogan and the buttons under it. Names stay off the rest of the time because a named element
    is its own stacking context. The mosaic isn't named: it's taller than the screen, and a snapshot is cut at the
    screen's edge. */
 html[data-theme-swap] .site-header {
@@ -15,7 +15,8 @@ html[data-theme-swap] .home-slogan {
   view-transition-name: swap-slogan;
 }
 
-html[data-theme-swap] .home-cta {
+/* One name for the wrapper around the buttons: a name must be on one element only, or the browser aborts the transition */
+html[data-theme-swap] .home-ctas {
   view-transition-name: swap-cta;
 }
 
