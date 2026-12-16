@@ -1,6 +1,9 @@
 :where([data-slot="switch"]) {
   box-sizing: border-box;
   position: relative;
+  /* The thumb has a z-index (it sits above the track's focus ring), which would otherwise compete with everything else on
+     the page, such as a dialog's popup. Isolating the switch keeps that z-index inside it. */
+  isolation: isolate;
   display: flex;
   appearance: none;
 
