@@ -92,7 +92,7 @@ export function SiteMobileMenu({
         className="px-xs py-sm display-grid items-center gap-md"
         style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
       >
-        <DialogTrigger render={<IconButton variant="text" iconName="menu" aria-label="Menu" fontClass="title3" />} />
+        <DialogTrigger render={<IconButton variant="fill" iconName="menu" aria-label="Menu" fontClass="title3" />} />
         <div className="site-header-slogan" style={{ minWidth: 0 }}>
           <NavbarSlogan />
         </div>
