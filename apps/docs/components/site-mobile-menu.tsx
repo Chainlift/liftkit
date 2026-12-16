@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import {
   Button,
+  Card,
   Dialog,
   DialogClose,
   DialogPopup,
@@ -13,6 +14,7 @@ import {
   GoldenBox,
   Icon,
   IconButton,
+  Separator,
   StateLayer,
 } from "liftkit";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
@@ -146,11 +148,16 @@ export function SiteMobileMenu({
                 </DialogClose>
               ))}
             </nav>
-            {/* A long list of pages: one collapsible section per group, like the sidebar it replaces */}
+            {/* A long list of pages: one collapsible section per group, like the sidebar it replaces. The card is the next
+                surface tone darker than the sheet (surface), sized from the largest text inside it, the section titles
+                (heading), with the top optically corrected since those start the card */}
             {docsNav && (
-              <div className="mt-lg">
-                <NavSidebar inMenu nav={docsNav} onNavigate={() => setOpen(false)} />
-              </div>
+              <>
+                <Separator className="my-md" />
+                <Card scaleFactor="heading" opticalCorrection="top" color="surfacecontainerlowest">
+                  <NavSidebar inMenu nav={docsNav} onNavigate={() => setOpen(false)} />
+                </Card>
+              </>
             )}
           </div>
         </DialogPopup>
