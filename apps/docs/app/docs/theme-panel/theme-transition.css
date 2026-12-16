@@ -1,0 +1,16 @@
+/* A theme swap as a view transition (theme-transition.ts). The page cross-fades, and the elements below are given a
+   name, only for the length of the swap, so the browser morphs each from its old box to its new one: the header on every
+   page. Names stay off the rest of the time because a named element
+   is its own stacking context. The mosaic isn't named: it's taller than the screen, and a snapshot is cut at the
+   screen's edge. */
+html[data-theme-swap] .site-header {
+  view-transition-name: swap-header;
+}
+
+/* The cross-fade of the page, and the move and resize of each named element, run for the same time and ease out */
+html[data-theme-swap]::view-transition-group(*),
+html[data-theme-swap]::view-transition-old(*),
+html[data-theme-swap]::view-transition-new(*) {
+  animation-duration: var(--theme-swap-duration, 600ms);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
