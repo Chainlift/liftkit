@@ -1,0 +1,66 @@
+/* The Intro page's pop art display (mini-mosaic.tsx). Every size comes from a LiftKit token. The column width is a fixed
+   rem, like the home mosaic's: length tokens grow with the Scale Factor and would reshuffle the columns as it changes. */
+.pop-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--lk-base-md);
+  /* room for the hard shadows and the tilt at the edges */
+  padding: var(--lk-base-xs);
+}
+
+.pop-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: var(--lk-base-md);
+  overflow: hidden;
+  border: var(--lk-base-4xs) solid var(--lk-onsurface);
+  border-radius: var(--lk-base-sm);
+  /* a solid offset shadow: no blur, the heavy outline color */
+  box-shadow: var(--lk-base-xs) var(--lk-base-xs) 0 var(--lk-onsurface);
+}
+
+/* A slight tilt, on every other tile in a pattern that doesn't line up with the columns */
+.pop-tile:nth-child(3n + 1) {
+  transform: rotate(-1.5deg);
+}
+
+.pop-tile:nth-child(3n + 2) {
+  transform: rotate(1deg);
+}
+
+/* Halftone dots in the tile's own text color, faint, like printed ink */
+.pop-halftone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, currentColor 22%, transparent) 0 28%,
+    transparent 30%
+  );
+  background-size: var(--lk-base-md) var(--lk-base-md);
+  pointer-events: none;
+}
+
+/* What sits on a halftone tile goes above the dots */
+.pop-tile > * {
+  position: relative;
+}
+
+/* Bars and sliders take the tile's width, less the tile's padding */
+.pop-wide {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop-tile {
+    transition: transform 200ms ease-out;
+  }
+
+  .pop-tile:hover {
+    transform: rotate(0deg) scale(1.03);
+  }
+}

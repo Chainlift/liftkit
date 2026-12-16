@@ -1,10 +1,8 @@
 "use client";
 
 import {
-  Avatar,
   Badge,
   Button,
-  Card,
   IconButton,
   Meter,
   MeterIndicator,
@@ -21,113 +19,97 @@ import {
   Toggle,
   ToggleGroup,
 } from "liftkit";
+import "./mini-mosaic.css";
 
 /**
- * Docs-only: a small sampler of live LiftKit components for the top of the Intro page, a handful of cards in a grid that
- * wraps to however many columns fit. Everything is a real component, so the sampler follows the theme.
+ * Docs-only: a pop art display made of live LiftKit components, for the top of the Intro page: flat, saturated tiles in
+ * the theme's colors, each with one oversized component, hard offset shadows, heavy outlines and halftone dots on a few
+ * (mini-mosaic.css). Everything is a real component, so the display follows the theme.
+ *
+ * Contrast: a component on a tile uses the container of the tile's own color (or the reverse), since a role and its
+ * container stay about 50 tone steps apart in light and dark mode and in any theme.
  */
-function MiniCard({
-  title,
+function PopTile({
+  color,
+  halftone,
   children,
 }: {
-  title: string;
+  color: string;
+  halftone?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <Card scaleFactor="callout" opticalCorrection="top">
-      <p className="capline color-onsurfacelow mb-sm">{title}</p>
+    <div className={`pop-tile bg-${color}${halftone ? " pop-halftone" : ""}`}>
       {children}
-    </Card>
+    </div>
   );
 }
 
 export function MiniMosaic() {
   return (
-    // The column width is a fixed rem, like the home mosaic's: length tokens grow with the Scale Factor and would
-    // reshuffle the columns while it changes
-    <div
-      className="mb-xl"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))",
-        gap: "var(--lk-base-md)",
-      }}
-    >
-      <MiniCard title="Buttons">
-        <div className="flex-h flex-wrap items-center gap-sm">
-          <Button fontClass="callout" label="Fill" />
-          <Button
-            fontClass="callout"
-            variant="outline"
-            color="secondary"
-            label="Outline"
-          />
-          <Button
-            fontClass="callout"
-            variant="text"
-            color="tertiary"
-            label="Text"
-          />
-        </div>
-      </MiniCard>
+    <div className="pop-board mb-xl">
+      <PopTile color="primary" halftone>
+        <IconButton
+          fontClass="display1"
+          iconName="star"
+          color="primarycontainer"
+          aria-label="Star"
+        />
+      </PopTile>
 
-      <MiniCard title="Icon buttons">
-        <div className="flex-h flex-wrap items-center gap-sm">
-          <IconButton fontClass="callout" iconName="heart" aria-label="Heart" />
-          <IconButton
-            fontClass="callout"
-            iconName="star"
-            color="secondary"
-            aria-label="Star"
-          />
-          <IconButton
-            fontClass="callout"
-            iconName="zap"
-            color="tertiary"
-            aria-label="Zap"
-          />
-          <IconButton
-            fontClass="callout"
-            iconName="plus"
-            variant="outline"
-            aria-label="Add"
-          />
-        </div>
-      </MiniCard>
-
-      <MiniCard title="Toggles">
-        <div className="flex-h items-center justify-between gap-md">
-          <Switch defaultChecked aria-label="Notifications">
-            <SwitchThumb />
-          </Switch>
-          <ToggleGroup aria-label="Range" defaultValue={["day"]}>
-            <Toggle value="day">Day</Toggle>
-            <Toggle value="week">Week</Toggle>
-          </ToggleGroup>
-        </div>
-      </MiniCard>
-
-      <MiniCard title="Badges">
-        <div className="flex-h flex-wrap items-center gap-sm">
-          <Badge fontClass="caption" label="New" startIcon="sparkles" />
-          <Badge fontClass="caption" color="secondary" label="Alpha" />
-          <Badge fontClass="caption" color="tertiary" label="v2" />
-          <Avatar>LK</Avatar>
-        </div>
-      </MiniCard>
-
-      <MiniCard title="Meter">
-        <Meter value={72}>
-          <MeterLabel>Capacity</MeterLabel>
+      <PopTile color="secondarycontainer">
+        <Meter value={87} className="pop-wide">
+          <MeterLabel>Power</MeterLabel>
           <MeterValue />
           <MeterTrack>
             <MeterIndicator />
           </MeterTrack>
         </Meter>
-      </MiniCard>
+      </PopTile>
 
-      <MiniCard title="Slider">
-        <Slider defaultValue={40}>
+      <PopTile color="tertiary">
+        <Badge
+          fontClass="title2"
+          color="tertiarycontainer"
+          startIcon="sparkles"
+          label="WOW!"
+        />
+      </PopTile>
+
+      <PopTile color="primarycontainer" halftone>
+        <Switch className="display1" defaultChecked aria-label="Switch">
+          <SwitchThumb />
+        </Switch>
+      </PopTile>
+
+      <PopTile color="secondary">
+        <Button fontClass="title1" color="secondarycontainer" label="POW!" />
+      </PopTile>
+
+      <PopTile color="tertiarycontainer" halftone>
+        <div className="flex-h items-center gap-sm">
+          <IconButton
+            fontClass="display2"
+            iconName="heart"
+            aria-label="Heart"
+          />
+          <IconButton
+            fontClass="display2"
+            iconName="zap"
+            color="secondary"
+            aria-label="Zap"
+          />
+          <IconButton
+            fontClass="display2"
+            iconName="flame"
+            color="tertiary"
+            aria-label="Flame"
+          />
+        </div>
+      </PopTile>
+
+      <PopTile color="primarycontainer">
+        <Slider defaultValue={65} className="pop-wide">
           <SliderControl>
             <SliderTrack>
               <SliderIndicator />
@@ -135,7 +117,14 @@ export function MiniMosaic() {
             </SliderTrack>
           </SliderControl>
         </Slider>
-      </MiniCard>
+      </PopTile>
+
+      <PopTile color="primary">
+        <ToggleGroup aria-label="Range" defaultValue={["day"]}>
+          <Toggle value="day">Day</Toggle>
+          <Toggle value="week">Week</Toggle>
+        </ToggleGroup>
+      </PopTile>
     </div>
   );
 }
