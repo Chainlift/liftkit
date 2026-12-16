@@ -112,7 +112,7 @@ export function SiteHeader({
         </NavigationMenu>
 
         {/* The page links, centered in the middle column */}
-        <NavigationMenu style={{ justifySelf: "center" }}>
+        <NavigationMenu className="py-xs" style={{ justifySelf: "center" }}>
           <NavigationMenuList className="gap-sm justify-between">
             {PAGES.map(({ label, href, isActive }) => (
               <NavigationMenuItem key={href}>

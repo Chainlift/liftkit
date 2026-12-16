@@ -10,7 +10,10 @@ import {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
+  GoldenBox,
+  Icon,
   IconButton,
+  StateLayer,
 } from "liftkit";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
@@ -78,7 +81,7 @@ export function SiteMobileMenu({
         aria-label="LiftKit on GitHub"
         render={<a href="https://github.com/Chainlift/liftkit" target="_blank" rel="noopener noreferrer" />}
         nativeButton={false}
-        iconSizeModifier="halfstep"
+        fontClass="title3"
       />
     </div>
   );
@@ -89,7 +92,7 @@ export function SiteMobileMenu({
         className="p-xs display-grid items-center gap-md"
         style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
       >
-        <DialogTrigger render={<Button variant="text" startIcon="menu" label="Menu" />} />
+        <DialogTrigger render={<IconButton variant="text" iconName="menu" aria-label="Menu" fontClass="title3" />} />
         <div className="site-header-slogan" style={{ minWidth: 0 }}>
           <NavbarSlogan />
         </div>
@@ -130,9 +133,16 @@ export function SiteMobileMenu({
                 <DialogClose
                   key={href}
                   nativeButton={false}
-                  render={<NextLink href={href} className="heading-bold color-onsurface mb-sm border-none p-0 bg-transparent" style={{ display: "block" }} />}
+                  render={<NextLink href={href} className="color-onsurface mb-sm border-none p-0 bg-transparent" style={{ display: "block" }} />}
                 >
-                  {label}
+                  {/* No padding across, so the label sits flush with the page's left edge and the chevron with its right */}
+                  <GoldenBox scaleFactor="heading" noPadding="x">
+                    <div className="flex-h items-center justify-between">
+                      <span className="heading-bold">{label}</span>
+                      <Icon name="chevron-right" fontClass="heading" />
+                    </div>
+                    <StateLayer />
+                  </GoldenBox>
                 </DialogClose>
               ))}
             </nav>
