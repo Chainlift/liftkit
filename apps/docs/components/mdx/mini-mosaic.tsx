@@ -16,15 +16,15 @@ const BADGES: { color: LkColorWithOnToken; label: string }[] = [
 
 /**
  * Docs-only: the Intro page's artwork, a golden spiral laid out as four squares (mini-mosaic.css), numbered 1 to 4 from
- * the largest to the smallest. Each square is a GoldenBox, and inside its padding sits a second GoldenBox that fills
- * the padded area and holds the square's content. The cell above square 4 is left blank on purpose.
+ * the largest to the smallest. Each square is a GoldenBox, and its content sits directly inside its padding, in a plain
+ * container that carries the square's tint. The cell above square 4 is left blank on purpose.
  */
 function Square({ className, children }: { className: string; children?: ReactNode }) {
   // The wrapper takes the square's place in the layout (padding on a flex item would skew the ratios)
   return (
     <div className={`gb-piece ${className}`}>
       <GoldenBox className="gb-square">
-        <GoldenBox className="gb-inner">{children}</GoldenBox>
+        <div className="gb-fill">{children}</div>
       </GoldenBox>
     </div>
   );

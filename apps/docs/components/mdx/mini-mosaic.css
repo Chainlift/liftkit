@@ -1,4 +1,4 @@
-/* The Intro page's artwork (mini-mosaic.tsx): a golden spiral of four squares, each a GoldenBox with a second GoldenBox
+/* The Intro page's artwork (mini-mosaic.tsx): a golden spiral of four squares, each a GoldenBox with a plain container
    filling its padding. With r = 1 / the Scale Factor and the big square's side as 1, the rectangle is 1 + r wide, and
    every square after the first is r times the one before: so the column to the right is r wide, its top square r, the
    bottom row 1 - r tall, and so on. Flex-grow carries those ratios, so the pieces stay square at any width, and they
@@ -107,30 +107,33 @@
   box-sizing: border-box;
 }
 
-/* The second GoldenBox fills what is left inside the padding. It is the one that carries the color. */
-.gb-inner {
+/* What is left inside the square's padding: a plain container that carries the tint, with its own inset so the content
+   never touches the tint's edge */
+.gb-fill {
   box-sizing: border-box;
+  overflow: hidden;
+  padding: var(--lk-base-md);
   width: 100%;
   height: 100%;
   background: var(--lk-primarycontainer);
   border-radius: var(--lk-base-xs);
 }
 
-.gb-b .gb-inner {
+.gb-b .gb-fill {
   background: var(--lk-secondarycontainer);
 }
 
-.gb-c .gb-inner {
+.gb-c .gb-fill {
   background: var(--lk-tertiarycontainer);
 }
 
 /* Square 1 has no fill of its own: its grid cells carry the color */
-.gb-a .gb-inner {
+.gb-a .gb-fill {
   background: none;
 }
 
 /* Square 3's text size is a share of its own side, so the badges keep fitting as the display scales (at the default
    width it comes to the body size) */
-.gb-d .gb-inner {
+.gb-d .gb-fill {
   font-size: calc(var(--side) * (1 - var(--r)) * 0.08 * 1cqw);
 }
