@@ -2,7 +2,6 @@ import type { MDXComponents } from "mdx/types";
 import { MdxCodeBlock } from "@/app/docs/lib/mdx-code-block";
 import { MdxTable, MdxTd, MdxTh } from "@/components/mdx/mdx-table";
 import { PropsTable } from "@/components/mdx/PropsTable";
-import { MiniMosaic } from "@/components/mdx/mini-mosaic";
 import { TableOfContents } from "@/components/mdx/table-of-contents";
 import { ColorSwatches } from "@/components/mdx/color-swatches";
 import { FontClassSpecimens } from "@/components/mdx/font-class-specimens";
@@ -22,7 +21,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     pre: MdxCodeBlock,
     PropsTable, // your prop table component
     TableOfContents, // dynamic table of contents
-    MiniMosaic, // a small sampler of live components (Intro page)
     ColorSwatches, // a labeled grid of color token swatches
     FontClassSpecimens, // every font class with a regular, bold and mono sample
     SizeLadder, // the size steps as bars (Layout page)
