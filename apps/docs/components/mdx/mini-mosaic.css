@@ -1,40 +1,124 @@
-/* The Intro page's mosaic (mini-mosaic.tsx): components on an 8 by 5 grid of square cells, packed close, and nothing else:
-   no backgrounds, borders, textures or clipping. Every size comes from a LiftKit token or the grid itself. */
-.pop-frame {
-  /* the display measures itself against this: container units on an element refer to its container */
+/* The Intro page's artwork (mini-mosaic.tsx): a golden spiral of four squares, each a GoldenBox with a second GoldenBox
+   filling its padding. With r = 1 / the Scale Factor and the big square's side as 1, the rectangle is 1 + r wide, and
+   every square after the first is r times the one before: so the column to the right is r wide, its top square r, the
+   bottom row 1 - r tall, and so on. Flex-grow carries those ratios, so the pieces stay square at any width, and they
+   keep tiling as the Scale Factor changes. */
+.gb-frame {
+  --r: calc(1 / var(--lk-scalefactor));
+  /* the big square's side, as a percentage of the frame's width */
+  --side: calc(100 / (1 + var(--r)));
+  /* a square's padding, as a share of its own side (the padding is 1em, so it is set through the font size) */
+  --pad: 0.09;
+  /* flex-grow shares that add up to less than 1 only fill that fraction of the space, so each is scaled up */
+  --grow: 1000;
+  /* container units on a piece refer to this frame */
   container-type: inline-size;
+  position: relative;
+  display: flex;
+  aspect-ratio: calc(1 + var(--r));
+  width: 100%;
 }
 
-.pop-board {
-  --pop-columns: 8;
-  --pop-gap: var(--lk-base-3xs);
-  display: grid;
-  grid-template-columns: repeat(var(--pop-columns), 1fr);
-  /* square cells: the width less the gaps, over the number of columns */
-  grid-auto-rows: calc(
-    (100cqw - (var(--pop-columns) - 1) * var(--pop-gap)) / var(--pop-columns)
-  );
-  gap: var(--pop-gap);
+.gb-frame :where(.gb-column, .gb-row, .gb-left) {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
 }
 
-/* A component keeps its own shape and sits in the middle of its place. Everything in LiftKit is measured in ems, so the
-   font size (a percentage of the display's width) is the component's size. */
-.pop-piece {
-  place-self: center;
-  font-size: calc(var(--pop-size) * 1cqw);
+.gb-column,
+.gb-left {
+  flex-direction: column;
 }
 
-/* Bars and fields (sliders, progress bars, text inputs and text areas) run most of the way across their place */
-.pop-piece:is(
-  [data-slot="slider"],
-  [data-slot="progress"],
-  [data-slot="input"],
-  [data-lk-component="textarea"]
-) {
-  width: 92%;
+/* Each square's flex-grow is its share of its row or column; its font size is its padding */
+.gb-a {
+  flex: var(--grow) 1 0;
+  font-size: calc(var(--side) * var(--pad) * 1cqw);
 }
 
-/* A text area keeps the size the display gave it, rather than letting a drag change it */
-.pop-piece[data-lk-component="textarea"] {
-  resize: none;
+.gb-column {
+  flex: calc(var(--r) * var(--grow)) 1 0;
+}
+
+.gb-b {
+  flex: calc(var(--r) * var(--grow)) 1 0;
+  font-size: calc(var(--side) * var(--r) * var(--pad) * 1cqw);
+}
+
+.gb-row {
+  flex: calc((1 - var(--r)) * var(--grow)) 1 0;
+}
+
+.gb-left {
+  flex: calc((2 * var(--r) - 1) * var(--grow)) 1 0;
+}
+
+/* The blank cell: empty on purpose */
+.gb-blank {
+  flex: calc((2 - 3 * var(--r)) * var(--grow)) 1 0;
+}
+
+.gb-c {
+  flex: calc((2 * var(--r) - 1) * var(--grow)) 1 0;
+  font-size: calc(var(--side) * (2 * var(--r) - 1) * var(--pad) * 1cqw);
+}
+
+.gb-d {
+  flex: calc((1 - var(--r)) * var(--grow)) 1 0;
+  font-size: calc(var(--side) * (1 - var(--r)) * var(--pad) * 1cqw);
+}
+
+/* Hairlines between the pieces, drawn over them so they never change a size: the right and bottom edge of every piece
+   and the blank cell, and the top and left edge of the frame */
+.gb-frame::before,
+.gb-piece::after,
+.gb-blank::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 0 solid var(--lk-outlinevariant);
+}
+
+.gb-frame::before {
+  border-width: var(--lk-border-width) 0 0 var(--lk-border-width);
+}
+
+.gb-piece::after,
+.gb-blank::after {
+  border-width: 0 var(--lk-border-width) var(--lk-border-width) 0;
+}
+
+.gb-piece,
+.gb-blank {
+  position: relative;
+}
+
+.gb-piece {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The outer GoldenBox fills its place; its padding is the font size set on the piece */
+.gb-square {
+  flex: 1;
+  box-sizing: border-box;
+}
+
+/* The second GoldenBox fills what is left inside the padding. It is the one that carries the color. */
+.gb-inner {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  background: var(--lk-primarycontainer);
+  border-radius: var(--lk-base-xs);
+}
+
+.gb-b .gb-inner {
+  background: var(--lk-secondarycontainer);
+}
+
+.gb-c .gb-inner {
+  background: var(--lk-tertiarycontainer);
 }
