@@ -1,0 +1,77 @@
+# Publishing a GitHub release publishes `liftkit` to npm, so the two can't drift apart.
+#
+# The release's tag must be `v` + the version in packages/liftkit/package.json, on a commit that is on main.
+# A release marked as a pre-release goes to npm's `next` tag; any other release goes to `latest`.
+#
+# Authentication is npm trusted publishing (no token or 2FA code). It is set up on npmjs.com under the package's
+# settings and names this file, so renaming it breaks publishing.
+#
+# The publish job runs in the `npm-publish` GitHub environment. The tag check below runs inside this same workflow,
+# which comes from the release's own ref, so it is defense in depth, not the control. The real gates are the
+# environment's deployment branch/tag rules and required reviewers, the same environment named in npm's trusted
+# publisher settings, and a tag ruleset on `v*`.
+name: Release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    concurrency:
+      group: npm-publish
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # trusted publishing needs npm 11.5.1 or later
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag against package.json and main
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(node -p 'require("./packages/liftkit/package.json").version')
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Release tag $TAG doesn't match package.json version $version (expected v$version)"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$TAG isn't on main"
+            exit 1
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -F liftkit typecheck
+      - name: Publish to npm
+        working-directory: packages/liftkit
+        env:
+          NPM_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        # --no-git-checks: a release checks out a tag, not a branch
+        run: pnpm publish --tag "$NPM_TAG" --no-git-checks
+      - name: Verify the version is on npm
+        env:
+          NPM_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        # The GitHub release is already public, so confirm npm has it; a red run here means "check npm before retrying"
+        run: |
+          version=$(node -p 'require("./packages/liftkit/package.json").version')
+          for attempt in 1 2 3 4 5 6; do
+            published=$(npm view "liftkit@$version" version --registry https://registry.npmjs.org 2>/dev/null || true)
+            tagged=$(npm view liftkit "dist-tags.$NPM_TAG" --registry https://registry.npmjs.org 2>/dev/null || true)
+            if [ "$published" = "$version" ] && [ "$tagged" = "$version" ]; then
+              echo "liftkit@$version is on npm with the $NPM_TAG tag"
+              exit 0
+            fi
+            echo "Not on npm yet (attempt $attempt), waiting..."
+            sleep 10
+          done
+          echo "::error::liftkit@$version (tag $NPM_TAG) isn't on npm after publishing"
+          exit 1
