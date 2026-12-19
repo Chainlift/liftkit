@@ -123,3 +123,8 @@
 .gb-c .gb-inner {
   background: var(--lk-tertiarycontainer);
 }
+
+/* Square 1 has no fill of its own: its grid cells carry the color */
+.gb-a .gb-inner {
+  background: none;
+}
