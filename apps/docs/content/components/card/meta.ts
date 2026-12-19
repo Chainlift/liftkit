@@ -67,6 +67,7 @@ const meta: ComponentDocMeta = {
       ],
     },
     showStateLayer: { kind: "boolean", label: "State Layer", default: false },
+    fullHeight: { kind: "boolean", label: "Full Height", default: false },
   },
   subComponents: {
     Root: {

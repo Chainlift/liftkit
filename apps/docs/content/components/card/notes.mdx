@@ -1,0 +1,12 @@
+import { Example } from "@/app/docs/lib/example";
+import CardFullHeight from "./full-height";
+
+## Full height
+
+By default a Card hugs its content: its height is the height of what is inside it. Set `fullHeight` and the Card becomes a column flex container whose GoldenBox and children slot grow to take all the height the Card is given, so the content area fills the Card.
+
+The Card still needs a height to fill. Give it `h-full` inside a parent with a set height, or use it as a flex or grid item that stretches. Leaving `fullHeight` off keeps the default behavior.
+
+<Example file="card/full-height.tsx">
+  <CardFullHeight />
+</Example>
