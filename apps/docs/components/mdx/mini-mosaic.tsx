@@ -82,7 +82,7 @@ const PIECES: Piece[] = [
     size: 7,
     render: (p) => (
       <RadioGroup defaultValue="on" aria-label="Radio" {...p}>
-        <Radio value="on">
+        <Radio value="on" aria-label="On">
           <RadioIndicator />
         </Radio>
       </RadioGroup>
