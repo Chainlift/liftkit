@@ -5,6 +5,7 @@ import { SiteSearch } from "@/components/site-search";
 import { ComponentMosaicV2 } from "@/app/docs/lib/component-mosaic-v2";
 import { LiftKitLogo } from "@/components/liftkit-logo";
 import { RandomSlogan } from "@/components/random-slogan";
+import { RandomizeButton } from "@/components/random-theme-button";
 
 export default function Home() {
   return (
@@ -20,10 +21,11 @@ export default function Home() {
               <RandomSlogan className="display2-bold mt-sm mb-sm color-onsurfacelow"  />
             </div>
           </div>
-          <div>
+          <div className="flex-h items-center gap-sm">
             <Button fontClass="title3" className="self-start" render={<Link href="/docs" />} nativeButton={false}>
               Get started
             </Button>
+            <RandomizeButton fontClass="title3" />
           </div>
         </Container>
       </Section>
