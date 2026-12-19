@@ -16,8 +16,9 @@ import "./nav-sidebar.css";
 type NavSections = ReturnType<typeof getDocsNav>;
 
 /**
- * `inMenu` is for the mobile menu sheet, which supplies its own padding: no GoldenBox around the list, and the links
- * are body size. `onNavigate` runs when a link is clicked (the menu uses it to close itself).
+ * `inMenu` is for the mobile menu sheet, which supplies its own padding: no GoldenBox around the list, a margin above it
+ * to clear what's over it, and the links are body size, indented like the desktop sidebar's on the left and roomy on the
+ * right, where a thumb lands. `onNavigate` runs when a link is clicked (the menu uses it to close itself).
  */
 export function NavSidebar({
   nav,
@@ -31,7 +32,7 @@ export function NavSidebar({
   const pathname = usePathname();
 
   const list = (
-    <nav className={inMenu ? "docs-nav-sidebar" : "docs-nav-sidebar pb-2xl"}>
+    <nav className={inMenu ? "docs-nav-sidebar mt-md" : "docs-nav-sidebar pb-2xl"}>
       {/* One accordion item per section; several can be open at once, and every section starts open */}
       <Accordion multiple defaultValue={nav.map((section) => section.title)}>
         {nav.map((section) => (
@@ -56,7 +57,7 @@ export function NavSidebar({
                     aria-current={pathname === item.href ? "page" : undefined}
                   >
                     <div
-                      className={`${inMenu ? "px-md py-xs" : "px-sm py-2xs"} relative color-onsurfacelow border-l border-color-outlinevariant overflow-hidden rounded-r-circle ${pathname === item.href ? " bg-surfacecontainerhigh border-color-onsurface" : ""}`}
+                      className={`${inMenu ? "pl-sm pr-md py-xs" : "px-sm py-2xs"} relative color-onsurfacelow border-l border-color-outlinevariant overflow-hidden rounded-r-circle ${pathname === item.href ? " bg-surfacecontainerhigh border-color-onsurface" : ""}`}
                     >
                       <span className={inMenu ? "body" : "subheading"}>
                         {item.title}

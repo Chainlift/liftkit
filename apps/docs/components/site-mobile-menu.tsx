@@ -4,13 +4,18 @@ import NextLink from "next/link";
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import {
   Button,
+  Card,
   Dialog,
   DialogClose,
   DialogPopup,
   DialogPortal,
   DialogTitle,
   DialogTrigger,
+  GoldenBox,
+  Icon,
   IconButton,
+  Separator,
+  StateLayer,
 } from "liftkit";
 import { ColorModeSwitch } from "@/components/color-mode-switch";
 import { RandomThemeButton } from "@/components/random-theme-button";
@@ -78,7 +83,7 @@ export function SiteMobileMenu({
         aria-label="LiftKit on GitHub"
         render={<a href="https://github.com/Chainlift/liftkit" target="_blank" rel="noopener noreferrer" />}
         nativeButton={false}
-        iconSizeModifier="halfstep"
+        fontClass="title2"
       />
     </div>
   );
@@ -86,10 +91,10 @@ export function SiteMobileMenu({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <div
-        className="p-xs display-grid items-center gap-md"
+        className="px-xs py-sm display-grid items-center gap-md"
         style={{ gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
       >
-        <DialogTrigger render={<Button variant="text" startIcon="menu" label="Menu" />} />
+        <DialogTrigger render={<IconButton variant="fill" iconName="menu" aria-label="Menu" fontClass="title2" />} />
         <div className="site-header-slogan" style={{ minWidth: 0 }}>
           <NavbarSlogan />
         </div>
@@ -101,7 +106,7 @@ export function SiteMobileMenu({
       <DialogPortal>
         <DialogPopup style={FULL_SCREEN} className="flex-v">
           <DialogTitle className="sr-only">Menu</DialogTitle>
-          <div className="p-xs flex-h items-center justify-between gap-md">
+          <div className="px-xs py-sm flex-h items-center justify-between gap-md">
             <DialogClose render={<Button variant="text" startIcon="x" label="Menu" />} />
             {actions}
           </div>
@@ -130,17 +135,30 @@ export function SiteMobileMenu({
                 <DialogClose
                   key={href}
                   nativeButton={false}
-                  render={<NextLink href={href} className="heading-bold color-onsurface mb-sm border-none p-0 bg-transparent" style={{ display: "block" }} />}
+                  render={<NextLink href={href} className="color-onsurface mb-sm border-none p-0 bg-transparent" style={{ display: "block" }} />}
                 >
-                  {label}
+                  {/* No padding across, so the label sits flush with the page's left edge and the chevron with its right */}
+                  <GoldenBox scaleFactor="heading" noPadding="x">
+                    <div className="flex-h items-center justify-between">
+                      <span className="heading-bold">{label}</span>
+                      <Icon name="chevron-right" fontClass="heading" />
+                    </div>
+                    <StateLayer />
+                  </GoldenBox>
                 </DialogClose>
               ))}
             </nav>
-            {/* A long list of pages: one collapsible section per group, like the sidebar it replaces */}
+            {/* A long list of pages: one collapsible section per group, like the sidebar it replaces. The card is the next
+                step up in contrast from the sheet (surface), sized from the largest text inside it, the section titles
+                (heading), with the top optically corrected since those start the card */}
             {docsNav && (
-              <div className="mt-lg">
-                <NavSidebar inMenu nav={docsNav} onNavigate={() => setOpen(false)} />
-              </div>
+              <>
+                <Separator className="my-md" />
+                <Card scaleFactor="heading" opticalCorrection="top" color="surfacecontainerlow" className="border border-color-outlinevariant">
+                  <p className="capline color-onsurfacelow">Docs content</p>
+                  <NavSidebar inMenu nav={docsNav} onNavigate={() => setOpen(false)} />
+                </Card>
+              </>
             )}
           </div>
         </DialogPopup>
