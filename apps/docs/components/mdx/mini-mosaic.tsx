@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Badge, Button, Card, GoldenBox } from "liftkit";
+import { Button, Card, GoldenBox, IconButton } from "liftkit";
 import "./mini-mosaic.css";
 
 /**
@@ -24,10 +24,10 @@ export function MiniMosaic() {
       {/* Square 1: the large one on the left */}
       <Square className="gb-a">
         <div className="display-grid h-full gap-sm items-center justify-items-center">
-          <Badge label="Badge" />
-          <Badge label="Badge" />
-          <Badge label="Badge" />
-          <Badge label="Badge" />
+          <IconButton iconName="star" aria-label="Favorite" />
+          <IconButton iconName="heart" aria-label="Like" />
+          <IconButton iconName="bell" aria-label="Notifications" />
+          <IconButton iconName="settings" aria-label="Settings" />
         </div>
       </Square>
       <div className="gb-column">
