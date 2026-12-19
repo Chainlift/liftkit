@@ -131,15 +131,3 @@
 .gb-a .gb-fill {
   background: none;
 }
-
-/* Square 3's text size is a share of its own side, so the badges keep fitting as the display scales (at the default
-   width it comes to the body size) */
-.gb-d .gb-fill {
-  font-size: calc(var(--side) * (1 - var(--r)) * 0.08 * 1cqw);
-}
-
-/* Square 2's text size is a share of its own side too (the body size at the default width), so the accordion still fits
-   with an item open as the display scales */
-.gb-b .gb-fill {
-  font-size: calc(var(--side) * var(--r) * 0.05 * 1cqw);
-}
