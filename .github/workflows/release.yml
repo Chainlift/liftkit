@@ -23,6 +23,10 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     environment: npm-publish
+    concurrency:
+      group: npm-publish
+      cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@v4
         with:
