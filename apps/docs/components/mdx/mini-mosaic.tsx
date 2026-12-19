@@ -24,10 +24,10 @@ export function MiniMosaic() {
       {/* Square 1: the large one on the left */}
       <Square className="gb-a">
         <div className="display-grid h-full gap-sm items-center justify-items-center">
-          <IconButton iconName="star" aria-label="Favorite" />
-          <IconButton iconName="heart" aria-label="Like" />
-          <IconButton iconName="bell" aria-label="Notifications" />
-          <IconButton iconName="settings" aria-label="Settings" />
+          <IconButton iconName="star" fontClass="display1" aria-label="Favorite" />
+          <IconButton iconName="heart" fontClass="display1" aria-label="Like" />
+          <IconButton iconName="bell" fontClass="display1" aria-label="Notifications" />
+          <IconButton iconName="settings" fontClass="display1" aria-label="Settings" />
         </div>
       </Square>
       <div className="gb-column">
