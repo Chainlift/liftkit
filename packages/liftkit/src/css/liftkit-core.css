@@ -555,10 +555,13 @@
 }
 
 /* On a touch screen the floor is the xl size plus an eighth step, measured from the root font size instead of the
-   element's, so every control gets the same one and it follows the scale factor. That's about 44px at the defaults. */
+   element's, so every control gets the same one and it follows the scale factor. That's about 44px at the defaults.
+   It never goes under 44px, the usual minimum for a tap target: a small fluid root font or a low scale factor would
+   otherwise shrink it (about 39px at a 14px root). The minimum is in px on purpose, since rem would follow the root
+   font size down. */
 @media (pointer: coarse) {
   :root {
-    --lk-touch-target: calc(var(--lk-base-xl-unitless) * var(--lk-eighthstep) * var(--lk-base-font-size));
+    --lk-touch-target: max(44px, calc(var(--lk-base-xl-unitless) * var(--lk-eighthstep) * var(--lk-base-font-size)));
   }
 }
 
