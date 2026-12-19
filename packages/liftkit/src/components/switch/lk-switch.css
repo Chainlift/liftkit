@@ -11,9 +11,9 @@
   padding: 1px;
 
   width: calc(var(--lk-base-lg) * var(--lk-halfstep));
-  /* The default width (at the default scale factor and body size) in rem, so a low scale factor can't shrink the track
+  /* The default width in switch font units, so a low scale factor can't shrink the track
      until there's no room to slide. The height and thumb still scale down. */
-  --lk-switch-min-width: 2.058rem;
+  --lk-switch-min-width: 2.058em;
   min-width: var(--lk-switch-min-width);
   height: calc(var(--lk-base-md) * var(--lk-halfstep));
   border-radius: 100em;
