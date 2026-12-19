@@ -5,6 +5,11 @@
 #
 # Authentication is npm trusted publishing (no token or 2FA code). It is set up on npmjs.com under the package's
 # settings and names this file, so renaming it breaks publishing.
+#
+# The publish job runs in the `npm-publish` GitHub environment. The tag check below runs inside this same workflow,
+# which comes from the release's own ref, so it is defense in depth, not the control. The real gates are the
+# environment's deployment branch/tag rules and required reviewers, the same environment named in npm's trusted
+# publisher settings, and a tag ruleset on `v*`.
 name: Release
 on:
   release:
@@ -17,6 +22,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: npm-publish
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,3 +53,21 @@ jobs:
           NPM_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
         # --no-git-checks: a release checks out a tag, not a branch
         run: pnpm publish --tag "$NPM_TAG" --no-git-checks
+      - name: Verify the version is on npm
+        env:
+          NPM_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        # The GitHub release is already public, so confirm npm has it; a red run here means "check npm before retrying"
+        run: |
+          version=$(node -p 'require("./packages/liftkit/package.json").version')
+          for attempt in 1 2 3 4 5 6; do
+            published=$(npm view "liftkit@$version" version --registry https://registry.npmjs.org 2>/dev/null || true)
+            tagged=$(npm view liftkit "dist-tags.$NPM_TAG" --registry https://registry.npmjs.org 2>/dev/null || true)
+            if [ "$published" = "$version" ] && [ "$tagged" = "$version" ]; then
+              echo "liftkit@$version is on npm with the $NPM_TAG tag"
+              exit 0
+            fi
+            echo "Not on npm yet (attempt $attempt), waiting..."
+            sleep 10
+          done
+          echo "::error::liftkit@$version (tag $NPM_TAG) isn't on npm after publishing"
+          exit 1
