@@ -55,6 +55,13 @@
           "description": "Adds a state layer, so the card shows hover and press feedback, e.g. when the whole card is clickable.",
           "source": "liftkit",
           "defaultValue": "false"
+        },
+        {
+          "name": "fullHeight",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Makes the card's content area fill the card's full height, instead of hugging its content. The card becomes a\ncolumn flex container and its GoldenBox and children slot grow to take all the height the card is given, so give\nthe card a height (e.g. `h-full` in a parent with a set height, or as a flex or grid item that stretches).",
+          "source": "liftkit"
         }
       ]
     }

@@ -50,6 +50,13 @@ export type LkCardProps = React.HTMLAttributes<HTMLDivElement> & {
   children?: React.ReactNode;
   /** Adds a state layer, so the card shows hover and press feedback, e.g. when the whole card is clickable. */
   showStateLayer?: boolean;
+  /**
+   * Makes the card's content area fill the card's full height, instead of hugging its content. The card becomes a
+   * column flex container and its GoldenBox and children slot grow to take all the height the card is given, so give
+   * the card a height (e.g. `h-full` in a parent with a set height, or as a flex or grid item that stretches).
+   * @default false
+   */
+  fullHeight?: boolean;
 };
 
 function cardClasses({ scaleFactor = "body", variant = "fill", opticalCorrection, color, className }: LkCardProps) {
@@ -70,6 +77,7 @@ const Card = React.forwardRef<HTMLDivElement, LkCardProps>(function Card(
     color = "surfacecontainerlowest",
     className,
     showStateLayer = false,
+    fullHeight = false,
     ...props
   }: LkCardProps,
   ref,
@@ -80,6 +88,7 @@ const Card = React.forwardRef<HTMLDivElement, LkCardProps>(function Card(
       data-lk-component="card"
       data-lk-card-scale-factor={scaleFactor}
       data-lk-card-variant={variant}
+      data-lk-card-full-height={fullHeight || undefined}
       className={cardClasses({ scaleFactor, variant, color, className })}
       {...props}
     >

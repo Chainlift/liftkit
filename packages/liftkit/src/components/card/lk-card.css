@@ -22,6 +22,25 @@
        don't inherit color blending props */
 }
 
+/* fullHeight: the card is a column, and its GoldenBox and children slot grow to fill the height it is given. Without
+   the prop none of this applies, so the card keeps hugging its content. */
+:where([data-lk-component="card"][data-lk-card-full-height]) {
+  display: flex;
+  flex-direction: column;
+
+  > [data-lk-component="golden-box"] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+
+    > [data-lk-slot="children"] {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+}
+
 /* Other material handling (that doesn't need to be nested) */
 
 :where([data-lk-card-variant="fill"]) {
