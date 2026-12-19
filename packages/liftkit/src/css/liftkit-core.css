@@ -561,7 +561,7 @@
    font size down. */
 @media (pointer: coarse) {
   :root {
-    --lk-touch-target: max(44px, calc(var(--lk-base-xl-unitless) * var(--lk-eighthstep) * var(--lk-base-font-size)));
+    --lk-touch-target: max(44px, calc(var(--lk-base-xl-unitless) * var(--lk-eighthstep) * 1rem));
   }
 }
 
