@@ -71,7 +71,7 @@
   --lk-base-2xl-unitless: calc(var(--lk-base-xl-unitless) * var(--lk-scalefactor));
 
   /* The smallest a touch target gets: a floor for the size of anything you tap. It's 0 for a mouse, which needs none, and
-     is set under (pointer: coarse) below. A part sets min-inline-size and min-block-size to it, so it only grows on a
+     is set under (any-pointer: coarse) below. A part sets min-inline-size and min-block-size to it, so it only grows on a
      touch screen. */
   --lk-touch-target: 0;
 
@@ -558,8 +558,9 @@
    element's, so every control gets the same one and it follows the scale factor. That's about 44px at the defaults.
    It never goes under 44px, the usual minimum for a tap target: a small fluid root font or a low scale factor would
    otherwise shrink it (about 39px at a 14px root). The minimum is in px on purpose, since rem would follow the root
-   font size down. */
-@media (pointer: coarse) {
+   font size down. It uses any-pointer, so a touch laptop with a mouse gets it too, at the cost of bigger controls for
+   its mouse users. */
+@media (any-pointer: coarse) {
   :root {
     --lk-touch-target: max(44px, calc(var(--lk-base-xl-unitless) * var(--lk-eighthstep) * 1rem));
   }
