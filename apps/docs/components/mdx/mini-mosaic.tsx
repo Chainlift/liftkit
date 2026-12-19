@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
-import { Badge, Button, Card, GoldenBox, IconButton } from "liftkit";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Badge,
+  GoldenBox,
+  IconButton,
+} from "liftkit";
 import "./mini-mosaic.css";
 
 // Box 3's badges: each a different Badge color, with a label short enough to show whole
@@ -53,11 +61,18 @@ export function MiniMosaic() {
       <div className="gb-column">
         {/* Square 2: top right */}
         <Square className="gb-b">
-          <Card scaleFactor="heading" className="h-full">
-            <h3 className="heading-bold mb-2xs">Card title</h3>
-            <p className="body mb-md">A short description of what this card is for.</p>
-            <Button label="Action" />
-          </Card>
+          <Accordion multiple={false}>
+            {["One", "Two", "Three"].map((name) => (
+              <AccordionItem key={name}>
+                <AccordionTrigger>
+                  <GoldenBox opticalCorrection="all">Item {name}</GoldenBox>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <GoldenBox noPadding="top">Short content.</GoldenBox>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </Square>
         <div className="gb-row">
           <div className="gb-left">
