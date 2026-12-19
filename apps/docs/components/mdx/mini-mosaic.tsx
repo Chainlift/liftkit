@@ -23,7 +23,7 @@ export function MiniMosaic() {
     <div className="gb-frame mb-xl" role="group" aria-label="A golden spiral of four boxes">
       {/* Square 1: the large one on the left */}
       <Square className="gb-a">
-        <div className="display-grid h-full gap-sm items-center justify-items-center">
+        <div className="display-grid h-full gap-md items-center justify-items-center">
           <IconButton iconName="star" fontClass="display1" aria-label="Favorite" />
           <IconButton iconName="heart" fontClass="display1" aria-label="Like" />
           <IconButton iconName="bell" fontClass="display1" aria-label="Notifications" />
