@@ -808,7 +808,7 @@ export const PRESETS: ThemePreset[] = [
         onTertiary: 96,
         tertiaryContainer: 38,
         onTertiaryContainer: 96,
-        error: 32,
+        error: 23,
         onError: 96,
         success: 26,
         warning: 22,
