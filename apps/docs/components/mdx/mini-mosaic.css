@@ -128,3 +128,9 @@
 .gb-a .gb-inner {
   background: none;
 }
+
+/* Square 3's text size is a share of its own side, so the badges keep fitting as the display scales (at the default
+   width it comes to the body size) */
+.gb-d .gb-inner {
+  font-size: calc(var(--side) * (1 - var(--r)) * 0.08 * 1cqw);
+}

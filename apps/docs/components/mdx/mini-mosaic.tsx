@@ -1,6 +1,18 @@
 import type { ReactNode } from "react";
-import { Button, Card, GoldenBox, IconButton } from "liftkit";
+import { Badge, Button, Card, GoldenBox, IconButton } from "liftkit";
 import "./mini-mosaic.css";
+
+// Box 3's badges: each a different Badge color, with a label short enough to show whole
+const BADGES: { color: LkColorWithOnToken; label: string }[] = [
+  { color: "primary", label: "Primary" },
+  { color: "secondary", label: "Second" },
+  { color: "tertiary", label: "Third" },
+  { color: "error", label: "Error" },
+  { color: "success", label: "Done" },
+  { color: "warning", label: "Warn" },
+  { color: "surfacecontainerhighest", label: "Surface" },
+  { color: "inversesurface", label: "Inverse" },
+];
 
 /**
  * Docs-only: the Intro page's artwork, a golden spiral laid out as four squares (mini-mosaic.css), numbered 1 to 4 from
@@ -54,7 +66,13 @@ export function MiniMosaic() {
             <Square className="gb-c" />
           </div>
           {/* Square 3: bottom right */}
-          <Square className="gb-d" />
+          <Square className="gb-d">
+            <div className="display-grid gap-xs">
+              {BADGES.map(({ color, label }) => (
+                <Badge key={color} color={color} label={label} />
+              ))}
+            </div>
+          </Square>
         </div>
       </div>
     </div>
