@@ -32,7 +32,7 @@ const SECTIONS: { title: string; dir: string | null; extraItems?: () => NavItem[
       Object.entries(componentDocs).map(([slug, { meta }]) => ({ title: meta.title, href: `/docs/components/${slug}` })),
   },
   {
-    title: "Utilities",
+    title: "Static utility classes",
     // One page per utility stylesheet, rendered by the shared template at utilities/[slug]
     dir: null,
     extraItems: () => readUtilities().map(({ slug, title }) => ({ title, href: `/docs/utilities/${slug}` })),

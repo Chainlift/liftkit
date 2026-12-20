@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { Table, TableCell, TableHead } from "liftkit";
+import "./mdx-table.css";
 
 /**
  * Docs-only mappings of Markdown table elements (see mdx-components.tsx) onto LiftKit's Table parts. They only add
@@ -7,7 +8,7 @@ import { Table, TableCell, TableHead } from "liftkit";
  */
 export function MdxTable(props: ComponentProps<"table">) {
   return (
-    <div className="my-md">
+    <div className="mdx-table my-md">
       <Table {...props} />
     </div>
   );
