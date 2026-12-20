@@ -29,19 +29,19 @@ function describedByMetadata(href: string): string | undefined {
 
 /** Every public page, grouped like the docs sidebar. Built from the nav and the content folders, so new pages appear on their own. */
 export function getSiteSections(): SiteSection[] {
-  const utilityCounts = new Map(readUtilities().map((group) => [`/docs/utilities/${group.slug}`, group.classes.length]));
+  const utilities = new Map(readUtilities().map((group) => [`/docs/utilities/${group.slug}`, group]));
 
   const docs = getDocsNav().map(({ title, items }) => ({
     title,
     pages: items.map(({ title: pageTitle, href }): SitePage => {
       const component = href.startsWith("/docs/components/") ? componentDocs[href.split("/").pop() ?? ""] : undefined;
-      const classCount = utilityCounts.get(href);
+      const utility = utilities.get(href);
       return {
         title: pageTitle,
         href,
         description:
           component?.meta.description ??
-          (classCount ? `The ${classCount} utility classes in ${pageTitle.toLowerCase()}.css, with the CSS each one applies.` : describedByMetadata(href)),
+          (utility ? `The ${utility.classes.length} utility classes in ${utility.file}, with the CSS each one applies.` : describedByMetadata(href)),
       };
     }),
   }));
