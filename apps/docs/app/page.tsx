@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Button, Container, Section } from "liftkit";
+import { Button, Container, Section, Card } from "liftkit";
 import { SiteHeader } from "@/components/site-header";
 import { SiteSearch } from "@/components/site-search";
 import { ComponentMosaicV2 } from "@/app/docs/lib/component-mosaic-v2";
-import { LiftKitLogo } from "@/components/liftkit-logo";
+import { WaveLogo } from "@/components/wave-logo/wave-logo";
 import { RandomSlogan } from "@/components/random-slogan";
 import { RandomizeButton } from "@/components/random-theme-button";
+import "./home.css";
 
 export default function Home() {
   return (
@@ -13,24 +14,34 @@ export default function Home() {
       <SiteHeader>
         <SiteSearch />
       </SiteHeader>
-      <Section className="text-align-center" padding="3xl">
+      <Section className="bg-surface text-align-center" padding="lg">
         <Container maxWidth="none" className="items-center">
-          <div className="flex-v" style={{width: "clamp(320px, 50vw, 992px)"}}>
-            <LiftKitLogo className="self-center" />
-            <div>
-              <RandomSlogan className="display2-bold mt-sm mb-sm color-onsurfacelow"  />
+          <div className="flex-v items-center " style={{ width: "100%" }}>
+            <WaveLogo
+              className="home-logo self-center "
+              style={{ width: "80%" }}
+            />
+            <RandomSlogan className="home-slogan relative display2-bold my-md color-secondary" />
+            <div className="home-ctas">
+              <Button
+                fontClass="title2"
+                className="home-cta"
+                render={<Link href="/customize" />}
+                nativeButton={false}
+                label="Make your own"
+              ></Button>
+              <RandomizeButton fontClass="title2" variant="outline" className="home-cta" />
             </div>
           </div>
-          <div className="flex-h items-center gap-sm">
-            <Button fontClass="title3" className="self-start" render={<Link href="/docs" />} nativeButton={false}>
-              Get started
-            </Button>
-            <RandomizeButton fontClass="title3" />
+          <div>
+           
           </div>
         </Container>
       </Section>
       <Section padding="lg">
-        <ComponentMosaicV2 />
+        <Card scaleFactor="title2" className="shadow-md">
+          <ComponentMosaicV2 />
+        </Card>
       </Section>
     </div>
   );
