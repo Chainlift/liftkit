@@ -5,7 +5,6 @@
  */
 export const SLOGANS: string[] = [
   "Invisible Supports for Your Design System",
-  "Like if shadcn was designed by 3 raccoons hopped up on Celsius",
   "I CAN believe it's not Tailwind!",
   "Hard to learn AND hard to master!",
   '"I thought this was an unhinged parody of a design site"',
