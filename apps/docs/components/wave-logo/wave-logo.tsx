@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import { LIFTKIT_LOGO } from "@/components/liftkit-logo";
+import { outline, type Point } from "./outline";
 import "./wave-logo.css";
 
 /*
@@ -130,52 +131,7 @@ const BLOBS: Blob[] = [
   },
 ];
 
-type Point = { x: number; y: number; text: string }; // text is x, formatted once
 type Drawing = { viewBox: string; path: string };
-
-/**
- * A drawing's outline (M, L, C and Z commands only), cut into short straight pieces, `step` long at most: one list of
- * points per shape. Long straight edges and curves both need the cuts, or the ripples couldn't bend them.
- */
-function outline(path: string, step: number): Point[][] {
-  const shapes: Point[][] = [];
-  let current: Point[] = [];
-  const add = (x: number, y: number) =>
-    current.push({ x, y, text: x.toFixed(1) });
-  for (const [, command, args] of path.matchAll(/([MLCZ])([^MLCZ]*)/g)) {
-    const n = (args.match(/-?[\d.]+/g) ?? []).map(Number);
-    const last = current[current.length - 1];
-    if (command === "M") {
-      current = [];
-      shapes.push(current);
-      add(n[0], n[1]);
-    } else if (command === "L") {
-      const pieces = Math.max(
-        1,
-        Math.ceil(Math.hypot(n[0] - last.x, n[1] - last.y) / step),
-      );
-      for (let i = 1; i <= pieces; i++)
-        add(
-          last.x + ((n[0] - last.x) * i) / pieces,
-          last.y + ((n[1] - last.y) * i) / pieces,
-        );
-    } else if (command === "C") {
-      const length =
-        Math.hypot(n[0] - last.x, n[1] - last.y) +
-        Math.hypot(n[2] - n[0], n[3] - n[1]) +
-        Math.hypot(n[4] - n[2], n[5] - n[3]);
-      const pieces = Math.max(1, Math.ceil(length / step));
-      for (let i = 1; i <= pieces; i++) {
-        const t = i / pieces;
-        const u = 1 - t;
-        const at = (a: number, b: number, c: number, d: number) =>
-          u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
-        add(at(last.x, n[0], n[2], n[4]), at(last.y, n[1], n[3], n[5]));
-      }
-    }
-  }
-  return shapes;
-}
 
 /** The box around a drawing's ink: where its shapes actually are, inside whatever padding the artwork has. */
 function inkBox(shapes: Point[][]) {
