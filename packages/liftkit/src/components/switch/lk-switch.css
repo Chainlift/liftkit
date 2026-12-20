@@ -1,3 +1,13 @@
+/* How far the thumb slides: the track's width minus its height. Registered as a <length> so it is resolved on the track
+   (in the track's font size, floor included) and the thumb inherits the finished length. An unregistered property would
+   be inherited as text and re-resolved against the thumb's own font size, so a thumb with a different font class (such
+   as caption) would stop short of the end. */
+@property --lk-switch-travel {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+
 :where([data-slot="switch"]) {
   box-sizing: border-box;
   position: relative;
@@ -15,6 +25,9 @@
      until there's no room to slide. The height and thumb still scale down. */
   --lk-switch-min-width: 2.058em;
   min-width: var(--lk-switch-min-width);
+  --lk-switch-travel: calc(
+    max(var(--lk-base-lg) * var(--lk-halfstep), var(--lk-switch-min-width)) - var(--lk-base-md) * var(--lk-halfstep)
+  );
   height: calc(var(--lk-base-md) * var(--lk-halfstep));
   border-radius: 100em;
   outline: 1px solid;
@@ -78,12 +91,6 @@
   transition: transform 150ms ease;
 
   &[data-checked] {
-    /* track width minus track height (the thumb's size), so it lands at the end at any scale factor */
-    transform: translateX(
-      calc(
-        max(var(--lk-base-lg) * var(--lk-halfstep), var(--lk-switch-min-width)) - var(--lk-base-md) *
-          var(--lk-halfstep)
-      )
-    );
+    transform: translateX(var(--lk-switch-travel));
   }
 }
