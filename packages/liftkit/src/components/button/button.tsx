@@ -3,7 +3,7 @@
 import React from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "../../lib/cn";
-import { LkStateLayerProps } from "../state-layer/state-layer";
+import type { LkStateLayerProps } from "../state-layer/state-layer";
 import { Icon } from "../icon/icon";
 
 import "./lk-button.css";
