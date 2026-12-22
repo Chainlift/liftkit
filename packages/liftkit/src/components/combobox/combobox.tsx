@@ -3,7 +3,6 @@
 import { cn } from "../../lib/cn";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import "./lk-combobox.css";
-import { Icon } from "../icon/icon";
 
 function Combobox<Value, Multiple extends boolean = false>({
   ...props

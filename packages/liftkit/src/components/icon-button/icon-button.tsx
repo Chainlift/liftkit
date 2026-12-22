@@ -7,7 +7,7 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { Icon } from "../icon/icon";
 import { StateLayer } from "../state-layer/state-layer";
 import { Tooltip, TooltipContent } from "../tooltip/tooltip";
-import { LkStateLayerProps } from "../state-layer/state-layer";
+import type { LkStateLayerProps } from "../state-layer/state-layer";
 import "./lk-icon-button.css";
 
 // declare global {
