@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import "./lk-autocomplete.css";

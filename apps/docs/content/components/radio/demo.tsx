@@ -1,4 +1,3 @@
-"use client";
 import { Field, FieldLabel, Radio, RadioIndicator, RadioGroup } from "liftkit";
 
 export default function RadioDemo() {

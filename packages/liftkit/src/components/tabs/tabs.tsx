@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import "./lk-tabs.css";

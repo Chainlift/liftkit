@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import "./lk-field.css";

@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import "./lk-progress.css";
