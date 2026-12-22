@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import "./lk-combobox.css";

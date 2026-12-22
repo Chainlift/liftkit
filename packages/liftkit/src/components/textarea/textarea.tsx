@@ -2,8 +2,6 @@
  * LIFTKIT COMPONENT. Not a Base UI component: Base UI has no Textarea. It is built on Base UI's Input, rendered as a
  * `<textarea>`, so the Field wiring (label, description, error, validity) comes from Base UI.
  */
-"use client";
-
 import type { ComponentProps } from "react";
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { cn } from "../../lib/cn";

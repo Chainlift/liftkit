@@ -1,4 +1,3 @@
-"use client";
 import { CheckboxGroup, Field, FieldLabel } from "liftkit";
 import { Checkbox, CheckboxIndicator } from "liftkit";
 

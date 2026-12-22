@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Icon } from "../icon/icon";

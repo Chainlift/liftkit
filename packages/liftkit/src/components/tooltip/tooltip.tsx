@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import "./lk-tooltip.css";

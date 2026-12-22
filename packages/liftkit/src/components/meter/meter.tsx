@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 import "./lk-meter.css";

@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
 import "./lk-fieldset.css";
