@@ -57,6 +57,21 @@
   --lk-base-4xl: calc(1em * round(pow(var(--lk-scalefactor), 5), 0.001));
   --lk-base-5xl: calc(1em * round(pow(var(--lk-scalefactor), 6), 0.001));
 
+  /* Fixed sizes: the same ladder as --lk-base-*, in rem instead of em, so they don't change with the element's font size */
+  --lk-fixed-md: 1rem;
+  --lk-fixed-sm: calc(1rem * round(pow(var(--lk-scalefactor), -1), 0.001));
+  --lk-fixed-xs: calc(1rem * round(pow(var(--lk-scalefactor), -2), 0.001));
+  --lk-fixed-2xs: calc(1rem * round(pow(var(--lk-scalefactor), -3), 0.001));
+  --lk-fixed-3xs: calc(1rem * round(pow(var(--lk-scalefactor), -4), 0.001));
+  --lk-fixed-4xs: calc(1rem * round(pow(var(--lk-scalefactor), -5), 0.001));
+  --lk-fixed-5xs: calc(1rem * round(pow(var(--lk-scalefactor), -6), 0.001));
+  --lk-fixed-lg: calc(1rem * var(--lk-scalefactor));
+  --lk-fixed-xl: calc(1rem * round(pow(var(--lk-scalefactor), 2), 0.001));
+  --lk-fixed-2xl: calc(1rem * round(pow(var(--lk-scalefactor), 3), 0.001));
+  --lk-fixed-3xl: calc(1rem * round(pow(var(--lk-scalefactor), 4), 0.001));
+  --lk-fixed-4xl: calc(1rem * round(pow(var(--lk-scalefactor), 5), 0.001));
+  --lk-fixed-5xl: calc(1rem * round(pow(var(--lk-scalefactor), 6), 0.001));
+
   /* Corner radius of every input field (Input, Textarea, Select, Combobox, Autocomplete, ColorInput; not NumberField) */
   --lk-input-radius: var(--lk-base-sm);
 
