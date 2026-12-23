@@ -321,7 +321,7 @@
   --lk-title2-line-height: var(--lk-halfstep);
   --lk-title3-line-height: var(--lk-halfstep);
   --lk-heading-line-height: var(--lk-halfstep);
-  --lk-body-line-height: var(--lk-wholestep);
+  --lk-body-line-height: var(--lk-halfstep);
   --lk-callout-line-height: var(--lk-halfstep);
   --lk-subheading-line-height: var(--lk-halfstep);
   --lk-label-line-height: var(--lk-halfstep);
