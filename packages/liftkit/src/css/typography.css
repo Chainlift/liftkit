@@ -112,9 +112,6 @@
 
 .body {
   --lk-fc-line-height: var(--lk-body-line-height);
-  /* These two differ from the shared formulas above. Kept as they were. */
-  --lk-base-md: 1em;
-  --lk-base-lg: calc(1em * var(--lk-wholestep));
 
   letter-spacing: var(--lk-body-letter-spacing);
   cursor: default;
@@ -231,9 +228,6 @@
 
 .body-bold {
   --lk-fc-line-height: var(--lk-body-line-height);
-  /* These two differ from the shared formulas above. Kept as they were. */
-  --lk-base-md: calc(1em / var(--lk-wholestep));
-  --lk-base-lg: calc(1em * var(--lk-wholestep));
 
   letter-spacing: var(--lk-body-letter-spacing);
   padding: 0;
@@ -349,9 +343,6 @@
 
 .body-mono {
   --lk-fc-line-height: var(--lk-body-line-height);
-  /* These two differ from the shared formulas above. Kept as they were. */
-  --lk-base-md: 1em;
-  --lk-base-lg: calc(1em * var(--lk-wholestep));
 
   letter-spacing: var(--lk-body-letter-spacing);
   cursor: default;
