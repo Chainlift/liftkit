@@ -25,7 +25,7 @@
   box-sizing: border-box;
   margin: 0;
   /* Same vertical padding and line height as Input, so the buttons stretch to the same height */
-  padding-block: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+  padding-block: var(--lk-base-xs);
   padding-inline: var(--lk-base-sm);
   width: 5em;
   min-width: 0;

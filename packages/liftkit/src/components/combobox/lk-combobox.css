@@ -15,7 +15,7 @@ and I'm not contradicting it right now.
   border: 1px solid var(--lk-outlinevariant);
   width: 100%;
 
-  --input-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+  --input-padY: var(--lk-base-xs);
   padding-block: var(--input-padY);
   padding-inline: var(--lk-base-sm);
   line-height: var(--lk-halfstep);

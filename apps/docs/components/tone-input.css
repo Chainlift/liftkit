@@ -12,7 +12,7 @@
 .tone-input-swatch {
   flex: none;
   box-sizing: border-box;
-  width: calc(1em * var(--lk-halfstep) + 2 * (1em * var(--lk-halfstep) / var(--lk-base-xl-unitless)) + 2px);
+  width: calc(1em * var(--lk-halfstep) + 2 * var(--lk-base-xs) + 2px);
   border: 1px solid var(--lk-outline);
   border-radius: var(--lk-base-xs);
 }

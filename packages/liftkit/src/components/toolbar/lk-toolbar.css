@@ -24,7 +24,7 @@
 }
 
 :where([data-slot="toolbar-button"]) {
-  --toolbar-button-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+  --toolbar-button-padY: var(--lk-base-xs);
 
   box-sizing: border-box;
   display: inline-flex;
@@ -82,7 +82,7 @@
   }
 
   &[role="combobox"] {
-    --input-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+    --input-padY: var(--lk-base-xs);
     font-weight: 400;
     box-sizing: border-box;
     display: flex;

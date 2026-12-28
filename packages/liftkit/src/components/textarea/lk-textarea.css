@@ -1,5 +1,5 @@
 [data-lk-component="textarea"] {
-  --textarea-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+  --textarea-padY: var(--lk-base-xs);
 
   box-sizing: border-box;
   display: block;

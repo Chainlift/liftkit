@@ -14,7 +14,7 @@
 }
 
 :where([data-slot="field"] input) {
-  --input-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+  --input-padY: var(--lk-base-xs);
 
   box-sizing: border-box;
   padding-block: var(--input-padY);
