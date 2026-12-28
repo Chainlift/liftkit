@@ -113,7 +113,7 @@
 
   --button-line-height: var(--lk-halfstep) !important;
   --button-padX: 1em;
-  --button-padY: var(--lk-base-xs);
+  --button-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
   --button-padX-sideWithIcon: calc(1em / var(--lk-wholestep));
   --button-gap: calc(var(--button-padY) / var(--lk-eighthstep));
   cursor: pointer;

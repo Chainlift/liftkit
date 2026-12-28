@@ -1,5 +1,5 @@
 [data-slot="input"] {
-  --input-padY: var(--lk-base-xs);
+  --input-padY: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
 
   box-sizing: border-box;
   padding-block: var(--input-padY);
