@@ -60,6 +60,10 @@
   /* Corner radius of every input field (Input, Textarea, Select, Combobox, Autocomplete, ColorInput; not NumberField) */
   --lk-input-radius: var(--lk-base-sm);
 
+  /* Vertical padding of Input, Textarea, Select, Combobox, Autocomplete, Field, NumberField and Button (and what derives
+     from it, like the button gap). Em-based, so it resolves against the element using it: about .486em. */
+  --lk-control-pad-y: calc(1em * calc(var(--lk-halfstep) / var(--lk-base-xl-unitless)));
+
   /* Unitless sizes; required for adhoc calculations (division and multiplication in calc() require unitless numbers */
   /* NOTE: in calc() with multiplication or division the right side must be a unitless number */
 
