@@ -178,7 +178,7 @@ const STANDARD_STEPS = { whole: 1.5, half: 1.25, quarter: 1.125, eighth: 1.0625 
 
 /**
  * Each class's font size in the Standard layout mode (STANDARD_LAYOUT_TOKENS in theme-css.ts): a number and its unit.
- * Most are rem; body and callout follow the surrounding text, so they are em. Callout is 1em / eighthstep.
+ * Most are rem; only callout follows the surrounding text, so it is em (1em / eighthstep).
  */
 export const STANDARD_FONT_SIZES: Record<FontClassGroup, { value: number; unit: "rem" | "em" }> = {
   display1: { value: 3, unit: "rem" },
@@ -187,7 +187,7 @@ export const STANDARD_FONT_SIZES: Record<FontClassGroup, { value: number; unit: 
   title2: { value: 1.5, unit: "rem" },
   title3: { value: 1.25, unit: "rem" },
   heading: { value: 1.125, unit: "rem" },
-  body: { value: 1, unit: "em" },
+  body: { value: 1, unit: "rem" },
   callout: { value: round3(1 / 1.0625), unit: "em" },
   subheading: { value: 0.875, unit: "rem" },
   label: { value: 0.75, unit: "rem" },
