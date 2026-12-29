@@ -188,6 +188,7 @@ export const STANDARD_FONT_SIZES: Record<FontClassGroup, { value: number; unit: 
   title3: { value: 1.25, unit: "rem" },
   heading: { value: 1.125, unit: "rem" },
   body: { value: 1, unit: "rem" },
+  // Left as the Dynamic formula on purpose (see theme-css.ts): callout is being deprecated soon.
   callout: { value: round3(1 / 1.0625), unit: "em" },
   subheading: { value: 0.875, unit: "rem" },
   label: { value: 0.75, unit: "rem" },

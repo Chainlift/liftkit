@@ -85,6 +85,7 @@ const STANDARD_LAYOUT_TOKENS: Record<string, string> = {
   "title3-font-size": "1.25rem",
   "heading-font-size": "1.125rem",
   "body-font-size": "1rem",
+  // Left as the Dynamic formula on purpose: callout is being deprecated soon, so it isn't given a fixed Standard size.
   "callout-font-size": "calc(1em / var(--lk-eighthstep))",
   "subheading-font-size": "0.875rem",
   "label-font-size": "0.75rem",
