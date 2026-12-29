@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ensure tag is on main
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "Release tag $TAG is not on main"
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - name: Install npm (trusted publishing)
+        run: npm i -g npm@latest
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm -F liftkit typecheck
+
+      - name: Build
+        run: pnpm -F liftkit build
+
+      - name: Publish
+        working-directory: packages/liftkit
+        env:
+          NPM_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "Release tag $TAG does not match package.json version $VERSION (expected v$VERSION)"
+            exit 1
+          fi
+          echo "Publishing liftkit@$VERSION to npm with tag $NPM_TAG"
+          # pnpm, not npm: only pnpm swaps in publishConfig.exports, and prepublishOnly (scripts/check-publisher.mjs)
+          # refuses anything else. Don't add --ignore-scripts. --no-git-checks: a release checks out a tag, not a branch.
+          pnpm publish --tag "$NPM_TAG" --no-git-checks
