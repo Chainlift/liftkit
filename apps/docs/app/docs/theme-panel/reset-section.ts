@@ -82,6 +82,7 @@ export function resetSection(
       return {
         ...state,
         scaleFactor: defaults.scaleFactor,
+        layoutMode: defaults.layoutMode,
         baseFontSize: defaults.baseFontSize,
         minFontSizePx: defaults.minFontSizePx,
         maxFontSizePx: defaults.maxFontSizePx,

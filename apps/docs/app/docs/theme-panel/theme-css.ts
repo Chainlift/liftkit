@@ -7,11 +7,13 @@ import {
 import type {
   BaseFontSize,
   ColorMode,
+  CssFramework,
   ColorScheme,
   FontAssignments,
   FontClassOverrides,
   FontFamilies,
   FontSizeSteps,
+  LayoutMode,
   ResolvedTheme,
 } from "./types";
 
@@ -29,17 +31,80 @@ export function buildCssBlock(
 /** The scale factor and base font size settings that become CSS. */
 export interface ScaleSettings {
   scaleFactor: number;
+  layoutMode: LayoutMode;
+  cssFramework: CssFramework;
   baseFontSize: BaseFontSize;
   minFontSizePx: number;
   maxFontSizePx: number;
 }
 
 /**
- * The scale factor, plus the fluid font size when it's chosen: liftkit-core.css has --lk-fluid-font-size (1vw between
- * --lk-font-size-min and --lk-font-size-max), and --lk-base-font-size picks it.
+ * The Standard layout mode: the scale factor is fixed at 1.5 and every step, size and font size that liftkit-core.css
+ * computes from it is written out as a fixed value instead (in rem, so the root font size still scales them).
+ */
+const STANDARD_LAYOUT_TOKENS: Record<string, string> = {
+  scalefactor: "1.5",
+
+  wholestep: "1.5",
+  halfstep: "1.25",
+  quarterstep: "1.125",
+  eighthstep: "1.0625",
+  "wholestep-dec": "0.5",
+  "halfstep-dec": "0.25",
+  "quarterstep-dec": "0.125",
+  "eighthstep-dec": "0.0625",
+
+  "base-md": "1rem",
+  "base-sm": "0.75rem",
+  "base-xs": "0.5rem",
+  "base-2xs": "0.25rem",
+  "base-3xs": "0.125rem",
+  // "super smalls", only used for border widths and thin lines
+  "base-4xs": "0.0625rem",
+  "base-5xs": "var(--lk-base-4xs)",
+  "base-lg": "1.5rem",
+  "base-xl": "2.25rem",
+  "base-2xl": "3.375rem",
+  "base-3xl": "5rem",
+  "base-4xl": "7.5rem",
+  "base-5xl": "11.25rem",
+
+  "input-radius": "var(--lk-base-sm)",
+
+  "base-sm-unitless": "0.75",
+  "base-xs-unitless": "0.5",
+  "base-2xs-unitless": "0.25",
+  "base-lg-unitless": "1.25",
+  "base-xl-unitless": "1.5",
+  "base-2xl-unitless": "1.75",
+
+  "display1-font-size": "3rem",
+  "display2-font-size": "2.25rem",
+  "title1-font-size": "1.875rem",
+  "title2-font-size": "1.5rem",
+  "title3-font-size": "1.25rem",
+  "heading-font-size": "1.125rem",
+  "body-font-size": "1rem",
+  // Left as the Dynamic formula on purpose: callout is being deprecated soon, so it isn't given a fixed Standard size.
+  "callout-font-size": "calc(1em / var(--lk-eighthstep))",
+  "subheading-font-size": "0.875rem",
+  "label-font-size": "0.75rem",
+  "caption-font-size": "0.6875rem",
+  "capline-font-size": "0.6875rem",
+};
+
+/**
+ * The scale factor (or, in the Standard layout mode, the fixed tokens that replace it), plus the fluid font size when
+ * it's chosen: liftkit-core.css has --lk-fluid-font-size (1vw between --lk-font-size-min and --lk-font-size-max), and
+ * --lk-base-font-size picks it.
  */
 export function buildScaleRules(scale: ScaleSettings, indent: string = "  "): string {
-  const rules = [`${indent}--lk-scalefactor: ${scale.scaleFactor};`];
+  const rules =
+    scale.layoutMode === "standard"
+      ? [buildCssBlock(STANDARD_LAYOUT_TOKENS, indent)]
+      : [`${indent}--lk-scalefactor: ${scale.scaleFactor};`];
+  // Tailwind's controls are a fixed half step down in vertical padding: the base-xs size (0.5rem in Standard)
+  if (scale.cssFramework === "tailwind") rules.push(`${indent}--lk-control-pad-y: var(--lk-base-xs);`);
   if (scale.baseFontSize === "1vw") {
     rules.push(`${indent}--lk-font-size-min: ${scale.minFontSizePx}px;`);
     rules.push(`${indent}--lk-font-size-max: ${scale.maxFontSizePx}px;`);
@@ -176,6 +241,7 @@ export function buildFontCss(
   fontAssignments: FontAssignments,
   fontClassOverrides: FontClassOverrides,
   fontSizeSteps: FontSizeSteps,
+  layoutMode: LayoutMode = "dynamic",
 ): string {
   const slotRules = [
     `  --lk-font-family-1: ${slotValue(fontFamilies[0])};`,
@@ -189,8 +255,8 @@ export function buildFontCss(
     )
     .join("\n");
   const overrideRules = [
-    ...buildFontClassOverrideRules(fontClassOverrides, "  "),
-    ...buildFontSizeRules(fontSizeSteps, "  "),
+    ...buildFontClassOverrideRules(fontClassOverrides, "  ", layoutMode),
+    ...buildFontSizeRules(fontSizeSteps, "  ", layoutMode),
   ];
   return `:root {\n${[slotRules, assignmentRules, ...overrideRules].join("\n")}\n}`;
 }

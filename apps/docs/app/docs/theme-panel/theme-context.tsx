@@ -89,6 +89,10 @@ function themeReducer(state: ThemeState, action: ThemeAction): ThemeState {
       };
     case "SET_SCALE_FACTOR":
       return { ...state, scaleFactor: action.value };
+    case "SET_LAYOUT_MODE":
+      return { ...state, layoutMode: action.value };
+    case "SET_CSS_FRAMEWORK":
+      return { ...state, cssFramework: action.value };
     case "SET_BASE_FONT_SIZE":
       return { ...state, baseFontSize: action.value };
     case "SET_MIN_FONT_SIZE":
@@ -215,6 +219,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     state.colorScheme,
     state.schemeVariant,
     state.scaleFactor,
+    state.layoutMode,
+    state.cssFramework,
     state.baseFontSize,
     state.minFontSizePx,
     state.maxFontSizePx,

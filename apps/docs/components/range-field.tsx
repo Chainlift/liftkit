@@ -24,6 +24,7 @@ export function RangeField({
   onValueChange,
   onReset,
   resetDisabled,
+  disabled = false,
   goldenBoxProps,
 }: {
   title: string;
@@ -38,6 +39,8 @@ export function RangeField({
   onReset?: () => void;
   /** True while the field already has its default value. */
   resetDisabled?: boolean;
+  /** Disables the whole field: slider, number field and reset button. */
+  disabled?: boolean;
   goldenBoxProps?: Omit<LkGoldenBoxProps, "children">;
 }) {
   // What's being typed in the number field, so partial entries like "-0." survive until they parse
@@ -54,13 +57,14 @@ export function RangeField({
       sliderMin={min}
       sliderMax={max}
       sliderStep={step}
+      sliderDisabled={disabled}
       onSliderChange={onValueChange}
       titleMeta={
         onReset && (
           <ResetFieldButton
             label={title}
             onReset={onReset}
-            disabled={resetDisabled}
+            disabled={resetDisabled || disabled}
           />
         )
       }
@@ -69,6 +73,7 @@ export function RangeField({
           <Input
             fontClass="label"
             inputMode="decimal"
+            disabled={disabled}
             aria-label={`${title} value`}
             // The panel is pinned (see PanelScaleStyle), so this token width stays the same as the scale factor changes
             style={{ width: "var(--lk-base-3xl)" }}

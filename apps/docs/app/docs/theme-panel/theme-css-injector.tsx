@@ -34,6 +34,8 @@ export function ThemeCSSInjector() {
     () =>
       buildThemeCss(resolved, effectiveColorMode(state.colorScheme, state.colorMode), {
         scaleFactor: state.scaleFactor,
+        layoutMode: state.layoutMode,
+        cssFramework: state.cssFramework,
         baseFontSize: state.baseFontSize,
         minFontSizePx: state.minFontSizePx,
         maxFontSizePx: state.maxFontSizePx,
@@ -43,6 +45,8 @@ export function ThemeCSSInjector() {
       state.colorScheme,
       state.colorMode,
       state.scaleFactor,
+      state.layoutMode,
+      state.cssFramework,
       state.baseFontSize,
       state.minFontSizePx,
       state.maxFontSizePx,
@@ -55,12 +59,14 @@ export function ThemeCSSInjector() {
         state.fontAssignments,
         state.fontClassOverrides,
         state.fontSizeSteps,
+        state.layoutMode,
       ),
     [
       state.fontFamilies,
       state.fontAssignments,
       state.fontClassOverrides,
       state.fontSizeSteps,
+      state.layoutMode,
     ],
   );
   const fontsHref = useMemo(

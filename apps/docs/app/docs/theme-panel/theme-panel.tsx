@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./theme-panel.css";
 import { navigatePanel } from "./panel-transition";
 import {
@@ -29,7 +29,21 @@ import {
   ScrollAreaCorner,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
+  Radio,
+  RadioGroup,
+  RadioIndicator,
   ScrollAreaViewport,
+  Select,
+  SelectIcon,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectList,
+  SelectPopup,
+  SelectPortal,
+  SelectPositioner,
+  SelectTrigger,
+  SelectValue,
 } from "liftkit";
 import { ControlListItem } from "@/components/control-list-item";
 import { BaseFontSizeSection } from "./base-font-size-section";
@@ -45,7 +59,7 @@ import { PresetSelect } from "./preset-select";
 import { SchemeVariantSelect } from "./scheme-variant-select";
 import { ColorSchemeSelect } from "./color-scheme-select";
 import { useTheme } from "./theme-context";
-import type { ResetSection, ThemeSeedColors } from "./types";
+import type { CssFramework, LayoutMode, ResetSection, ThemeSeedColors } from "./types";
 import { copyThemeCSS, downloadThemeCSS } from "./theme-export";
 import { parseThemeCSS } from "./theme-import";
 
@@ -74,6 +88,30 @@ const SCREENS = [
 ] as const;
 
 type Screen = (typeof SCREENS)[number];
+
+/** The CSS framework choices. */
+const CSS_FRAMEWORKS = [
+  { value: "vanilla", label: "None (Vanilla CSS)" },
+  { value: "tailwind", label: "Tailwind" },
+];
+
+/** The Layout mode choices, in display order. */
+const LAYOUT_MODES: {
+  value: LayoutMode;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: "standard",
+    label: "Standard",
+    description: "Based on multiples of 4px or 0.25rem. Most similar to Tailwind.",
+  },
+  {
+    value: "dynamic",
+    label: "Dynamic",
+    description: "Relative tokens for sizing and spacing, derived from powers / n-roots of a single scale factor.",
+  },
+];
 
 /** The key color groups, in display order. */
 const SEED_ROLES: {
@@ -143,8 +181,17 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
   useLayoutEffect(() => {
     viewportRef.current?.scrollTo({ top: 0 });
   }, [screen?.id, seedRole?.key, fontClass?.key]);
+  // The CSS framework is saved with the theme: Tailwind changes the output (see buildScaleRules) and forces Standard.
+  const cssFramework = state.cssFramework;
+  const setCssFramework = (value: CssFramework) => dispatch({ type: "SET_CSS_FRAMEWORK", value });
+  // Tailwind only works with the Standard layout mode, so Dynamic is unavailable and Standard is forced. This is an effect,
+  // not a check on the framework's own change, so a reset or a loaded theme that sets Dynamic is corrected too.
+  const tailwind = cssFramework === "tailwind";
+  useEffect(() => {
+    if (tailwind && state.layoutMode !== "standard") dispatch({ type: "SET_LAYOUT_MODE", value: "standard" });
+  }, [tailwind, state.layoutMode, dispatch]);
   const [confirmingReset, setConfirmingReset] = useState(false);
-  // The export menu's Copy CSS item flips the button to a check for a moment
+  // The export menu's Copy to clipboard item flips the button to a check for a moment
   const [copied, setCopied] = useState(false);
   // Set when the file chosen in "Load theme CSS" isn't a theme exported from Customize
   const [loadFailed, setLoadFailed] = useState(false);
@@ -283,7 +330,10 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
               return;
             }
             // LOAD takes a whole state: the file's inputs over the defaults, so the panel doesn't keep stale values
-            dispatch({ type: "LOAD", state: { ...DEFAULT_THEME_STATE, ...loaded } });
+            dispatch({
+              type: "LOAD",
+              state: { ...DEFAULT_THEME_STATE, ...loaded },
+            });
             setScreen(null);
             setSeedRole(null);
             setFontClass(null);
@@ -292,20 +342,19 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
         <Menu>
           <MenuTrigger
             render={
-              <IconButton
-                iconName={copied ? "check" : "download"}
-                fontClass="heading"
-                aria-label="Export theme CSS"
-                showTooltip
+              <Button
+                label={copied ? "Copied" : "Export"}
+                endIcon={copied ? "check" : "chevron-down"}
+                fontClass="callout"
                 color="primarycontainer"
-                tooltipContent={copied ? "Copied" : "Export theme CSS"}
+                aria-label="Export theme CSS"
               />
             }
           />
           <MenuPortal>
             <MenuPositioner sideOffset={8} align="end">
               <MenuPopup>
-                <MenuItem  onClick={() => downloadThemeCSS(state)}><Icon name="download"/>Download custom-theme.css</MenuItem>
+                <MenuItem  onClick={() => downloadThemeCSS(state)}><Icon name="download"/>Download as CSS file</MenuItem>
                 <MenuItem
                   onClick={async () => {
                     if (!(await copyThemeCSS(state))) return;
@@ -313,7 +362,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                     setTimeout(() => setCopied(false), 1500);
                   }}
                 >
-                  <Icon name='copy'/>Copy CSS
+                  <Icon name='copy'/>Copy to clipboard
                 </MenuItem>
               </MenuPopup>
             </MenuPositioner>
@@ -329,8 +378,49 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
             <GoldenBox scaleFactor="heading" opticalCorrection="y" noPadding="none">
               {!screen && (
                 <div className="flex-v gap-md">
+                  <ControlListItem
+                        goldenBoxProps={{ noPadding: "all" }}
+                        title="CSS framework"
+                        titleMeta={
+                          <ResetFieldButton
+                            label="CSS framework"
+                            disabled={cssFramework === "vanilla"}
+                            onReset={() => setCssFramework("vanilla")}
+                          />
+                        }
+                      >
+                        <Select
+                          items={CSS_FRAMEWORKS}
+                          value={cssFramework}
+                          fontClass="subheading"
+                          onValueChange={(next) => setCssFramework(next as CssFramework)}
+                        >
+                          <SelectTrigger aria-label="CSS framework" className="w-full">
+                            <SelectValue />
+                            <SelectIcon>
+                              <Icon name="chevron-down" />
+                            </SelectIcon>
+                          </SelectTrigger>
+                          <SelectPortal>
+                            <SelectPositioner sideOffset={8}>
+                              <SelectPopup>
+                                <SelectList>
+                                  {CSS_FRAMEWORKS.map((option) => (
+                                    <SelectItem key={option.value} value={option.value}>
+                                      <SelectItemIndicator>
+                                        <Icon name="check" />
+                                      </SelectItemIndicator>
+                                      <SelectItemText>{option.label}</SelectItemText>
+                                    </SelectItem>
+                                  ))}
+                                </SelectList>
+                              </SelectPopup>
+                            </SelectPositioner>
+                          </SelectPortal>
+                        </Select>
+                      </ControlListItem>
                   <ControlListItem goldenBoxProps={{noPadding: 'all'}}
-                    title="Preset"
+                    title="Theme preset"
                     description="Colors, typography and scaling in one."
                     titleMeta={
                       <ResetFieldButton
@@ -594,31 +684,87 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
               )}
               {screen?.id === "scaling" && (
                 <div className="flex-v gap-lg">
-                  <div>
-                    <h3 className="body-bold mb-md">Scale factor</h3>
-                    <Card
-                      noPadding="all"
-                      scaleFactor="label"
-                      className="bg-surfacecontainerlow border border-color-outlinevariant"
-                    >
-                      <RangeField
-                        title="Global scale factor"
-                        description="Lower = Flatter."
-                        value={state.scaleFactor}
-                        min={1.25}
-                        max={2}
-                        step={0.001}
-                        onValueChange={(value) => dispatch({ type: "SET_SCALE_FACTOR", value })}
-                        resetDisabled={state.scaleFactor === DEFAULT_SCALE_FACTOR}
-                        onReset={() =>
-                          dispatch({
-                            type: "SET_SCALE_FACTOR",
-                            value: DEFAULT_SCALE_FACTOR,
-                          })
+                      <ControlListItem
+                        goldenBoxProps={{ noPadding: "all" }}
+                        title="Mode"
+                        titleMeta={
+                          <ResetFieldButton
+                            label="mode"
+                            // The default is Dynamic, which Tailwind rules out
+                            disabled={tailwind || state.layoutMode === DEFAULT_THEME_STATE.layoutMode}
+                            onReset={() =>
+                              dispatch({
+                                type: "SET_LAYOUT_MODE",
+                                value: DEFAULT_THEME_STATE.layoutMode,
+                              })
+                            }
+                          />
                         }
-                      />
-                    </Card>
-                  </div>
+                      >
+                        <RadioGroup
+                          className="mt-md gap-md"
+                          aria-label="Mode"
+                          value={state.layoutMode}
+                          onValueChange={(value) =>
+                            dispatch({
+                              type: "SET_LAYOUT_MODE",
+                              value: value as LayoutMode,
+                            })
+                          }
+                        >
+                          {LAYOUT_MODES.map((mode) => {
+                            // Tailwind only works with Standard
+                            const unavailable = tailwind && mode.value === "dynamic";
+                            return (
+                              <label
+                                key={mode.value}
+                                className="items-start"
+                                style={unavailable ? { opacity: 0.5 } : undefined}
+                              >
+                                {/* Centered on the label's first line: half the difference between the subheading line box and the radio's size */}
+                                <Radio
+                                  value={mode.value}
+                                  disabled={unavailable}
+                                  // Doesn't shrink when the description beside it wraps to two lines
+                                  className="flex-none"
+                                  style={{
+                                    marginBlockStart: "calc((var(--lk-subheadingBoxHeight) - 1em * var(--lk-halfstep)) / 2)",
+                                  }}
+                                >
+                                  <RadioIndicator />
+                                </Radio>
+                                <div>
+                                  <div className="subheading-bold mb-xs">{mode.label}</div>
+                                  <p className="caption color-onsurfacelow">
+                                    {unavailable ? "Not available with Tailwind." : mode.description}
+                                  </p>
+                                </div>
+                              </label>
+                            );
+                          })}
+                        </RadioGroup>
+                      </ControlListItem>
+                  {/* Standard fixes the scale factor at 1.5 (see STANDARD_LAYOUT_TOKENS in theme-css.ts), so there is nothing
+                      to set. The saved scale factor is kept for when Dynamic is chosen again. */}
+                  {state.layoutMode !== "standard" && (
+                    <RangeField
+                      goldenBoxProps={{ noPadding: "all" }}
+                      title="Global scale factor"
+                      description="Lower = Flatter."
+                      value={state.scaleFactor}
+                      min={1.25}
+                      max={2}
+                      step={0.001}
+                      onValueChange={(value) => dispatch({ type: "SET_SCALE_FACTOR", value })}
+                      resetDisabled={state.scaleFactor === DEFAULT_SCALE_FACTOR}
+                      onReset={() =>
+                        dispatch({
+                          type: "SET_SCALE_FACTOR",
+                          value: DEFAULT_SCALE_FACTOR,
+                        })
+                      }
+                    />
+                  )}
                   <BaseFontSizeSection />
                 </div>
               )}

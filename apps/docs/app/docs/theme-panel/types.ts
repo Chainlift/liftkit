@@ -90,6 +90,15 @@ export type FontSizeSteps = Partial<Record<FontClassGroup, FontSizeStep[]>>;
 /** The choices for the root font size. */
 export type BaseFontSize = "1rem" | "1vw";
 
+/**
+ * How the scaling system works. "dynamic" is liftkit-core.css's own: sizes are computed from the scale factor (and
+ * follow the root font size). "standard" replaces them with fixed rem values on a 1.5 scale, so nothing is computed.
+ */
+export type LayoutMode = "standard" | "dynamic";
+
+/** The CSS framework the theme is for. "tailwind" only works with the Standard layout mode. */
+export type CssFramework = "vanilla" | "tailwind";
+
 export interface ThemeState {
   masterSeed: string;
   seedColors: ThemeSeedColors;
@@ -102,6 +111,10 @@ export interface ThemeState {
   colorScheme: ColorScheme;
   schemeVariant: SchemeVariant;
   scaleFactor: number;
+  /** How sizes are worked out. While it is "standard", `scaleFactor` has no effect. */
+  layoutMode: LayoutMode;
+  /** The CSS framework the theme is for. */
+  cssFramework: CssFramework;
   /** The root font size: "1rem" (the browser's) or "1vw" (fluid, held between the min and max below). */
   baseFontSize: BaseFontSize;
   /** The fluid base font size's limits, in px. Only used while `baseFontSize` is "1vw". */
@@ -140,6 +153,8 @@ export type ThemeAction =
   | { type: "SET_COLOR_SCHEME"; scheme: ColorScheme }
   | { type: "SET_SCHEME_VARIANT"; variant: SchemeVariant }
   | { type: "SET_SCALE_FACTOR"; value: number }
+  | { type: "SET_LAYOUT_MODE"; value: LayoutMode }
+  | { type: "SET_CSS_FRAMEWORK"; value: CssFramework }
   | { type: "SET_BASE_FONT_SIZE"; value: BaseFontSize }
   | { type: "SET_MIN_FONT_SIZE"; value: number }
   | { type: "SET_MAX_FONT_SIZE"; value: number }

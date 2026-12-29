@@ -28,6 +28,7 @@ import { ResetFieldButton } from "@/components/reset-field-button";
 import { RangeField } from "@/components/range-field";
 import {
   FONT_CLASS_TOKENS,
+  STANDARD_FONT_SIZES,
   defaultFontClassToken,
   scaleSteps,
 } from "./font-class-tokens";
@@ -54,7 +55,7 @@ function TokenInput({
   const fallback =
     token === "monoFontWeight" && overrides?.fontWeight !== undefined
       ? overrides.fontWeight
-      : defaultFontClassToken(group, token, state.scaleFactor);
+      : defaultFontClassToken(group, token, state.scaleFactor, state.layoutMode);
   const value = overrides?.[token] ?? fallback;
   // What's being typed, so partial entries like "-0." survive until they parse
   const [draft, setDraft] = useState<string | null>(null);
@@ -115,7 +116,7 @@ function WeightSelect({
   const fallback =
     token === "monoFontWeight" && overrides?.fontWeight !== undefined
       ? overrides.fontWeight
-      : defaultFontClassToken(group, token, state.scaleFactor);
+      : defaultFontClassToken(group, token, state.scaleFactor, state.layoutMode);
   const slot = token === "monoFontWeight" ? 3 : state.fontAssignments[group];
   // An empty Complementary typeface follows the Default one, so it has the same weights
   const family = state.fontFamilies[slot - 1] || (slot === 2 ? state.fontFamilies[0] : "");
@@ -176,7 +177,7 @@ const STEPS = [
  */
 function FontSizeStepper({ group }: { group: FontClassGroup }) {
   const { state, dispatch } = useTheme();
-  const steps = scaleSteps(state.scaleFactor);
+  const steps = scaleSteps(state.scaleFactor, state.layoutMode);
   return (
     <div className="flex-v">
       <GoldenBox
@@ -308,7 +309,7 @@ export function FontClassTokenList({ group }: { group: FontClassGroup }) {
               description={def.description}
               value={
                 state.fontClassOverrides[group]?.[def.key] ??
-                defaultFontClassToken(group, def.key, state.scaleFactor)
+                defaultFontClassToken(group, def.key, state.scaleFactor, state.layoutMode)
               }
               min={def.min}
               max={def.max}
@@ -334,7 +335,9 @@ export function FontClassTokenList({ group }: { group: FontClassGroup }) {
             />
           );
         }
-        if (def.key === "fontSize") {
+        // Dynamic sizes are multiples of the scale factor's steps, so they're stepped. Standard sizes are plain numbers
+        // (rem, or em for the classes that follow the surrounding text), edited like the other tokens below.
+        if (def.key === "fontSize" && state.layoutMode !== "standard") {
           return (
             <ControlListItem
               key={def.key}
@@ -358,12 +361,13 @@ export function FontClassTokenList({ group }: { group: FontClassGroup }) {
             </ControlListItem>
           );
         }
+        const standardSize = def.key === "fontSize" ? STANDARD_FONT_SIZES[group] : null;
         return (
           <ControlListItem
             key={def.key}
             goldenBoxProps={goldenBoxProps}
             title={def.label}
-            description={def.description}
+            description={standardSize?.unit === "rem" ? "Size in rem, a multiple of the root font size." : def.description}
             titleMeta={
               <ResetFieldButton
                 label={`${group} ${def.label}`}
