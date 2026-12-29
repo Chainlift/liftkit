@@ -25,7 +25,12 @@ export function ColorModeSwitch() {
       }
     >
       <SwitchThumb className="flex items-center justify-center">
-        <Icon name={scheme === "dark" ? "moon" : "sun"} fontClass="caption" />
+        {/* A half step below the switch's own size, which is what the caption class works out to in Dynamic. Standard's
+            caption is a fixed 0.625rem, which would leave the icon tiny, so it's sized from the switch instead. */}
+        <Icon
+          name={scheme === "dark" ? "moon" : "sun"}
+          style={{ fontSize: "calc(1em / var(--lk-halfstep))" }}
+        />
       </SwitchThumb>
     </Switch>
   );
