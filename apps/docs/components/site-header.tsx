@@ -83,7 +83,7 @@ export function SiteHeader({
     <>
       <div className="flex items-center gap-sm">
         <LiftKitLogo className="h-md" />{" "}
-        <Badge fontClass="caption" color="surfacecontainerhighest" startIcon="rocket" label="v2.0.0-alpha.1" />
+        <Badge fontClass="caption" color="surfacecontainerhighest" startIcon="rocket" label="v2.0.0-alpha.2" />
       </div>
       <NavbarSlogan />
     </>
