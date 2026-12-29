@@ -62,6 +62,9 @@ jobs:
             exit 1
           fi
           echo "Publishing liftkit@$VERSION to npm with tag $NPM_TAG"
-          # pnpm, not npm: only pnpm swaps in publishConfig.exports, and prepublishOnly (scripts/check-publisher.mjs)
-          # refuses anything else. Don't add --ignore-scripts. --no-git-checks: a release checks out a tag, not a branch.
-          pnpm publish --tag "$NPM_TAG" --no-git-checks
+          # Pack with pnpm, publish with npm. Only pnpm swaps in publishConfig.exports (npm ignores it, so an
+          # `npm publish` of the directory would ship exports that point at src/), and npm is the documented
+          # trusted-publishing (OIDC) path. Publishing the tarball doesn't run prepublishOnly, so the Build step
+          # above is what produces dist/.
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          npm publish "$RUNNER_TEMP/liftkit-$VERSION.tgz" --provenance --tag "$NPM_TAG"
