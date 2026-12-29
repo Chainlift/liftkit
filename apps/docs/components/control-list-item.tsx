@@ -51,6 +51,7 @@ export function ControlListItem({
   sliderMin = 0,
   sliderMax = 100,
   sliderStep = 1,
+  sliderDisabled = false,
   children,
 }: {
   title: ReactNode;
@@ -81,6 +82,8 @@ export function ControlListItem({
   sliderMin?: number;
   sliderMax?: number;
   sliderStep?: number;
+  /** Disables the slider variant's slider. */
+  sliderDisabled?: boolean;
   /** Rendered under the row, full width, e.g. a control too big for the trailing slot. */
   children?: ReactNode;
   /** Called with the new value when the slider variant's slider moves. */
@@ -134,6 +137,7 @@ export function ControlListItem({
           min={sliderMin}
           max={sliderMax}
           step={sliderStep}
+          disabled={sliderDisabled}
           value={sliderValue}
           onValueChange={(next) =>
             onSliderChange?.(Array.isArray(next) ? next[0] : next)
