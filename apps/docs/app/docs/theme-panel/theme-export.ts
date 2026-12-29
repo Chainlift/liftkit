@@ -5,6 +5,7 @@ import type {
   FontClassOverrides,
   FontFamilies,
   FontSizeSteps,
+  LayoutMode,
   SchemeVariant,
   ThemeSeedColors,
   ThemeState,
@@ -61,6 +62,7 @@ function buildFontRules(
   fontAssignments: FontAssignments,
   fontClassOverrides: FontClassOverrides,
   fontSizeSteps: FontSizeSteps,
+  layoutMode: LayoutMode,
   indent: string,
 ): string {
   const slots = [
@@ -75,8 +77,8 @@ function buildFontRules(
   return [
     ...slots,
     ...assignments,
-    ...buildFontClassOverrideRules(fontClassOverrides, indent),
-    ...buildFontSizeRules(fontSizeSteps, indent),
+    ...buildFontClassOverrideRules(fontClassOverrides, indent, layoutMode),
+    ...buildFontSizeRules(fontSizeSteps, indent, layoutMode),
   ].join("\n");
 }
 
@@ -96,6 +98,8 @@ export interface ThemeCSSInputs {
   colorScheme: ColorScheme;
   schemeVariant: SchemeVariant;
   scaleFactor: number;
+  layoutMode: ThemeState["layoutMode"];
+  cssFramework: ThemeState["cssFramework"];
   baseFontSize: ThemeState["baseFontSize"];
   minFontSizePx: number;
   maxFontSizePx: number;
@@ -118,6 +122,8 @@ function buildInputsComment(state: ThemeState): string {
     colorScheme: state.colorScheme,
     schemeVariant: state.schemeVariant,
     scaleFactor: state.scaleFactor,
+    layoutMode: state.layoutMode,
+    cssFramework: state.cssFramework,
     baseFontSize: state.baseFontSize,
     minFontSizePx: state.minFontSizePx,
     maxFontSizePx: state.maxFontSizePx,
@@ -156,6 +162,7 @@ export function exportThemeCSS(state: ThemeState): string {
     state.fontAssignments,
     state.fontClassOverrides,
     state.fontSizeSteps,
+    state.layoutMode,
     "  ",
   );
   // A locked Color scheme: resolveTheme already gave both palettes the same values; each block also carries that

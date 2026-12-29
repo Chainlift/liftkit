@@ -26,6 +26,8 @@ export interface PersistedTheme {
   colorScheme?: ThemeState["colorScheme"];
   schemeVariant: ThemeState["schemeVariant"];
   scaleFactor?: number;
+  layoutMode?: ThemeState["layoutMode"];
+  cssFramework?: ThemeState["cssFramework"];
   baseFontSize?: ThemeState["baseFontSize"];
   minFontSizePx?: number;
   maxFontSizePx?: number;
@@ -48,6 +50,8 @@ export function saveTheme(state: ThemeState): void {
       colorScheme: state.colorScheme,
       schemeVariant: state.schemeVariant,
       scaleFactor: state.scaleFactor,
+      layoutMode: state.layoutMode,
+      cssFramework: state.cssFramework,
       baseFontSize: state.baseFontSize,
       minFontSizePx: state.minFontSizePx,
       maxFontSizePx: state.maxFontSizePx,
@@ -112,6 +116,8 @@ export function parsePersistedTheme(parsed: PersistedTheme): Partial<ThemeState>
       parsed.colorScheme === "light" || parsed.colorScheme === "dark" ? parsed.colorScheme : "system",
     schemeVariant: parsed.schemeVariant ?? "tonalSpot",
     scaleFactor: parsed.scaleFactor ?? DEFAULT_THEME_STATE.scaleFactor,
+    layoutMode: parsed.layoutMode === "standard" ? "standard" : "dynamic",
+    cssFramework: parsed.cssFramework === "tailwind" ? "tailwind" : "vanilla",
     baseFontSize: parsed.baseFontSize === "1vw" ? "1vw" : "1rem",
     minFontSizePx: parsed.minFontSizePx ?? DEFAULT_THEME_STATE.minFontSizePx,
     maxFontSizePx: parsed.maxFontSizePx ?? DEFAULT_THEME_STATE.maxFontSizePx,

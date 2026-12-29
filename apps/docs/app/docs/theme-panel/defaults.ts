@@ -69,6 +69,8 @@ export const DEFAULT_THEME_STATE: ThemeState = {
   colorScheme: "system",
   schemeVariant: "tonalSpot",
   scaleFactor: DEFAULT_SCALE_FACTOR,
+  layoutMode: "dynamic",
+  cssFramework: "vanilla",
   baseFontSize: "1rem",
   minFontSizePx: DEFAULT_MIN_FONT_SIZE_PX,
   maxFontSizePx: DEFAULT_MAX_FONT_SIZE_PX,

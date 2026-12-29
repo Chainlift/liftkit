@@ -1,5 +1,6 @@
 import type {
   FontClassGroup,
+  LayoutMode,
   FontClassOverrides,
   FontClassTokenKey,
   FontSizeStep,
@@ -172,13 +173,42 @@ const DEFAULTS: Record<
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
-/** The scale factor's steps, rounded the way --lk-wholestep, -halfstep, -quarterstep and -eighthstep are in the CSS. */
-export function scaleSteps(scaleFactor: number): {
+/** The steps the Standard layout mode writes (STANDARD_LAYOUT_TOKENS in theme-css.ts), which don't depend on the scale factor. */
+const STANDARD_STEPS = { whole: 1.5, half: 1.25, quarter: 1.125, eighth: 1.0625 };
+
+/**
+ * Each class's font size in the Standard layout mode (STANDARD_LAYOUT_TOKENS in theme-css.ts): a number and its unit.
+ * Most are rem; body and callout follow the surrounding text, so they are em. Callout is 1em / eighthstep.
+ */
+export const STANDARD_FONT_SIZES: Record<FontClassGroup, { value: number; unit: "rem" | "em" }> = {
+  display1: { value: 3, unit: "rem" },
+  display2: { value: 2.25, unit: "rem" },
+  title1: { value: 1.875, unit: "rem" },
+  title2: { value: 1.5, unit: "rem" },
+  title3: { value: 1.25, unit: "rem" },
+  heading: { value: 1.125, unit: "rem" },
+  body: { value: 1, unit: "em" },
+  callout: { value: round3(1 / 1.0625), unit: "em" },
+  subheading: { value: 0.875, unit: "rem" },
+  label: { value: 0.75, unit: "rem" },
+  caption: { value: 0.6875, unit: "rem" },
+  capline: { value: 0.6875, unit: "rem" },
+};
+
+/**
+ * The scale factor's steps, rounded the way --lk-wholestep, -halfstep, -quarterstep and -eighthstep are in the CSS. In
+ * the Standard layout mode they're fixed instead.
+ */
+export function scaleSteps(
+  scaleFactor: number,
+  layoutMode: LayoutMode = "dynamic",
+): {
   whole: number;
   half: number;
   quarter: number;
   eighth: number;
 } {
+  if (layoutMode === "standard") return STANDARD_STEPS;
   return {
     whole: scaleFactor,
     half: round3(scaleFactor ** 0.5),
@@ -271,7 +301,10 @@ function isDefaultSize(group: FontClassGroup, steps: FontSizeStep[]): boolean {
 export function buildFontSizeRules(
   fontSizeSteps: FontSizeSteps,
   indent: string,
+  layoutMode: LayoutMode = "dynamic",
 ): string[] {
+  // The steps are multiples of the scale factor's steps; Standard sets font sizes as plain numbers instead
+  if (layoutMode === "standard") return [];
   return Object.entries(fontSizeSteps).flatMap(([group, steps]) =>
     steps && steps.length > 0 && !isDefaultSize(group as FontClassGroup, steps)
       ? [
@@ -308,31 +341,39 @@ export function defaultFontClassToken(
   group: FontClassGroup,
   token: FontClassTokenKey,
   scaleFactor: number,
+  layoutMode: LayoutMode = "dynamic",
 ): number {
   const d = DEFAULTS[group];
+  if (token === "fontSize" && layoutMode === "standard") return STANDARD_FONT_SIZES[group].value;
   if (token === "fontWeight" || token === "monoFontWeight") return d.fontWeight;
   if (token === "boldFontWeight") return d.boldFontWeight;
   if (token === "letterSpacing") return d.letterSpacing;
   // Mirrors --lk-wholestep / --lk-halfstep / --lk-quarterstep in liftkit-core.css
-  if (d.lineHeight === "whole") return scaleFactor;
-  return round3(scaleFactor ** (d.lineHeight === "half" ? 0.5 : 0.25));
+  return scaleSteps(scaleFactor, layoutMode)[d.lineHeight];
 }
 
 /** The CSS rules for the tokens the visitor changed, one per line. */
 export function buildFontClassOverrideRules(
   overrides: FontClassOverrides,
   indent: string,
+  layoutMode: LayoutMode = "dynamic",
 ): string[] {
   const rules: string[] = [];
   for (const [group, tokens] of Object.entries(overrides)) {
     for (const def of FONT_CLASS_TOKENS) {
-      // Font size is edited as steps (buildFontSizeRules), not as a number
-      if (def.key === "fontSize") continue;
       const value = tokens?.[def.key];
-      if (typeof value === "number")
-        rules.push(
-          `${indent}--lk-${group}-${def.cssSuffix}: ${value}${def.unit};`,
-        );
+      if (typeof value !== "number") continue;
+      if (def.key === "fontSize") {
+        // Dynamic edits the font size as steps (buildFontSizeRules); only Standard types it in, in its class's unit
+        if (layoutMode === "standard")
+          rules.push(
+            `${indent}--lk-${group}-font-size: ${value}${STANDARD_FONT_SIZES[group as FontClassGroup].unit};`,
+          );
+        continue;
+      }
+      rules.push(
+        `${indent}--lk-${group}-${def.cssSuffix}: ${value}${def.unit};`,
+      );
     }
   }
   return rules;
@@ -346,7 +387,6 @@ export function sanitizeFontClassOverrides(saved: unknown): FontClassOverrides {
     const record = (saved as Record<string, unknown>)[group];
     if (!record || typeof record !== "object") continue;
     for (const def of FONT_CLASS_TOKENS) {
-      if (def.key === "fontSize") continue;
       const value = (record as Record<string, unknown>)[def.key];
       if (
         typeof value === "number" &&
