@@ -172,7 +172,7 @@ export function exportThemeCSS(state: ThemeState): string {
   const lockedDark = locked ? `\n${buildLockedSchemeRules(locked, "    ")}` : "";
   css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}${lockedLight}\n${fontRules}\n}\n\n`;
   css += `@media (prefers-color-scheme: dark) {\n  :root {\n${buildCssBlock(resolved.dark, "    ")}${lockedDark}\n  }\n}\n\n`;
-  // Tailwind: the semantic colors as theme variables, and the font classes as utilities, so Tailwind's classes can use them
+  // Tailwind: the semantic colors and spacing sizes as theme variables, and the font classes as utilities, so Tailwind's classes can use them
   if (state.cssFramework === "tailwind")
     css += `${buildTailwindThemeBlock()}\n\n${buildTailwindFontClassUtilities()}\n\n`;
   css += buildInputsComment(state);
