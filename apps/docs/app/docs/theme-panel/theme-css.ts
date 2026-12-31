@@ -1,6 +1,7 @@
 import { getCategoryFor, googleFamilyParam } from "./font-catalog";
 import { FAMILY_2_FALLBACK, MONOSPACE_FALLBACK } from "./defaults";
 import {
+  STANDARD_FONT_SIZES,
   buildFontClassOverrideRules,
   buildFontSizeRules,
 } from "./font-class-tokens";
@@ -10,6 +11,7 @@ import type {
   CssFramework,
   ColorScheme,
   FontAssignments,
+  FontClassGroup,
   FontClassOverrides,
   FontFamilies,
   FontSizeSteps,
@@ -144,6 +146,32 @@ const TAILWIND_COLOR_TOKENS = [
 export function buildTailwindThemeBlock(): string {
   const colors = TAILWIND_COLOR_TOKENS.map((name) => `  --color-${name}: var(--lk-${name});`).join("\n");
   return `@theme inline {\n${colors}\n}`;
+}
+
+/**
+ * The Tailwind output's font classes: an `@utility` block for each of the 36 LiftKit classes (display1 through capline,
+ * each as regular, -bold and -mono), so they work as Tailwind classes with variants (`md:title1`) and sit in Tailwind's
+ * utilities layer. Each sets what typography.css sets (size, line height, letter spacing, weight, family) from the same
+ * `--lk-{class}-*` tokens, so the panel's changes follow. Unlike typography.css it does not rebase the `--lk-base-*`
+ * spacing sizes on the class's line height; that isn't supported in Tailwind mode yet.
+ */
+export function buildTailwindFontClassUtilities(): string {
+  const groups = Object.keys(STANDARD_FONT_SIZES) as FontClassGroup[];
+  const block = (name: string, group: string, weight: string, family: string) =>
+    `@utility ${name} {\n` +
+    `  font-family: ${family};\n` +
+    `  font-size: var(--lk-${group}-font-size);\n` +
+    `  font-weight: var(--lk-${group}-${weight}font-weight);\n` +
+    `  line-height: var(--lk-${group}-line-height);\n` +
+    `  letter-spacing: var(--lk-${group}-letter-spacing);\n` +
+    `}`;
+  return groups
+    .flatMap((group) => [
+      block(group, group, "", `var(--lk-${group}-font-family)`),
+      block(`${group}-bold`, group, "bold-", `var(--lk-${group}-font-family)`),
+      block(`${group}-mono`, group, "mono-", "var(--lk-font-family-3, monospace)"),
+    ])
+    .join("\n\n");
 }
 
 /**
