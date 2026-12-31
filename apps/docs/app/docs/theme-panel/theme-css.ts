@@ -114,6 +114,39 @@ export function buildScaleRules(scale: ScaleSettings, indent: string = "  "): st
 }
 
 /**
+ * Every semantic color token (the LkColor type, less `transparent`, which Tailwind already has), in the order the type
+ * lists them. Each one is defined as `--lk-{name}` in liftkit-core.css.
+ */
+const TAILWIND_COLOR_TOKENS = [
+  "primary", "onprimary", "primarycontainer", "onprimarycontainer",
+  "secondary", "onsecondary", "secondarycontainer", "onsecondarycontainer",
+  "tertiary", "ontertiary", "tertiarycontainer", "ontertiarycontainer",
+  "error", "onerror", "errorcontainer", "onerrorcontainer",
+  "surface", "onsurface", "onsurfacelow", "onsurfacelowest", "surfacevariant", "onsurfacevariant",
+  "shadow", "inversesurface", "scrim", "inverseonsurface", "inverseprimary",
+  "success", "onsuccess", "successcontainer", "onsuccesscontainer",
+  "warning", "onwarning", "warningcontainer", "onwarningcontainer",
+  "info", "oninfo", "infocontainer", "oninfocontainer",
+  "primaryfixed", "onprimaryfixed", "primaryfixeddim", "onprimaryfixedvariant",
+  "secondaryfixed", "onsecondaryfixed", "secondaryfixeddim", "onsecondaryfixedvariant",
+  "tertiaryfixed", "ontertiaryfixed", "tertiaryfixeddim", "ontertiaryfixedvariant",
+  "surfacedim", "surfacebright",
+  "surfacecontainerlowest", "surfacecontainerlow", "surfacecontainer", "surfacecontainerhigh", "surfacecontainerhighest",
+  "outline", "outlinevariant",
+] as const satisfies readonly LkColor[];
+
+/**
+ * The Tailwind output: an `@theme inline` block that adds every semantic color to Tailwind's color namespace, so
+ * `bg-surface`, `text-onsurface`, `border-outlinevariant` and so on work. `inline` makes each utility use
+ * `var(--lk-{name})` directly, so the colors still follow the light and dark schemes. Tailwind v4 only: the block is
+ * for the exported file (Tailwind reads it), not for the stylesheet the docs inject.
+ */
+export function buildTailwindThemeBlock(): string {
+  const colors = TAILWIND_COLOR_TOKENS.map((name) => `  --color-${name}: var(--lk-${name});`).join("\n");
+  return `@theme inline {\n${colors}\n}`;
+}
+
+/**
  * The tokens liftkit-core.css sets differently per color scheme besides the palette: shadow strength and the
  * scheme-dependent component tokens (popup outline and shadow, dialog scrim, switch inset shadow, glass blend...).
  * A forced mode writes one set of these so the OS preference can't bring back the other. Keep in sync with the
