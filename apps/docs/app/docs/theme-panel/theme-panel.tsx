@@ -476,11 +476,11 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                         goldenBoxProps={{
                           className: "border-b border-color-outlinevariant",
                         }}
-                        title="Master color"
+                        title="Seed color"
                         description="Used to generate key colors"
                         titleMeta={
                           <ResetFieldButton
-                            label="master color"
+                            label="seed color"
                             disabled={state.masterSeed.toLowerCase() === DEFAULT_THEME_STATE.masterSeed.toLowerCase()}
                             onReset={() =>
                               dispatch({
@@ -496,7 +496,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                               className="theme-panel-color-input label"
                               value={state.masterSeed}
                               onValueChange={(hex) => dispatch({ type: "SET_MASTER_SEED", hex })}
-                              aria-label="Master color"
+                              aria-label="Seed color"
                             />
                           </div>
                         }
@@ -506,7 +506,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                           className: "border-b border-color-outlinevariant",
                         }}
                         title="Scheme variant"
-                        description="How the key colors are derived from the master color."
+                        description="How the key colors are derived from the seed color."
                         titleMeta={
                           <ResetFieldButton
                             label="scheme variant"
