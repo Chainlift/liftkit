@@ -117,7 +117,8 @@ export function parsePersistedTheme(parsed: PersistedTheme): Partial<ThemeState>
     schemeVariant: parsed.schemeVariant ?? "tonalSpot",
     scaleFactor: parsed.scaleFactor ?? DEFAULT_THEME_STATE.scaleFactor,
     layoutMode: parsed.layoutMode === "standard" ? "standard" : "dynamic",
-    cssFramework: parsed.cssFramework === "tailwind" ? "tailwind" : "vanilla",
+    cssFramework:
+      parsed.cssFramework === "tailwind" || parsed.cssFramework === "shadcn" ? parsed.cssFramework : "vanilla",
     baseFontSize: parsed.baseFontSize === "1vw" ? "1vw" : "1rem",
     minFontSizePx: parsed.minFontSizePx ?? DEFAULT_THEME_STATE.minFontSizePx,
     maxFontSizePx: parsed.maxFontSizePx ?? DEFAULT_THEME_STATE.maxFontSizePx,

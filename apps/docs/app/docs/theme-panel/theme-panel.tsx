@@ -93,6 +93,7 @@ type Screen = (typeof SCREENS)[number];
 const CSS_FRAMEWORKS = [
   { value: "vanilla", label: "None (Vanilla CSS)" },
   { value: "tailwind", label: "Tailwind" },
+  { value: "shadcn", label: "shadcn" },
 ];
 
 /** The Layout mode choices, in display order. */
@@ -181,12 +182,13 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
   useLayoutEffect(() => {
     viewportRef.current?.scrollTo({ top: 0 });
   }, [screen?.id, seedRole?.key, fontClass?.key]);
-  // The CSS framework is saved with the theme: Tailwind changes the output (see buildScaleRules) and forces Standard.
+  // The CSS framework is saved with the theme: Tailwind and shadcn change the output (see buildScaleRules, exportThemeCSS) and force Standard.
   const cssFramework = state.cssFramework;
   const setCssFramework = (value: CssFramework) => dispatch({ type: "SET_CSS_FRAMEWORK", value });
-  // Tailwind only works with the Standard layout mode, so Dynamic is unavailable and Standard is forced. This is an effect,
-  // not a check on the framework's own change, so a reset or a loaded theme that sets Dynamic is corrected too.
-  const tailwind = cssFramework === "tailwind";
+  // Tailwind (and shadcn, which is built on it) only works with the Standard layout mode, so Dynamic is unavailable and
+  // Standard is forced. This is an effect, not a check on the framework's own change, so a reset or a loaded theme that
+  // sets Dynamic is corrected too.
+  const tailwind = cssFramework !== "vanilla";
   useEffect(() => {
     if (tailwind && state.layoutMode !== "standard") dispatch({ type: "SET_LAYOUT_MODE", value: "standard" });
   }, [tailwind, state.layoutMode, dispatch]);
@@ -713,7 +715,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                           }
                         >
                           {LAYOUT_MODES.map((mode) => {
-                            // Tailwind only works with Standard
+                            // Tailwind and shadcn only work with Standard
                             const unavailable = tailwind && mode.value === "dynamic";
                             return (
                               <label
@@ -736,7 +738,9 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                                 <div>
                                   <div className="subheading-bold mb-xs">{mode.label}</div>
                                   <p className="caption color-onsurfacelow">
-                                    {unavailable ? "Not available with Tailwind." : mode.description}
+                                    {unavailable
+                                      ? `Not available with ${CSS_FRAMEWORKS.find((f) => f.value === cssFramework)?.label}.`
+                                      : mode.description}
                                   </p>
                                 </div>
                               </label>

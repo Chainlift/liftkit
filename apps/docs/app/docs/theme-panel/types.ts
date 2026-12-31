@@ -96,8 +96,8 @@ export type BaseFontSize = "1rem" | "1vw";
  */
 export type LayoutMode = "standard" | "dynamic";
 
-/** The CSS framework the theme is for. "tailwind" only works with the Standard layout mode. */
-export type CssFramework = "vanilla" | "tailwind";
+/** The CSS framework the theme is for. "tailwind" and "shadcn" (which is built on Tailwind) only work with the Standard layout mode. */
+export type CssFramework = "vanilla" | "tailwind" | "shadcn";
 
 export interface ThemeState {
   masterSeed: string;

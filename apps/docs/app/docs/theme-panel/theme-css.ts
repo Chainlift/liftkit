@@ -105,8 +105,8 @@ export function buildScaleRules(scale: ScaleSettings, indent: string = "  "): st
     scale.layoutMode === "standard"
       ? [buildCssBlock(STANDARD_LAYOUT_TOKENS, indent)]
       : [`${indent}--lk-scalefactor: ${scale.scaleFactor};`];
-  // Tailwind's controls are a fixed half step down in vertical padding: the base-xs size (0.5rem in Standard)
-  if (scale.cssFramework === "tailwind") rules.push(`${indent}--lk-control-pad-y: var(--lk-base-xs);`);
+  // Tailwind's (and shadcn's) controls are a fixed half step down in vertical padding: the base-xs size (0.5rem in Standard)
+  if (scale.cssFramework !== "vanilla") rules.push(`${indent}--lk-control-pad-y: var(--lk-base-xs);`);
   if (scale.baseFontSize === "1vw") {
     rules.push(`${indent}--lk-font-size-min: ${scale.minFontSizePx}px;`);
     rules.push(`${indent}--lk-font-size-max: ${scale.maxFontSizePx}px;`);

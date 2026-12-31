@@ -13,6 +13,13 @@ import type {
 } from "./types";
 import { resolveTheme } from "./theme-engine";
 import { getCategoryFor, googleFamilyParam } from "./font-catalog";
+import {
+  SHADCN_DARK_VARIANT,
+  SHADCN_IMPORTS,
+  SHADCN_TOKENS_COMMENT,
+  buildShadcnSemanticSection,
+  buildShadcnThemeBridge,
+} from "./theme-shadcn";
 import { buildLockedSchemeRules, buildScaleRules, buildTailwindFontClassUtilities, buildTailwindThemeBlock } from "./theme-css";
 import { FAMILY_2_FALLBACK, MONOSPACE_FALLBACK } from "./defaults";
 import {
@@ -148,6 +155,7 @@ function buildInputsComment(state: ThemeState): string {
  * can be loaded back into Customize. No timestamp, so exporting the same theme twice gives the same file.
  */
 export function exportThemeCSS(state: ThemeState): string {
+  if (state.cssFramework === "shadcn") return exportShadcnCSS(state);
   const resolved = resolveTheme(state);
 
   let css = `/* LiftKit custom theme, made with LiftKit Customize.\n`;
@@ -187,6 +195,41 @@ export function exportThemeCSS(state: ThemeState): string {
     css += `${buildTailwindThemeBlock()}\n\n${buildTailwindFontClassUtilities()}\n\n`;
   css += buildInputsComment(state);
 
+  return css;
+}
+
+/**
+ * The shadcn version of the theme file. It doesn't import `liftkit/styles.css`: it opens with Tailwind and shadcn's
+ * stylesheet, writes the LiftKit tokens (light on :root, dark on .dark, since shadcn switches on the class, not the OS
+ * preference), points shadcn's semantic tokens at them, and bridges those into Tailwind's theme.
+ */
+function exportShadcnCSS(state: ThemeState): string {
+  const resolved = resolveTheme(state);
+  const fontRules = buildFontRules(
+    state.fontFamilies,
+    state.fontAssignments,
+    state.fontClassOverrides,
+    state.fontSizeSteps,
+    state.layoutMode,
+    "  ",
+  );
+  // A locked Color scheme adds that scheme's shadow and component tokens to both blocks, as in the other output
+  const locked = state.colorScheme === "system" ? null : state.colorScheme;
+  const lockedRules = locked ? `\n${buildLockedSchemeRules(locked, "  ")}` : "";
+
+  let css = `/* LiftKit custom theme for shadcn, made with LiftKit Customize.\n`;
+  css += `   Import this file once, in your app's root CSS file, in place of the theme variables shadcn generated.\n`;
+  css += `   To edit it later, open Customize and use Load theme CSS. */\n`;
+  css += SHADCN_IMPORTS;
+  // A Google Fonts @import has to come with the other @imports, before any rule
+  css += buildFontsImport(state.fontFamilies) || "\n";
+  css += `${SHADCN_DARK_VARIANT}\n\n`;
+  css += `${SHADCN_TOKENS_COMMENT}\n\n`;
+  css += `:root {\n${buildScaleRules(state)}\n${buildCssBlock(resolved.light, "  ")}${lockedRules}\n${fontRules}\n}\n\n`;
+  css += `.dark {\n${buildCssBlock(resolved.dark, "  ")}${lockedRules}\n}\n\n`;
+  css += `${buildShadcnSemanticSection()}\n\n`;
+  css += `${buildShadcnThemeBridge()}\n\n`;
+  css += buildInputsComment(state);
   return css;
 }
 
