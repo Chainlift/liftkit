@@ -37,7 +37,7 @@ const meta: ComponentDocMeta = {
     color: {
       kind: "select",
       label: "Color",
-      default: "surfacecontainerlowest",
+      default: "surfacecontainer",
       options: [
         { label: "Surface Container Lowest", value: "surfacecontainerlowest" },
         { label: "Surface Container Low", value: "surfacecontainerlow" },
