@@ -176,6 +176,8 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
   const [seedRole, setSeedRole] = useState<SeedRole | null>(null);
   // The font class open inside the Typography subscreen, or null for the Typography subscreen itself
   const [fontClass, setFontClass] = useState<FontGroup | null>(null);
+  // The font class the visitor left to open Scaling from its Font Size note, so a link there can take them back
+  const [returnTo, setReturnTo] = useState<FontGroup | null>(null);
   // The scrolling viewport, sent back to the top whenever a different subscreen opens
   const viewportRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -276,6 +278,25 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
     >
       <PanelHeader
         title={fontClass ? fontClass.label : seedRole ? seedRole.label : screen ? screen.title : "Customize"}
+        subtitleClass="caption"
+        subtitle={
+          screen?.id === "scaling" &&
+          returnTo && (
+            <button
+              type="button"
+              className="theme-panel-text-link"
+              onClick={() =>
+                navigatePanel(() => {
+                  setScreen(SCREENS.find((item) => item.id === "typography") ?? null);
+                  setFontClass(returnTo);
+                  setReturnTo(null);
+                }, "back")
+              }
+            >
+              Back to {returnTo.label}
+            </button>
+          )
+        }
         leading={
           screen && (
             <IconButton
@@ -288,7 +309,10 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                 navigatePanel(() => {
                   if (fontClass) setFontClass(null);
                   else if (seedRole) setSeedRole(null);
-                  else setScreen(null);
+                  else {
+                    setScreen(null);
+                    setReturnTo(null);
+                  }
                 }, "back");
               }}
             />
@@ -337,6 +361,7 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
             setScreen(null);
             setSeedRole(null);
             setFontClass(null);
+            setReturnTo(null);
           }}
         />
         <Menu>
@@ -448,7 +473,12 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                     >
                       <ControlListItem
                         isLink
-                        onSelect={() => navigatePanel(() => setScreen(item), "forward")}
+                        onSelect={() =>
+                          navigatePanel(() => {
+                            setScreen(item);
+                            setReturnTo(null);
+                          }, "forward")
+                        }
                         title={item.title}
                         description={item.description}
                         trailingMeta={<Icon name="chevron-right" />}
@@ -679,7 +709,17 @@ export function ThemePanel({ fullWidth = false }: { fullWidth?: boolean }) {
                       Each font class has a line height, weight and letter spacing. Override any of them for this class.
                     </p>
                   </div>
-                  <FontClassTokenList group={fontClass.key} />
+                  <FontClassTokenList
+                    group={fontClass.key}
+                    onGoToLayoutMode={() =>
+                      navigatePanel(() => {
+                        setReturnTo(fontClass);
+                        setFontClass(null);
+                        setSeedRole(null);
+                        setScreen(SCREENS.find((item) => item.id === "scaling") ?? null);
+                      }, "forward")
+                    }
+                  />
                 </div>
               )}
               {screen?.id === "scaling" && (

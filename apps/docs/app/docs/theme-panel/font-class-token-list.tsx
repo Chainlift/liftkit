@@ -261,7 +261,14 @@ function FontSizeStepper({ group }: { group: FontClassGroup }) {
 }
 
 /** One item per editable property of a font class, in a Card: which font family it uses, then its tokens. Letter spacing is a RangeField (number and slider). */
-export function FontClassTokenList({ group }: { group: FontClassGroup }) {
+export function FontClassTokenList({
+  group,
+  onGoToLayoutMode,
+}: {
+  group: FontClassGroup;
+  /** Opens the Scaling screen, where the Layout mode is set. Adds the link to the Font Size description. */
+  onGoToLayoutMode?: () => void;
+}) {
   const { state, dispatch } = useTheme();
   return (
     <Card
@@ -343,7 +350,20 @@ export function FontClassTokenList({ group }: { group: FontClassGroup }) {
               key={def.key}
               goldenBoxProps={goldenBoxProps}
               title={def.label}
-              description={def.description}
+              description={
+                <>
+                  {def.description} To set font size in rem, set Layout Mode to Standard.{" "}
+                  {onGoToLayoutMode && (
+                    <button
+                      type="button"
+                      className="theme-panel-text-link"
+                      onClick={onGoToLayoutMode}
+                    >
+                      Go to Layout Mode
+                    </button>
+                  )}
+                </>
+              }
               titleMeta={
                 <ResetFieldButton
                   label={`${group} ${def.label}`}
