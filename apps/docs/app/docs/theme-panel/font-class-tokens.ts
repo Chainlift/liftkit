@@ -133,7 +133,7 @@ const DEFAULTS: Record<
     letterSpacing: -0.014,
   },
   body: {
-    lineHeight: "whole",
+    lineHeight: "half",
     fontWeight: 400,
     boldFontWeight: 600,
     letterSpacing: -0.011,
