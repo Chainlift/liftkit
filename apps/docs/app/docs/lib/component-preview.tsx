@@ -259,7 +259,7 @@ export function ComponentPreview({
         <h2 className="capline color-onsurface">Demo</h2>
       </GoldenBox>
       <div
-        className="flex flex-grow p-xl items-center justify-center border-b border-color-outlinevariant bg-surfacecontainerlowest"
+        className="flex flex-grow p-md items-center justify-center border-b border-color-outlinevariant bg-surfacecontainerlowest"
         style={{ height: "400px" }}
       >
         {demo}
@@ -269,7 +269,8 @@ export function ComponentPreview({
       <div className="flex bg-surfacecontainerlowest">
         <ScrollArea style={{ width: "27.2%", height: "533px" }} className="border-r border-color-outlinevariant">
           <ScrollAreaViewport>
-            <ScrollAreaContent className="p-0">
+            {/* minWidth: 0 overrides Base UI's fit-content, which would widen the column to fit a long select value. */}
+            <ScrollAreaContent className="p-0" style={{ minWidth: 0 }}>
               <div>
                 <GoldenBox
                   opticalCorrection="y"
@@ -307,8 +308,8 @@ export function ComponentPreview({
                 {knobs && (
                   <div className="flex flex-col">
                     {Object.entries(knobs).map(([key, control]) => (
-                      <div key={key} className="">
-                        <div className="flex justify-start">{renderControl(key, control, knobValues[key])}</div>
+                      <div key={key} >
+                        <div className="flex justify-start w-full">{renderControl(key, control, knobValues[key])}</div>
                       </div>
                     ))}
                   </div>
