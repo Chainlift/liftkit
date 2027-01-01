@@ -71,3 +71,15 @@ html[data-panel-nav="back"]::view-transition-new(lk-panel-screen) {
     opacity: 0;
   }
 }
+
+/* A button that reads as an inline text link (the Font Size note's "Go to Layout Mode", the header's "Back to ...") */
+.theme-panel-text-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--lk-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}

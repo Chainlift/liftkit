@@ -5,11 +5,14 @@ import { GoldenBox } from "liftkit";
 export function PanelHeader({
   title,
   subtitle,
+  subtitleClass = "subheading",
   leading,
   children,
 }: {
   title: ReactNode;
   subtitle?: ReactNode;
+  /** The font class of the subtitle. Default subheading. */
+  subtitleClass?: string;
   /** Rendered at the start of the header, e.g. a back button. */
   leading?: ReactNode;
   /** Rendered in a row at the end of the header. */
@@ -25,7 +28,7 @@ export function PanelHeader({
         {leading}
         <div className="flex-grow">
           <h2 className={subtitle ? "heading-bold mb-xs" : "heading-bold"}>{title}</h2>
-          {subtitle && <p className="subheading">{subtitle}</p>}
+          {subtitle && <p className={subtitleClass}>{subtitle}</p>}
         </div>
         {children && (
           <div className="flex-h items-center gap-xs">{children}</div>
