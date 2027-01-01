@@ -6,6 +6,10 @@
   height: 100%;
 }
 
+.h-5xs {
+  height: var(--lk-base-5xs);
+}
+
 .h-4xs {
   height: var(--lk-base-4xs);
 }
@@ -50,10 +54,30 @@
   height: var(--lk-base-4xl);
 }
 
+.h-5xl {
+  height: var(--lk-base-5xl);
+}
+
+.max-h-5xs {
+  max-height: var(--lk-base-5xs);
+}
+
 .max-h-4xl {
   max-height: var(--lk-base-4xl);
 }
 
+.max-h-5xl {
+  max-height: var(--lk-base-5xl);
+}
+
+.min-h-5xs {
+  min-height: var(--lk-base-5xs);
+}
+
 .min-h-4xl {
   min-height: var(--lk-base-4xl);
+}
+
+.min-h-5xl {
+  min-height: var(--lk-base-5xl);
 }
