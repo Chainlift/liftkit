@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import { useTheme } from "./theme-context";
 import { resolveTheme } from "./theme-engine";
 import {
   FONT_LINK_ID,
   FONT_STYLE_ID,
   STYLE_ID,
+  isThemeExempt,
   THEME_CACHE_KEY,
   type ThemeCssCache,
 } from "./theme-boot";
@@ -25,6 +27,9 @@ function upsertStyle(id: string, css: string) {
 
 export function ThemeCSSInjector() {
   const { state, loaded, pristine } = useTheme();
+  // The /docs pages always use the default theme: while on one, the theme's style and font tags are taken off the page
+  // (and put back on leaving), though the saved theme itself is left alone.
+  const exempt = isThemeExempt(usePathname() ?? "");
 
   const resolved = useMemo(
     () => resolveTheme(state),
@@ -77,13 +82,17 @@ export function ThemeCSSInjector() {
   // Nothing is written until the saved theme has loaded: until then `state` is the defaults, and applying them
   // would replace the saved theme the boot script already put on screen (see theme-boot.ts).
   useEffect(() => {
-    if (loaded) upsertStyle(STYLE_ID, themeCss);
-  }, [loaded, themeCss]);
+    if (!loaded) return;
+    if (exempt) document.getElementById(STYLE_ID)?.remove();
+    else upsertStyle(STYLE_ID, themeCss);
+  }, [loaded, exempt, themeCss]);
 
   // Font slot overrides and assignment overrides: one style tag of CSS vars.
   useEffect(() => {
-    if (loaded) upsertStyle(FONT_STYLE_ID, fontCss);
-  }, [loaded, fontCss]);
+    if (!loaded) return;
+    if (exempt) document.getElementById(FONT_STYLE_ID)?.remove();
+    else upsertStyle(FONT_STYLE_ID, fontCss);
+  }, [loaded, exempt, fontCss]);
 
   // A single <link> that pulls every chosen family from Google Fonts in one request.
   useEffect(() => {
@@ -91,7 +100,7 @@ export function ThemeCSSInjector() {
     let linkEl = document.getElementById(
       FONT_LINK_ID,
     ) as HTMLLinkElement | null;
-    if (!fontsHref) {
+    if (!fontsHref || exempt) {
       linkEl?.remove();
       return;
     }
@@ -102,7 +111,7 @@ export function ThemeCSSInjector() {
       document.head.appendChild(linkEl);
     }
     if (linkEl.href !== fontsHref) linkEl.href = fontsHref;
-  }, [loaded, fontsHref]);
+  }, [loaded, exempt, fontsHref]);
 
   // Keep the boot script's copy in step with what's on screen, except while it is only a random pick the visitor
   // hasn't touched: caching that would make the next visit replay it instead of rolling again.
