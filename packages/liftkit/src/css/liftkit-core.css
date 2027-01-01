@@ -389,7 +389,7 @@
   --lk-heading-offset: calc(
     var(--lk-heading-font-size) * calc(var(--lk-heading-line-height) / var(--lk-wholestep))
   );
-  --lk-body-offset: calc(var(--lk-body-font-size) / var(--lk-wholestep));
+  --lk-body-offset: calc(var(--lk-body-font-size) * calc(var(--lk-body-line-height) / var(--lk-wholestep)));
   --lk-callout-offset: calc(
     var(--lk-callout-font-size) * calc(var(--lk-callout-line-height) / var(--lk-wholestep))
   );
