@@ -255,7 +255,8 @@ export function ComponentPreview({
         className="flex flex-grow p-xl items-center justify-center border-b border-color-outlinevariant bg-surfacecontainerlow"
         style={{ height: "400px" }}
       >
-        <div>{demo}</div>
+        {/* Fill the stage's content width so a demo root with `w-full` can stretch; justify-center keeps narrower demos centered. */}
+        <div className="flex w-full justify-center">{demo}</div>
       </div>
 
       {/* Controls Panel */}
