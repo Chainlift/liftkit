@@ -1,5 +1,5 @@
 import { DEFAULT_FONT_ASSIGNMENTS } from "./defaults";
-import type { ColorScheme, FontAssignments, FontFamilies, SchemeVariant, ThemeSeedColors, ThemeState, ToneOverrides } from "./types";
+import type { ColorScheme, CssFramework, FontAssignments, LayoutMode, FontFamilies, SchemeVariant, ThemeSeedColors, ThemeState, ToneOverrides } from "./types";
 
 /**
  * A preset is a fixed set of inputs the Theme panel would otherwise collect
@@ -12,6 +12,10 @@ import type { ColorScheme, FontAssignments, FontFamilies, SchemeVariant, ThemeSe
 export interface ThemePreset {
   id: string;
   name: string;
+  /** The CSS framework the preset is for. "tailwind" only works with the "standard" layout mode. */
+  cssFramework: CssFramework;
+  /** How sizes are worked out: "dynamic" (computed from the scale factor) or "standard" (fixed rem values; `scaleFactor` is then ignored). */
+  layoutMode: LayoutMode;
   masterSeed: string;
   seedColors: ThemeSeedColors;
   schemeVariant?: SchemeVariant;
@@ -37,6 +41,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "cerulean-grove",
     name: "Lazy River",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#1e6fb5",
     seedColors: {
       primary: "#1e6fb5",
@@ -57,6 +63,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "ember-plum",
     name: "Haunted Mansion",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#8b3a62",
     seedColors: {
       primary: "#8b3a62",
@@ -77,6 +85,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "harbor-mint",
     name: "Log Flume",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#2a8f6e",
     seedColors: {
       primary: "#2a8f6e",
@@ -97,6 +107,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "floptropica",
     name: "Floptropica",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#ff00c8",
     seedColors: {
       primary: "#99fffd",
@@ -164,6 +176,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "lime-time",
     name: "Ferris Wheel Lime",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#2a8f6e",
     seedColors: {
       primary: "#006c50",
@@ -204,6 +218,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "jelly",
     name: "Bumper Cars",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#8152a7",
     seedColors: {
       primary: "#78499e",
@@ -268,6 +284,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "powderpuff",
     name: "Cotton Candy Cart",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#5261a7",
     seedColors: {
       primary: "#006eff",
@@ -348,6 +366,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "grayscale",
     name: "Concrete Queue",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#000000",
     seedColors: {
       primary: "#5e5e5e",
@@ -384,6 +404,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "terminal-green",
     name: "Control Tower",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#00ff66",
     seedColors: {
       primary: "#00c853",
@@ -418,6 +440,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "old-press",
     name: "Carousel Gold",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#8a5a2b",
     seedColors: {
       primary: "#8a5a2b",
@@ -449,6 +473,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "miami-vice",
     name: "Night Parade",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#ff2d95",
     seedColors: {
       primary: "#ff2d95",
@@ -473,6 +499,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "deep-forest",
     name: "Safari Ride",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#2f5d3a",
     seedColors: {
       primary: "#2f5d3a",
@@ -501,6 +529,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "boardroom",
     name: "Ticket Office",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#12306b",
     seedColors: {
       primary: "#12306b",
@@ -526,6 +556,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "cotton-candy",
     name: "Funnel Cake",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#ff8fcf",
     seedColors: {
       primary: "#e0559f",
@@ -555,6 +587,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "desert-sunset",
     name: "Dust Devil",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#e8590c",
     seedColors: {
       primary: "#e8590c",
@@ -581,6 +615,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "arctic",
     name: "Ice Palace",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#5ec8e5",
     seedColors: {
       primary: "#2a8fb0",
@@ -601,6 +637,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "concrete-yellow",
     name: "Caution Tape",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#ffd500",
     seedColors: {
       primary: "#ffd500",
@@ -628,6 +666,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "royal-velvet",
     name: "Fireworks Finale",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#4b1d8f",
     seedColors: {
       primary: "#4b1d8f",
@@ -648,6 +688,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "blacklight-mini-golf",
     name: "Blacklight Mini Golf",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#4b3fe0",
     seedColors: {
       primary: "#c6ff3d",
@@ -699,6 +741,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "souvenir-shop",
     name: "Souvenir Shop",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#c9a36b",
     seedColors: {
       primary: "#2d5a3d",
@@ -757,6 +801,8 @@ export const PRESETS: ThemePreset[] = [
   {
     id: "tilt-a-whirl",
     name: "Tilt-a-Whirl",
+    cssFramework: "vanilla",
+    layoutMode: "dynamic",
     masterSeed: "#ff8a1f",
     seedColors: {
       primary: "#0b3d91",
@@ -825,7 +871,7 @@ export function findPreset(id: string | null): ThemePreset | undefined {
 }
 
 /**
- * True if any field the preset carries (colors, color scheme, scale, fonts, font mappings, tone overrides) differs from the
+ * True if any field the preset carries (colors, color scheme, scale, CSS framework, layout mode, fonts, font mappings, tone overrides) differs from the
  * current state. Used to decide whether to show a "(modified)" marker next to the preset's name.
  */
 export function isPresetModified(
@@ -836,6 +882,8 @@ export function isPresetModified(
     schemeVariant: SchemeVariant;
     colorScheme: ColorScheme;
     scaleFactor: number;
+    cssFramework: CssFramework;
+    layoutMode: LayoutMode;
     fontFamilies: FontFamilies;
     fontAssignments: FontAssignments;
     toneOverrides: Record<"light" | "dark", Record<string, number>>;
@@ -847,6 +895,8 @@ export function isPresetModified(
   }
   if (preset.schemeVariant && state.schemeVariant !== preset.schemeVariant) return true;
   if (state.colorScheme !== (preset.colorScheme ?? "system")) return true;
+  if (state.cssFramework !== preset.cssFramework) return true;
+  if (state.layoutMode !== preset.layoutMode) return true;
   if (preset.scaleFactor !== undefined && state.scaleFactor !== preset.scaleFactor) return true;
   if (preset.fontFamilies.some((family, i) => state.fontFamilies[i] !== family)) return true;
   for (const group of Object.keys(preset.fontAssignments) as (keyof FontAssignments)[]) {
@@ -871,6 +921,8 @@ export function applyPreset(state: ThemeState, preset: ThemePreset): ThemeState 
     // A preset without one means Match system, so a locked preset's scheme doesn't stick to the next one
     colorScheme: preset.colorScheme ?? "system",
     scaleFactor: preset.scaleFactor ?? state.scaleFactor,
+    cssFramework: preset.cssFramework,
+    layoutMode: preset.layoutMode,
     fontFamilies: preset.fontFamilies,
     fontAssignments: preset.fontAssignments,
     // The visitor's tone overrides do not survive a preset switch: they were tied to the previous palette.
