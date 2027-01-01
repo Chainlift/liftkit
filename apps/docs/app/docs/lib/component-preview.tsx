@@ -106,74 +106,73 @@ export function ComponentPreview({
     switch (control.kind) {
       case "select":
         return (
-          <GoldenBox opticalCorrection="y" scaleFactor="capline" className="w-full">
-            <Field>
-              <FieldLabel nativeLabel={false} render={<div className="label mb-2xs" />}>
-                {control.label}
-              </FieldLabel>
-              <Select items={control.options} onValueChange={(value) => updateKnob(key, value)} value={knobValues[key]}>
-                <SelectTrigger className="w-full">
-                  <SelectValue />
-                  <SelectIcon>
-                    <Icon name="chevron-down" />
-                  </SelectIcon>
-                </SelectTrigger>
-                <SelectPortal>
-                  <SelectPositioner sideOffset={8}>
-                    <SelectPopup>
-                      <SelectScrollUpArrow />
-                      <SelectList>
-                        {control.options.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>
-                            <SelectItemIndicator>
-                              <Icon name="check" />
-                            </SelectItemIndicator>
-                            <SelectItemText>{opt.label}</SelectItemText>
-                          </SelectItem>
-                        ))}
-                      </SelectList>
-                      <SelectScrollDownArrow />
-                    </SelectPopup>
-                  </SelectPositioner>
-                </SelectPortal>
-              </Select>
-            </Field>
-          </GoldenBox>
+          <Field>
+            <FieldLabel nativeLabel={false} render={<div className="label mb-sm" />}>
+              {control.label}
+            </FieldLabel>
+            <Select
+              fontClass="subheading"
+              items={control.options}
+              onValueChange={(value) => updateKnob(key, value)}
+              value={knobValues[key]}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue />
+                <SelectIcon>
+                  <Icon name="chevron-down" />
+                </SelectIcon>
+              </SelectTrigger>
+              <SelectPortal>
+                <SelectPositioner sideOffset={8}>
+                  <SelectPopup>
+                    <SelectScrollUpArrow />
+                    <SelectList>
+                      {control.options.map((opt) => (
+                        <SelectItem key={opt.value} value={opt.value}>
+                          <SelectItemIndicator>
+                            <Icon name="check" />
+                          </SelectItemIndicator>
+                          <SelectItemText>{opt.label}</SelectItemText>
+                        </SelectItem>
+                      ))}
+                    </SelectList>
+                    <SelectScrollDownArrow />
+                  </SelectPopup>
+                </SelectPositioner>
+              </SelectPortal>
+            </Select>
+          </Field>
         );
 
       case "boolean":
         return (
-          <GoldenBox opticalCorrection="y" scaleFactor="capline" className="w-full">
-            <div className="flex items-center justify-between w-full">
-              <div className="">
-                <label className="display-block subheading font-500">{control.label}</label>
-                {/* <p className="caption color-onsurfacelow">{control.description ?? "Description missing."}</p> */}
-              </div>
-
-              <div>
-                <Switch checked={currentValue} onCheckedChange={(checked) => updateKnob(key, checked)}>
-                  <SwitchThumb></SwitchThumb>
-                </Switch>
-              </div>
+          <div className="flex items-center justify-between w-full">
+            <div className="">
+              <label className="display-block subheading font-500">{control.label}</label>
+              {/* <p className="caption color-onsurfacelow">{control.description ?? "Description missing."}</p> */}
             </div>
-          </GoldenBox>
+
+            <div>
+              <Switch checked={currentValue} onCheckedChange={(checked) => updateKnob(key, checked)}>
+                <SwitchThumb></SwitchThumb>
+              </Switch>
+            </div>
+          </div>
         );
 
       case "text":
       case "slot":
         return (
-          <GoldenBox opticalCorrection="y" scaleFactor="capline" className="w-full">
-            <Field>
-              <FieldLabel className="label mb-2xs">{control.label}</FieldLabel>
-              <Input
-                type="text"
-                value={currentValue}
-                onChange={(e) => updateKnob(key, e.target.value)}
-                placeholder={control.kind === "text" ? control.placeholder : undefined}
-                className="border rounded px-2 py-1 w-full"
-              />
-            </Field>
-          </GoldenBox>
+          <Field>
+            <FieldLabel className="label mb-sm">{control.label}</FieldLabel>
+            <Input
+              type="text"
+              value={currentValue}
+              onChange={(e) => updateKnob(key, e.target.value)}
+              placeholder={control.kind === "text" ? control.placeholder : undefined}
+              className="border rounded px-2 py-1 w-full"
+            />
+          </Field>
         );
 
       case "number":
@@ -209,32 +208,26 @@ export function ComponentPreview({
 
       case "radio":
         return (
-          <GoldenBox opticalCorrection="top" scaleFactor="capline" className="w-full border-color-outlinevariant">
-            <Field>
-              {control.label && (
-                <div>
-                  <FieldLabel nativeLabel={false} render={<div className="callout font-500 mb-xs" />}>
-                    {control.label}
-                  </FieldLabel>
-                  <p className="label mb-md color-onsurfacelow">{control.description ?? "Description missing."}</p>
-                </div>
-              )}
-              <RadioGroup
-                value={currentValue}
-                onValueChange={(value) => updateKnob(key, value)}
-                className="flex gap-sm"
-              >
-                {control.options.map((opt) => (
-                  <label key={opt.value} className="flex items-center gap-2xs" style={{ cursor: "pointer" }}>
-                    <Radio value={opt.value}>
-                      <RadioIndicator />
-                    </Radio>
-                    <span className="subheading">{opt.label}</span>
-                  </label>
-                ))}
-              </RadioGroup>
-            </Field>
-          </GoldenBox>
+          <Field>
+            {control.label && (
+              <div>
+                <FieldLabel nativeLabel={false} render={<div className="callout font-500 mb-sm" />}>
+                  {control.label}
+                </FieldLabel>
+                <p className="label mb-md color-onsurfacelow">{control.description ?? "Description missing."}</p>
+              </div>
+            )}
+            <RadioGroup value={currentValue} onValueChange={(value) => updateKnob(key, value)} className="flex gap-sm">
+              {control.options.map((opt) => (
+                <label key={opt.value} className="flex items-center gap-2xs" style={{ cursor: "pointer" }}>
+                  <Radio value={opt.value}>
+                    <RadioIndicator />
+                  </Radio>
+                  <span className="subheading">{opt.label}</span>
+                </label>
+              ))}
+            </RadioGroup>
+          </Field>
         );
 
       default:
@@ -259,10 +252,10 @@ export function ComponentPreview({
         <h2 className="capline color-onsurface">Demo</h2>
       </GoldenBox>
       <div
-        className="flex flex-grow p-md items-center justify-center border-b border-color-outlinevariant bg-surfacecontainerlowest"
+        className="flex flex-grow p-xl items-center justify-center border-b border-color-outlinevariant bg-surfacecontainerlow"
         style={{ height: "400px" }}
       >
-        {demo}
+        <div>{demo}</div>
       </div>
 
       {/* Controls Panel */}
@@ -274,11 +267,11 @@ export function ComponentPreview({
               <div>
                 <GoldenBox
                   opticalCorrection="y"
-                  scaleFactor="caption"
+                  scaleFactor="subheading"
                   className="bg-surfacecontainerlowest border-b border-color-outlinevariant relative"
                 >
                   <div className="">
-                    <h2 className="capline color-onsurface">Demo Props</h2>
+                    <h2 className="subheading-bold color-onsurface">Demo Props</h2>
                     <Popover>
                       <PopoverTrigger className="absolute top-0 right-0 h-full border-none aspect-1x1 flex items-center justify-center bg-transparent">
                         <Icon aria-label="Notifications" fontClass="body" name="circle-question-mark" />
@@ -308,9 +301,9 @@ export function ComponentPreview({
                 {knobs && (
                   <div className="flex flex-col">
                     {Object.entries(knobs).map(([key, control]) => (
-                      <div key={key} >
+                      <GoldenBox key={key} scaleFactor="subheading" opticalCorrection="y">
                         <div className="flex justify-start w-full">{renderControl(key, control, knobValues[key])}</div>
-                      </div>
+                      </GoldenBox>
                     ))}
                   </div>
                 )}
@@ -349,14 +342,14 @@ export function ComponentPreview({
         >
           <TabsList className="bg-surfacecontainerlowest shadow-2xs z-1">
             <TabsTab value="typescript" className="p-0 ">
-              <GoldenBox scaleFactor="caption" opticalCorrection="y">
-                <div className="capline ">TS</div>
+              <GoldenBox scaleFactor="subheading" opticalCorrection="y">
+                <div className="subheading-bold">TS</div>
               </GoldenBox>
             </TabsTab>
 
             <TabsTab value="css" className="p-0">
-              <GoldenBox scaleFactor="caption" opticalCorrection="y">
-                <div className="capline ">CSS</div>
+              <GoldenBox scaleFactor="subheading" opticalCorrection="y">
+                <div className="subheading-bold">CSS</div>
               </GoldenBox>
             </TabsTab>
             <TabsIndicator />
