@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
 import type { InputProps } from "../input/input";

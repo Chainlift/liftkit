@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import "./lk-slider.css";

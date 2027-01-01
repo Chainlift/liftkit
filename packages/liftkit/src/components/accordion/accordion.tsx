@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "../../lib/cn";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { Icon } from "../icon/icon";
