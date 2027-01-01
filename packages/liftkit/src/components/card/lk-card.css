@@ -39,6 +39,11 @@
   --lk-card-border: var(--lk-color-token);
 }
 
+/* A surface color is a background, so it can't be read as text: use its on-color instead. */
+:where(.lk-card-variant--outline[class*="lk-colorgroup--surface"]) {
+  --lk-card-fg: var(--lk-color-ontoken);
+}
+
 :where(.lk-card-variant--text) {
   --lk-card-bg: transparent;
   --lk-card-fg: var(--lk-color-token);

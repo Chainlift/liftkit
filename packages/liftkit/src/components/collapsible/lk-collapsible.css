@@ -46,7 +46,6 @@
   display: block;
   height: var(--collapsible-panel-height);
   flex-direction: column;
-  background: red;
   justify-content: end;
   overflow: hidden;
   transition: all 150ms ease-out;

@@ -9,6 +9,11 @@
     "dev": "pnpm --filter @liftkit/docs dev",
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "figma:spec": "node scripts/figma/extract.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
   }
 }

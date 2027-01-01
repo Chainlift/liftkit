@@ -30,7 +30,7 @@ export type LkCardProps = React.HTMLAttributes<HTMLDivElement> & {
   /**
    * The visual style.
    * - `fill`: a background in `color`, with text in its matching on-color.
-   * - `outline`: no background, a thin outline border, text in `color`.
+   * - `outline`: no background, a thin outline border, text in `color` (a surface color uses its on-color).
    * - `transparent`: no background and no border, text in `color`.
    * @default 'fill'
    */
