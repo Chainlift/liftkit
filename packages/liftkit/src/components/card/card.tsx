@@ -1,7 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
-
 import "./lk-card.css";
 import React from "react";
 import { StateLayer } from "../state-layer/state-layer";
@@ -52,7 +50,7 @@ export type LkCardProps = React.HTMLAttributes<HTMLDivElement> & {
   showStateLayer?: boolean;
 };
 
-function cardClasses({ scaleFactor = "body", variant = "fill", opticalCorrection, color, className }: LkCardProps) {
+function cardClasses({ variant = "fill", color, className }: LkCardProps) {
   return cn("lk-card", "lk-card-variant--" + variant, "lk-colorgroup--" + color, className);
 }
 
