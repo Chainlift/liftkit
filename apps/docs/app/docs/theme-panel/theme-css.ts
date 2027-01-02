@@ -119,7 +119,7 @@ export function buildScaleRules(scale: ScaleSettings, indent: string = "  "): st
  * Every semantic color token (the LkColor type, less `transparent`, which Tailwind already has), in the order the type
  * lists them. Each one is defined as `--lk-{name}` in liftkit-core.css.
  */
-const TAILWIND_COLOR_TOKENS = [
+const LK_COLOR_TOKENS = [
   "primary", "onprimary", "primarycontainer", "onprimarycontainer",
   "secondary", "onsecondary", "secondarycontainer", "onsecondarycontainer",
   "tertiary", "ontertiary", "tertiarycontainer", "ontertiarycontainer",
@@ -138,7 +138,7 @@ const TAILWIND_COLOR_TOKENS = [
 ] as const satisfies readonly LkColor[];
 
 /** The size steps of the `--lk-base-*` length tokens (liftkit-core.css), smallest to largest. The unitless variants aren't lengths, so they aren't here. */
-const TAILWIND_SPACING_SIZES = ["5xs", "4xs", "3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl"] as const;
+const LK_BASE_SEMANTIC_SIZES = ["5xs", "4xs", "3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl"] as const;
 
 /**
  * The Tailwind output: an `@theme inline` block that adds every semantic color to Tailwind's color namespace
@@ -148,8 +148,8 @@ const TAILWIND_SPACING_SIZES = ["5xs", "4xs", "3xs", "2xs", "xs", "sm", "md", "l
  * exported file (Tailwind reads it), not for the stylesheet the docs inject.
  */
 export function buildTailwindThemeBlock(): string {
-  const colors = TAILWIND_COLOR_TOKENS.map((name) => `  --color-${name}: var(--lk-${name});`).join("\n");
-  const spacing = TAILWIND_SPACING_SIZES.map((size) => `  --spacing-${size}: var(--lk-base-${size});`).join("\n");
+  const colors = LK_COLOR_TOKENS.map((name) => `  --color-${name}: var(--lk-${name});`).join("\n");
+  const spacing = LK_BASE_SEMANTIC_SIZES.map((size) => `  --spacing-${size}: var(--lk-base-${size});`).join("\n");
   return `@theme inline {\n${colors}\n\n${spacing}\n}`;
 }
 
