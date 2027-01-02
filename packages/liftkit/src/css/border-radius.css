@@ -4,7 +4,61 @@
   border-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-3xs,
+.display2.rounded-3xs,
+.title1.rounded-3xs,
+.title2.rounded-3xs,
+.title3.rounded-3xs,
+.heading.rounded-3xs,
+.body.rounded-3xs,
+.callout.rounded-3xs,
+.subheading.rounded-3xs,
+.label.rounded-3xs,
+.caption.rounded-3xs,
+.capline.rounded-3xs,
+.display1-bold.rounded-3xs,
+.display2-bold.rounded-3xs,
+.title1-bold.rounded-3xs,
+.title2-bold.rounded-3xs,
+.title3-bold.rounded-3xs,
+.heading-bold.rounded-3xs,
+.body-bold.rounded-3xs,
+.callout-bold.rounded-3xs,
+.subheading-bold.rounded-3xs,
+.label-bold.rounded-3xs,
+.caption-bold.rounded-3xs,
+.capline-bold.rounded-3xs {
+  border-radius: var(--lk-base-3xs);
+}
+
 .rounded-2xs {
+  border-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-2xs,
+.display2.rounded-2xs,
+.title1.rounded-2xs,
+.title2.rounded-2xs,
+.title3.rounded-2xs,
+.heading.rounded-2xs,
+.body.rounded-2xs,
+.callout.rounded-2xs,
+.subheading.rounded-2xs,
+.label.rounded-2xs,
+.caption.rounded-2xs,
+.capline.rounded-2xs,
+.display1-bold.rounded-2xs,
+.display2-bold.rounded-2xs,
+.title1-bold.rounded-2xs,
+.title2-bold.rounded-2xs,
+.title3-bold.rounded-2xs,
+.heading-bold.rounded-2xs,
+.body-bold.rounded-2xs,
+.callout-bold.rounded-2xs,
+.subheading-bold.rounded-2xs,
+.label-bold.rounded-2xs,
+.caption-bold.rounded-2xs,
+.capline-bold.rounded-2xs {
   border-radius: var(--lk-base-2xs);
 }
 
@@ -12,7 +66,61 @@
   border-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-xs,
+.display2.rounded-xs,
+.title1.rounded-xs,
+.title2.rounded-xs,
+.title3.rounded-xs,
+.heading.rounded-xs,
+.body.rounded-xs,
+.callout.rounded-xs,
+.subheading.rounded-xs,
+.label.rounded-xs,
+.caption.rounded-xs,
+.capline.rounded-xs,
+.display1-bold.rounded-xs,
+.display2-bold.rounded-xs,
+.title1-bold.rounded-xs,
+.title2-bold.rounded-xs,
+.title3-bold.rounded-xs,
+.heading-bold.rounded-xs,
+.body-bold.rounded-xs,
+.callout-bold.rounded-xs,
+.subheading-bold.rounded-xs,
+.label-bold.rounded-xs,
+.caption-bold.rounded-xs,
+.capline-bold.rounded-xs {
+  border-radius: var(--lk-base-xs);
+}
+
 .rounded-sm {
+  border-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-sm,
+.display2.rounded-sm,
+.title1.rounded-sm,
+.title2.rounded-sm,
+.title3.rounded-sm,
+.heading.rounded-sm,
+.body.rounded-sm,
+.callout.rounded-sm,
+.subheading.rounded-sm,
+.label.rounded-sm,
+.caption.rounded-sm,
+.capline.rounded-sm,
+.display1-bold.rounded-sm,
+.display2-bold.rounded-sm,
+.title1-bold.rounded-sm,
+.title2-bold.rounded-sm,
+.title3-bold.rounded-sm,
+.heading-bold.rounded-sm,
+.body-bold.rounded-sm,
+.callout-bold.rounded-sm,
+.subheading-bold.rounded-sm,
+.label-bold.rounded-sm,
+.caption-bold.rounded-sm,
+.capline-bold.rounded-sm {
   border-radius: var(--lk-base-sm);
 }
 
@@ -20,7 +128,61 @@
   border-radius: var(--lk-base-md);
 }
 
+.display1.rounded-md,
+.display2.rounded-md,
+.title1.rounded-md,
+.title2.rounded-md,
+.title3.rounded-md,
+.heading.rounded-md,
+.body.rounded-md,
+.callout.rounded-md,
+.subheading.rounded-md,
+.label.rounded-md,
+.caption.rounded-md,
+.capline.rounded-md,
+.display1-bold.rounded-md,
+.display2-bold.rounded-md,
+.title1-bold.rounded-md,
+.title2-bold.rounded-md,
+.title3-bold.rounded-md,
+.heading-bold.rounded-md,
+.body-bold.rounded-md,
+.callout-bold.rounded-md,
+.subheading-bold.rounded-md,
+.label-bold.rounded-md,
+.caption-bold.rounded-md,
+.capline-bold.rounded-md {
+  border-radius: var(--lk-base-md);
+}
+
 .rounded-lg {
+  border-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-lg,
+.display2.rounded-lg,
+.title1.rounded-lg,
+.title2.rounded-lg,
+.title3.rounded-lg,
+.heading.rounded-lg,
+.body.rounded-lg,
+.callout.rounded-lg,
+.subheading.rounded-lg,
+.label.rounded-lg,
+.caption.rounded-lg,
+.capline.rounded-lg,
+.display1-bold.rounded-lg,
+.display2-bold.rounded-lg,
+.title1-bold.rounded-lg,
+.title2-bold.rounded-lg,
+.title3-bold.rounded-lg,
+.heading-bold.rounded-lg,
+.body-bold.rounded-lg,
+.callout-bold.rounded-lg,
+.subheading-bold.rounded-lg,
+.label-bold.rounded-lg,
+.caption-bold.rounded-lg,
+.capline-bold.rounded-lg {
   border-radius: var(--lk-base-lg);
 }
 
@@ -28,7 +190,61 @@
   border-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-xl,
+.display2.rounded-xl,
+.title1.rounded-xl,
+.title2.rounded-xl,
+.title3.rounded-xl,
+.heading.rounded-xl,
+.body.rounded-xl,
+.callout.rounded-xl,
+.subheading.rounded-xl,
+.label.rounded-xl,
+.caption.rounded-xl,
+.capline.rounded-xl,
+.display1-bold.rounded-xl,
+.display2-bold.rounded-xl,
+.title1-bold.rounded-xl,
+.title2-bold.rounded-xl,
+.title3-bold.rounded-xl,
+.heading-bold.rounded-xl,
+.body-bold.rounded-xl,
+.callout-bold.rounded-xl,
+.subheading-bold.rounded-xl,
+.label-bold.rounded-xl,
+.caption-bold.rounded-xl,
+.capline-bold.rounded-xl {
+  border-radius: var(--lk-base-xl);
+}
+
 .rounded-2xl {
+  border-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-2xl,
+.display2.rounded-2xl,
+.title1.rounded-2xl,
+.title2.rounded-2xl,
+.title3.rounded-2xl,
+.heading.rounded-2xl,
+.body.rounded-2xl,
+.callout.rounded-2xl,
+.subheading.rounded-2xl,
+.label.rounded-2xl,
+.caption.rounded-2xl,
+.capline.rounded-2xl,
+.display1-bold.rounded-2xl,
+.display2-bold.rounded-2xl,
+.title1-bold.rounded-2xl,
+.title2-bold.rounded-2xl,
+.title3-bold.rounded-2xl,
+.heading-bold.rounded-2xl,
+.body-bold.rounded-2xl,
+.callout-bold.rounded-2xl,
+.subheading-bold.rounded-2xl,
+.label-bold.rounded-2xl,
+.caption-bold.rounded-2xl,
+.capline-bold.rounded-2xl {
   border-radius: var(--lk-base-2xl);
 }
 
@@ -36,7 +252,61 @@
   border-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-3xl,
+.display2.rounded-3xl,
+.title1.rounded-3xl,
+.title2.rounded-3xl,
+.title3.rounded-3xl,
+.heading.rounded-3xl,
+.body.rounded-3xl,
+.callout.rounded-3xl,
+.subheading.rounded-3xl,
+.label.rounded-3xl,
+.caption.rounded-3xl,
+.capline.rounded-3xl,
+.display1-bold.rounded-3xl,
+.display2-bold.rounded-3xl,
+.title1-bold.rounded-3xl,
+.title2-bold.rounded-3xl,
+.title3-bold.rounded-3xl,
+.heading-bold.rounded-3xl,
+.body-bold.rounded-3xl,
+.callout-bold.rounded-3xl,
+.subheading-bold.rounded-3xl,
+.label-bold.rounded-3xl,
+.caption-bold.rounded-3xl,
+.capline-bold.rounded-3xl {
+  border-radius: var(--lk-base-3xl);
+}
+
 .rounded-4xl {
+  border-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-4xl,
+.display2.rounded-4xl,
+.title1.rounded-4xl,
+.title2.rounded-4xl,
+.title3.rounded-4xl,
+.heading.rounded-4xl,
+.body.rounded-4xl,
+.callout.rounded-4xl,
+.subheading.rounded-4xl,
+.label.rounded-4xl,
+.caption.rounded-4xl,
+.capline.rounded-4xl,
+.display1-bold.rounded-4xl,
+.display2-bold.rounded-4xl,
+.title1-bold.rounded-4xl,
+.title2-bold.rounded-4xl,
+.title3-bold.rounded-4xl,
+.heading-bold.rounded-4xl,
+.body-bold.rounded-4xl,
+.callout-bold.rounded-4xl,
+.subheading-bold.rounded-4xl,
+.label-bold.rounded-4xl,
+.caption-bold.rounded-4xl,
+.capline-bold.rounded-4xl {
   border-radius: var(--lk-base-4xl);
 }
 
@@ -44,7 +314,61 @@
   border-radius: 100em;
 }
 
+.display1.rounded-circle,
+.display2.rounded-circle,
+.title1.rounded-circle,
+.title2.rounded-circle,
+.title3.rounded-circle,
+.heading.rounded-circle,
+.body.rounded-circle,
+.callout.rounded-circle,
+.subheading.rounded-circle,
+.label.rounded-circle,
+.caption.rounded-circle,
+.capline.rounded-circle,
+.display1-bold.rounded-circle,
+.display2-bold.rounded-circle,
+.title1-bold.rounded-circle,
+.title2-bold.rounded-circle,
+.title3-bold.rounded-circle,
+.heading-bold.rounded-circle,
+.body-bold.rounded-circle,
+.callout-bold.rounded-circle,
+.subheading-bold.rounded-circle,
+.label-bold.rounded-circle,
+.caption-bold.rounded-circle,
+.capline-bold.rounded-circle {
+  border-radius: 100em;
+}
+
 .rounded-0 {
+  border-radius: 0em;
+}
+
+.display1.rounded-0,
+.display2.rounded-0,
+.title1.rounded-0,
+.title2.rounded-0,
+.title3.rounded-0,
+.heading.rounded-0,
+.body.rounded-0,
+.callout.rounded-0,
+.subheading.rounded-0,
+.label.rounded-0,
+.caption.rounded-0,
+.capline.rounded-0,
+.display1-bold.rounded-0,
+.display2-bold.rounded-0,
+.title1-bold.rounded-0,
+.title2-bold.rounded-0,
+.title3-bold.rounded-0,
+.heading-bold.rounded-0,
+.body-bold.rounded-0,
+.callout-bold.rounded-0,
+.subheading-bold.rounded-0,
+.label-bold.rounded-0,
+.caption-bold.rounded-0,
+.capline-bold.rounded-0 {
   border-radius: 0em;
 }
 /* Sides: rounded-{t|r|b|l}-{size} rounds the two corners on that side. Listed before the single corners so a corner class wins. */
@@ -54,7 +378,63 @@
   border-top-right-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-t-3xs,
+.display2.rounded-t-3xs,
+.title1.rounded-t-3xs,
+.title2.rounded-t-3xs,
+.title3.rounded-t-3xs,
+.heading.rounded-t-3xs,
+.body.rounded-t-3xs,
+.callout.rounded-t-3xs,
+.subheading.rounded-t-3xs,
+.label.rounded-t-3xs,
+.caption.rounded-t-3xs,
+.capline.rounded-t-3xs,
+.display1-bold.rounded-t-3xs,
+.display2-bold.rounded-t-3xs,
+.title1-bold.rounded-t-3xs,
+.title2-bold.rounded-t-3xs,
+.title3-bold.rounded-t-3xs,
+.heading-bold.rounded-t-3xs,
+.body-bold.rounded-t-3xs,
+.callout-bold.rounded-t-3xs,
+.subheading-bold.rounded-t-3xs,
+.label-bold.rounded-t-3xs,
+.caption-bold.rounded-t-3xs,
+.capline-bold.rounded-t-3xs {
+  border-top-left-radius: var(--lk-base-3xs);
+  border-top-right-radius: var(--lk-base-3xs);
+}
+
 .rounded-t-2xs {
+  border-top-left-radius: var(--lk-base-2xs);
+  border-top-right-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-t-2xs,
+.display2.rounded-t-2xs,
+.title1.rounded-t-2xs,
+.title2.rounded-t-2xs,
+.title3.rounded-t-2xs,
+.heading.rounded-t-2xs,
+.body.rounded-t-2xs,
+.callout.rounded-t-2xs,
+.subheading.rounded-t-2xs,
+.label.rounded-t-2xs,
+.caption.rounded-t-2xs,
+.capline.rounded-t-2xs,
+.display1-bold.rounded-t-2xs,
+.display2-bold.rounded-t-2xs,
+.title1-bold.rounded-t-2xs,
+.title2-bold.rounded-t-2xs,
+.title3-bold.rounded-t-2xs,
+.heading-bold.rounded-t-2xs,
+.body-bold.rounded-t-2xs,
+.callout-bold.rounded-t-2xs,
+.subheading-bold.rounded-t-2xs,
+.label-bold.rounded-t-2xs,
+.caption-bold.rounded-t-2xs,
+.capline-bold.rounded-t-2xs {
   border-top-left-radius: var(--lk-base-2xs);
   border-top-right-radius: var(--lk-base-2xs);
 }
@@ -64,7 +444,63 @@
   border-top-right-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-t-xs,
+.display2.rounded-t-xs,
+.title1.rounded-t-xs,
+.title2.rounded-t-xs,
+.title3.rounded-t-xs,
+.heading.rounded-t-xs,
+.body.rounded-t-xs,
+.callout.rounded-t-xs,
+.subheading.rounded-t-xs,
+.label.rounded-t-xs,
+.caption.rounded-t-xs,
+.capline.rounded-t-xs,
+.display1-bold.rounded-t-xs,
+.display2-bold.rounded-t-xs,
+.title1-bold.rounded-t-xs,
+.title2-bold.rounded-t-xs,
+.title3-bold.rounded-t-xs,
+.heading-bold.rounded-t-xs,
+.body-bold.rounded-t-xs,
+.callout-bold.rounded-t-xs,
+.subheading-bold.rounded-t-xs,
+.label-bold.rounded-t-xs,
+.caption-bold.rounded-t-xs,
+.capline-bold.rounded-t-xs {
+  border-top-left-radius: var(--lk-base-xs);
+  border-top-right-radius: var(--lk-base-xs);
+}
+
 .rounded-t-sm {
+  border-top-left-radius: var(--lk-base-sm);
+  border-top-right-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-t-sm,
+.display2.rounded-t-sm,
+.title1.rounded-t-sm,
+.title2.rounded-t-sm,
+.title3.rounded-t-sm,
+.heading.rounded-t-sm,
+.body.rounded-t-sm,
+.callout.rounded-t-sm,
+.subheading.rounded-t-sm,
+.label.rounded-t-sm,
+.caption.rounded-t-sm,
+.capline.rounded-t-sm,
+.display1-bold.rounded-t-sm,
+.display2-bold.rounded-t-sm,
+.title1-bold.rounded-t-sm,
+.title2-bold.rounded-t-sm,
+.title3-bold.rounded-t-sm,
+.heading-bold.rounded-t-sm,
+.body-bold.rounded-t-sm,
+.callout-bold.rounded-t-sm,
+.subheading-bold.rounded-t-sm,
+.label-bold.rounded-t-sm,
+.caption-bold.rounded-t-sm,
+.capline-bold.rounded-t-sm {
   border-top-left-radius: var(--lk-base-sm);
   border-top-right-radius: var(--lk-base-sm);
 }
@@ -74,7 +510,63 @@
   border-top-right-radius: var(--lk-base-md);
 }
 
+.display1.rounded-t-md,
+.display2.rounded-t-md,
+.title1.rounded-t-md,
+.title2.rounded-t-md,
+.title3.rounded-t-md,
+.heading.rounded-t-md,
+.body.rounded-t-md,
+.callout.rounded-t-md,
+.subheading.rounded-t-md,
+.label.rounded-t-md,
+.caption.rounded-t-md,
+.capline.rounded-t-md,
+.display1-bold.rounded-t-md,
+.display2-bold.rounded-t-md,
+.title1-bold.rounded-t-md,
+.title2-bold.rounded-t-md,
+.title3-bold.rounded-t-md,
+.heading-bold.rounded-t-md,
+.body-bold.rounded-t-md,
+.callout-bold.rounded-t-md,
+.subheading-bold.rounded-t-md,
+.label-bold.rounded-t-md,
+.caption-bold.rounded-t-md,
+.capline-bold.rounded-t-md {
+  border-top-left-radius: var(--lk-base-md);
+  border-top-right-radius: var(--lk-base-md);
+}
+
 .rounded-t-lg {
+  border-top-left-radius: var(--lk-base-lg);
+  border-top-right-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-t-lg,
+.display2.rounded-t-lg,
+.title1.rounded-t-lg,
+.title2.rounded-t-lg,
+.title3.rounded-t-lg,
+.heading.rounded-t-lg,
+.body.rounded-t-lg,
+.callout.rounded-t-lg,
+.subheading.rounded-t-lg,
+.label.rounded-t-lg,
+.caption.rounded-t-lg,
+.capline.rounded-t-lg,
+.display1-bold.rounded-t-lg,
+.display2-bold.rounded-t-lg,
+.title1-bold.rounded-t-lg,
+.title2-bold.rounded-t-lg,
+.title3-bold.rounded-t-lg,
+.heading-bold.rounded-t-lg,
+.body-bold.rounded-t-lg,
+.callout-bold.rounded-t-lg,
+.subheading-bold.rounded-t-lg,
+.label-bold.rounded-t-lg,
+.caption-bold.rounded-t-lg,
+.capline-bold.rounded-t-lg {
   border-top-left-radius: var(--lk-base-lg);
   border-top-right-radius: var(--lk-base-lg);
 }
@@ -84,7 +576,63 @@
   border-top-right-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-t-xl,
+.display2.rounded-t-xl,
+.title1.rounded-t-xl,
+.title2.rounded-t-xl,
+.title3.rounded-t-xl,
+.heading.rounded-t-xl,
+.body.rounded-t-xl,
+.callout.rounded-t-xl,
+.subheading.rounded-t-xl,
+.label.rounded-t-xl,
+.caption.rounded-t-xl,
+.capline.rounded-t-xl,
+.display1-bold.rounded-t-xl,
+.display2-bold.rounded-t-xl,
+.title1-bold.rounded-t-xl,
+.title2-bold.rounded-t-xl,
+.title3-bold.rounded-t-xl,
+.heading-bold.rounded-t-xl,
+.body-bold.rounded-t-xl,
+.callout-bold.rounded-t-xl,
+.subheading-bold.rounded-t-xl,
+.label-bold.rounded-t-xl,
+.caption-bold.rounded-t-xl,
+.capline-bold.rounded-t-xl {
+  border-top-left-radius: var(--lk-base-xl);
+  border-top-right-radius: var(--lk-base-xl);
+}
+
 .rounded-t-2xl {
+  border-top-left-radius: var(--lk-base-2xl);
+  border-top-right-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-t-2xl,
+.display2.rounded-t-2xl,
+.title1.rounded-t-2xl,
+.title2.rounded-t-2xl,
+.title3.rounded-t-2xl,
+.heading.rounded-t-2xl,
+.body.rounded-t-2xl,
+.callout.rounded-t-2xl,
+.subheading.rounded-t-2xl,
+.label.rounded-t-2xl,
+.caption.rounded-t-2xl,
+.capline.rounded-t-2xl,
+.display1-bold.rounded-t-2xl,
+.display2-bold.rounded-t-2xl,
+.title1-bold.rounded-t-2xl,
+.title2-bold.rounded-t-2xl,
+.title3-bold.rounded-t-2xl,
+.heading-bold.rounded-t-2xl,
+.body-bold.rounded-t-2xl,
+.callout-bold.rounded-t-2xl,
+.subheading-bold.rounded-t-2xl,
+.label-bold.rounded-t-2xl,
+.caption-bold.rounded-t-2xl,
+.capline-bold.rounded-t-2xl {
   border-top-left-radius: var(--lk-base-2xl);
   border-top-right-radius: var(--lk-base-2xl);
 }
@@ -94,7 +642,63 @@
   border-top-right-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-t-3xl,
+.display2.rounded-t-3xl,
+.title1.rounded-t-3xl,
+.title2.rounded-t-3xl,
+.title3.rounded-t-3xl,
+.heading.rounded-t-3xl,
+.body.rounded-t-3xl,
+.callout.rounded-t-3xl,
+.subheading.rounded-t-3xl,
+.label.rounded-t-3xl,
+.caption.rounded-t-3xl,
+.capline.rounded-t-3xl,
+.display1-bold.rounded-t-3xl,
+.display2-bold.rounded-t-3xl,
+.title1-bold.rounded-t-3xl,
+.title2-bold.rounded-t-3xl,
+.title3-bold.rounded-t-3xl,
+.heading-bold.rounded-t-3xl,
+.body-bold.rounded-t-3xl,
+.callout-bold.rounded-t-3xl,
+.subheading-bold.rounded-t-3xl,
+.label-bold.rounded-t-3xl,
+.caption-bold.rounded-t-3xl,
+.capline-bold.rounded-t-3xl {
+  border-top-left-radius: var(--lk-base-3xl);
+  border-top-right-radius: var(--lk-base-3xl);
+}
+
 .rounded-t-4xl {
+  border-top-left-radius: var(--lk-base-4xl);
+  border-top-right-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-t-4xl,
+.display2.rounded-t-4xl,
+.title1.rounded-t-4xl,
+.title2.rounded-t-4xl,
+.title3.rounded-t-4xl,
+.heading.rounded-t-4xl,
+.body.rounded-t-4xl,
+.callout.rounded-t-4xl,
+.subheading.rounded-t-4xl,
+.label.rounded-t-4xl,
+.caption.rounded-t-4xl,
+.capline.rounded-t-4xl,
+.display1-bold.rounded-t-4xl,
+.display2-bold.rounded-t-4xl,
+.title1-bold.rounded-t-4xl,
+.title2-bold.rounded-t-4xl,
+.title3-bold.rounded-t-4xl,
+.heading-bold.rounded-t-4xl,
+.body-bold.rounded-t-4xl,
+.callout-bold.rounded-t-4xl,
+.subheading-bold.rounded-t-4xl,
+.label-bold.rounded-t-4xl,
+.caption-bold.rounded-t-4xl,
+.capline-bold.rounded-t-4xl {
   border-top-left-radius: var(--lk-base-4xl);
   border-top-right-radius: var(--lk-base-4xl);
 }
@@ -104,7 +708,63 @@
   border-top-right-radius: 100em;
 }
 
+.display1.rounded-t-circle,
+.display2.rounded-t-circle,
+.title1.rounded-t-circle,
+.title2.rounded-t-circle,
+.title3.rounded-t-circle,
+.heading.rounded-t-circle,
+.body.rounded-t-circle,
+.callout.rounded-t-circle,
+.subheading.rounded-t-circle,
+.label.rounded-t-circle,
+.caption.rounded-t-circle,
+.capline.rounded-t-circle,
+.display1-bold.rounded-t-circle,
+.display2-bold.rounded-t-circle,
+.title1-bold.rounded-t-circle,
+.title2-bold.rounded-t-circle,
+.title3-bold.rounded-t-circle,
+.heading-bold.rounded-t-circle,
+.body-bold.rounded-t-circle,
+.callout-bold.rounded-t-circle,
+.subheading-bold.rounded-t-circle,
+.label-bold.rounded-t-circle,
+.caption-bold.rounded-t-circle,
+.capline-bold.rounded-t-circle {
+  border-top-left-radius: 100em;
+  border-top-right-radius: 100em;
+}
+
 .rounded-t-0 {
+  border-top-left-radius: 0em;
+  border-top-right-radius: 0em;
+}
+
+.display1.rounded-t-0,
+.display2.rounded-t-0,
+.title1.rounded-t-0,
+.title2.rounded-t-0,
+.title3.rounded-t-0,
+.heading.rounded-t-0,
+.body.rounded-t-0,
+.callout.rounded-t-0,
+.subheading.rounded-t-0,
+.label.rounded-t-0,
+.caption.rounded-t-0,
+.capline.rounded-t-0,
+.display1-bold.rounded-t-0,
+.display2-bold.rounded-t-0,
+.title1-bold.rounded-t-0,
+.title2-bold.rounded-t-0,
+.title3-bold.rounded-t-0,
+.heading-bold.rounded-t-0,
+.body-bold.rounded-t-0,
+.callout-bold.rounded-t-0,
+.subheading-bold.rounded-t-0,
+.label-bold.rounded-t-0,
+.caption-bold.rounded-t-0,
+.capline-bold.rounded-t-0 {
   border-top-left-radius: 0em;
   border-top-right-radius: 0em;
 }
@@ -114,7 +774,63 @@
   border-bottom-right-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-r-3xs,
+.display2.rounded-r-3xs,
+.title1.rounded-r-3xs,
+.title2.rounded-r-3xs,
+.title3.rounded-r-3xs,
+.heading.rounded-r-3xs,
+.body.rounded-r-3xs,
+.callout.rounded-r-3xs,
+.subheading.rounded-r-3xs,
+.label.rounded-r-3xs,
+.caption.rounded-r-3xs,
+.capline.rounded-r-3xs,
+.display1-bold.rounded-r-3xs,
+.display2-bold.rounded-r-3xs,
+.title1-bold.rounded-r-3xs,
+.title2-bold.rounded-r-3xs,
+.title3-bold.rounded-r-3xs,
+.heading-bold.rounded-r-3xs,
+.body-bold.rounded-r-3xs,
+.callout-bold.rounded-r-3xs,
+.subheading-bold.rounded-r-3xs,
+.label-bold.rounded-r-3xs,
+.caption-bold.rounded-r-3xs,
+.capline-bold.rounded-r-3xs {
+  border-top-right-radius: var(--lk-base-3xs);
+  border-bottom-right-radius: var(--lk-base-3xs);
+}
+
 .rounded-r-2xs {
+  border-top-right-radius: var(--lk-base-2xs);
+  border-bottom-right-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-r-2xs,
+.display2.rounded-r-2xs,
+.title1.rounded-r-2xs,
+.title2.rounded-r-2xs,
+.title3.rounded-r-2xs,
+.heading.rounded-r-2xs,
+.body.rounded-r-2xs,
+.callout.rounded-r-2xs,
+.subheading.rounded-r-2xs,
+.label.rounded-r-2xs,
+.caption.rounded-r-2xs,
+.capline.rounded-r-2xs,
+.display1-bold.rounded-r-2xs,
+.display2-bold.rounded-r-2xs,
+.title1-bold.rounded-r-2xs,
+.title2-bold.rounded-r-2xs,
+.title3-bold.rounded-r-2xs,
+.heading-bold.rounded-r-2xs,
+.body-bold.rounded-r-2xs,
+.callout-bold.rounded-r-2xs,
+.subheading-bold.rounded-r-2xs,
+.label-bold.rounded-r-2xs,
+.caption-bold.rounded-r-2xs,
+.capline-bold.rounded-r-2xs {
   border-top-right-radius: var(--lk-base-2xs);
   border-bottom-right-radius: var(--lk-base-2xs);
 }
@@ -124,7 +840,63 @@
   border-bottom-right-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-r-xs,
+.display2.rounded-r-xs,
+.title1.rounded-r-xs,
+.title2.rounded-r-xs,
+.title3.rounded-r-xs,
+.heading.rounded-r-xs,
+.body.rounded-r-xs,
+.callout.rounded-r-xs,
+.subheading.rounded-r-xs,
+.label.rounded-r-xs,
+.caption.rounded-r-xs,
+.capline.rounded-r-xs,
+.display1-bold.rounded-r-xs,
+.display2-bold.rounded-r-xs,
+.title1-bold.rounded-r-xs,
+.title2-bold.rounded-r-xs,
+.title3-bold.rounded-r-xs,
+.heading-bold.rounded-r-xs,
+.body-bold.rounded-r-xs,
+.callout-bold.rounded-r-xs,
+.subheading-bold.rounded-r-xs,
+.label-bold.rounded-r-xs,
+.caption-bold.rounded-r-xs,
+.capline-bold.rounded-r-xs {
+  border-top-right-radius: var(--lk-base-xs);
+  border-bottom-right-radius: var(--lk-base-xs);
+}
+
 .rounded-r-sm {
+  border-top-right-radius: var(--lk-base-sm);
+  border-bottom-right-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-r-sm,
+.display2.rounded-r-sm,
+.title1.rounded-r-sm,
+.title2.rounded-r-sm,
+.title3.rounded-r-sm,
+.heading.rounded-r-sm,
+.body.rounded-r-sm,
+.callout.rounded-r-sm,
+.subheading.rounded-r-sm,
+.label.rounded-r-sm,
+.caption.rounded-r-sm,
+.capline.rounded-r-sm,
+.display1-bold.rounded-r-sm,
+.display2-bold.rounded-r-sm,
+.title1-bold.rounded-r-sm,
+.title2-bold.rounded-r-sm,
+.title3-bold.rounded-r-sm,
+.heading-bold.rounded-r-sm,
+.body-bold.rounded-r-sm,
+.callout-bold.rounded-r-sm,
+.subheading-bold.rounded-r-sm,
+.label-bold.rounded-r-sm,
+.caption-bold.rounded-r-sm,
+.capline-bold.rounded-r-sm {
   border-top-right-radius: var(--lk-base-sm);
   border-bottom-right-radius: var(--lk-base-sm);
 }
@@ -134,7 +906,63 @@
   border-bottom-right-radius: var(--lk-base-md);
 }
 
+.display1.rounded-r-md,
+.display2.rounded-r-md,
+.title1.rounded-r-md,
+.title2.rounded-r-md,
+.title3.rounded-r-md,
+.heading.rounded-r-md,
+.body.rounded-r-md,
+.callout.rounded-r-md,
+.subheading.rounded-r-md,
+.label.rounded-r-md,
+.caption.rounded-r-md,
+.capline.rounded-r-md,
+.display1-bold.rounded-r-md,
+.display2-bold.rounded-r-md,
+.title1-bold.rounded-r-md,
+.title2-bold.rounded-r-md,
+.title3-bold.rounded-r-md,
+.heading-bold.rounded-r-md,
+.body-bold.rounded-r-md,
+.callout-bold.rounded-r-md,
+.subheading-bold.rounded-r-md,
+.label-bold.rounded-r-md,
+.caption-bold.rounded-r-md,
+.capline-bold.rounded-r-md {
+  border-top-right-radius: var(--lk-base-md);
+  border-bottom-right-radius: var(--lk-base-md);
+}
+
 .rounded-r-lg {
+  border-top-right-radius: var(--lk-base-lg);
+  border-bottom-right-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-r-lg,
+.display2.rounded-r-lg,
+.title1.rounded-r-lg,
+.title2.rounded-r-lg,
+.title3.rounded-r-lg,
+.heading.rounded-r-lg,
+.body.rounded-r-lg,
+.callout.rounded-r-lg,
+.subheading.rounded-r-lg,
+.label.rounded-r-lg,
+.caption.rounded-r-lg,
+.capline.rounded-r-lg,
+.display1-bold.rounded-r-lg,
+.display2-bold.rounded-r-lg,
+.title1-bold.rounded-r-lg,
+.title2-bold.rounded-r-lg,
+.title3-bold.rounded-r-lg,
+.heading-bold.rounded-r-lg,
+.body-bold.rounded-r-lg,
+.callout-bold.rounded-r-lg,
+.subheading-bold.rounded-r-lg,
+.label-bold.rounded-r-lg,
+.caption-bold.rounded-r-lg,
+.capline-bold.rounded-r-lg {
   border-top-right-radius: var(--lk-base-lg);
   border-bottom-right-radius: var(--lk-base-lg);
 }
@@ -144,7 +972,63 @@
   border-bottom-right-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-r-xl,
+.display2.rounded-r-xl,
+.title1.rounded-r-xl,
+.title2.rounded-r-xl,
+.title3.rounded-r-xl,
+.heading.rounded-r-xl,
+.body.rounded-r-xl,
+.callout.rounded-r-xl,
+.subheading.rounded-r-xl,
+.label.rounded-r-xl,
+.caption.rounded-r-xl,
+.capline.rounded-r-xl,
+.display1-bold.rounded-r-xl,
+.display2-bold.rounded-r-xl,
+.title1-bold.rounded-r-xl,
+.title2-bold.rounded-r-xl,
+.title3-bold.rounded-r-xl,
+.heading-bold.rounded-r-xl,
+.body-bold.rounded-r-xl,
+.callout-bold.rounded-r-xl,
+.subheading-bold.rounded-r-xl,
+.label-bold.rounded-r-xl,
+.caption-bold.rounded-r-xl,
+.capline-bold.rounded-r-xl {
+  border-top-right-radius: var(--lk-base-xl);
+  border-bottom-right-radius: var(--lk-base-xl);
+}
+
 .rounded-r-2xl {
+  border-top-right-radius: var(--lk-base-2xl);
+  border-bottom-right-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-r-2xl,
+.display2.rounded-r-2xl,
+.title1.rounded-r-2xl,
+.title2.rounded-r-2xl,
+.title3.rounded-r-2xl,
+.heading.rounded-r-2xl,
+.body.rounded-r-2xl,
+.callout.rounded-r-2xl,
+.subheading.rounded-r-2xl,
+.label.rounded-r-2xl,
+.caption.rounded-r-2xl,
+.capline.rounded-r-2xl,
+.display1-bold.rounded-r-2xl,
+.display2-bold.rounded-r-2xl,
+.title1-bold.rounded-r-2xl,
+.title2-bold.rounded-r-2xl,
+.title3-bold.rounded-r-2xl,
+.heading-bold.rounded-r-2xl,
+.body-bold.rounded-r-2xl,
+.callout-bold.rounded-r-2xl,
+.subheading-bold.rounded-r-2xl,
+.label-bold.rounded-r-2xl,
+.caption-bold.rounded-r-2xl,
+.capline-bold.rounded-r-2xl {
   border-top-right-radius: var(--lk-base-2xl);
   border-bottom-right-radius: var(--lk-base-2xl);
 }
@@ -154,7 +1038,63 @@
   border-bottom-right-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-r-3xl,
+.display2.rounded-r-3xl,
+.title1.rounded-r-3xl,
+.title2.rounded-r-3xl,
+.title3.rounded-r-3xl,
+.heading.rounded-r-3xl,
+.body.rounded-r-3xl,
+.callout.rounded-r-3xl,
+.subheading.rounded-r-3xl,
+.label.rounded-r-3xl,
+.caption.rounded-r-3xl,
+.capline.rounded-r-3xl,
+.display1-bold.rounded-r-3xl,
+.display2-bold.rounded-r-3xl,
+.title1-bold.rounded-r-3xl,
+.title2-bold.rounded-r-3xl,
+.title3-bold.rounded-r-3xl,
+.heading-bold.rounded-r-3xl,
+.body-bold.rounded-r-3xl,
+.callout-bold.rounded-r-3xl,
+.subheading-bold.rounded-r-3xl,
+.label-bold.rounded-r-3xl,
+.caption-bold.rounded-r-3xl,
+.capline-bold.rounded-r-3xl {
+  border-top-right-radius: var(--lk-base-3xl);
+  border-bottom-right-radius: var(--lk-base-3xl);
+}
+
 .rounded-r-4xl {
+  border-top-right-radius: var(--lk-base-4xl);
+  border-bottom-right-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-r-4xl,
+.display2.rounded-r-4xl,
+.title1.rounded-r-4xl,
+.title2.rounded-r-4xl,
+.title3.rounded-r-4xl,
+.heading.rounded-r-4xl,
+.body.rounded-r-4xl,
+.callout.rounded-r-4xl,
+.subheading.rounded-r-4xl,
+.label.rounded-r-4xl,
+.caption.rounded-r-4xl,
+.capline.rounded-r-4xl,
+.display1-bold.rounded-r-4xl,
+.display2-bold.rounded-r-4xl,
+.title1-bold.rounded-r-4xl,
+.title2-bold.rounded-r-4xl,
+.title3-bold.rounded-r-4xl,
+.heading-bold.rounded-r-4xl,
+.body-bold.rounded-r-4xl,
+.callout-bold.rounded-r-4xl,
+.subheading-bold.rounded-r-4xl,
+.label-bold.rounded-r-4xl,
+.caption-bold.rounded-r-4xl,
+.capline-bold.rounded-r-4xl {
   border-top-right-radius: var(--lk-base-4xl);
   border-bottom-right-radius: var(--lk-base-4xl);
 }
@@ -164,7 +1104,63 @@
   border-bottom-right-radius: 100em;
 }
 
+.display1.rounded-r-circle,
+.display2.rounded-r-circle,
+.title1.rounded-r-circle,
+.title2.rounded-r-circle,
+.title3.rounded-r-circle,
+.heading.rounded-r-circle,
+.body.rounded-r-circle,
+.callout.rounded-r-circle,
+.subheading.rounded-r-circle,
+.label.rounded-r-circle,
+.caption.rounded-r-circle,
+.capline.rounded-r-circle,
+.display1-bold.rounded-r-circle,
+.display2-bold.rounded-r-circle,
+.title1-bold.rounded-r-circle,
+.title2-bold.rounded-r-circle,
+.title3-bold.rounded-r-circle,
+.heading-bold.rounded-r-circle,
+.body-bold.rounded-r-circle,
+.callout-bold.rounded-r-circle,
+.subheading-bold.rounded-r-circle,
+.label-bold.rounded-r-circle,
+.caption-bold.rounded-r-circle,
+.capline-bold.rounded-r-circle {
+  border-top-right-radius: 100em;
+  border-bottom-right-radius: 100em;
+}
+
 .rounded-r-0 {
+  border-top-right-radius: 0em;
+  border-bottom-right-radius: 0em;
+}
+
+.display1.rounded-r-0,
+.display2.rounded-r-0,
+.title1.rounded-r-0,
+.title2.rounded-r-0,
+.title3.rounded-r-0,
+.heading.rounded-r-0,
+.body.rounded-r-0,
+.callout.rounded-r-0,
+.subheading.rounded-r-0,
+.label.rounded-r-0,
+.caption.rounded-r-0,
+.capline.rounded-r-0,
+.display1-bold.rounded-r-0,
+.display2-bold.rounded-r-0,
+.title1-bold.rounded-r-0,
+.title2-bold.rounded-r-0,
+.title3-bold.rounded-r-0,
+.heading-bold.rounded-r-0,
+.body-bold.rounded-r-0,
+.callout-bold.rounded-r-0,
+.subheading-bold.rounded-r-0,
+.label-bold.rounded-r-0,
+.caption-bold.rounded-r-0,
+.capline-bold.rounded-r-0 {
   border-top-right-radius: 0em;
   border-bottom-right-radius: 0em;
 }
@@ -174,7 +1170,63 @@
   border-bottom-right-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-b-3xs,
+.display2.rounded-b-3xs,
+.title1.rounded-b-3xs,
+.title2.rounded-b-3xs,
+.title3.rounded-b-3xs,
+.heading.rounded-b-3xs,
+.body.rounded-b-3xs,
+.callout.rounded-b-3xs,
+.subheading.rounded-b-3xs,
+.label.rounded-b-3xs,
+.caption.rounded-b-3xs,
+.capline.rounded-b-3xs,
+.display1-bold.rounded-b-3xs,
+.display2-bold.rounded-b-3xs,
+.title1-bold.rounded-b-3xs,
+.title2-bold.rounded-b-3xs,
+.title3-bold.rounded-b-3xs,
+.heading-bold.rounded-b-3xs,
+.body-bold.rounded-b-3xs,
+.callout-bold.rounded-b-3xs,
+.subheading-bold.rounded-b-3xs,
+.label-bold.rounded-b-3xs,
+.caption-bold.rounded-b-3xs,
+.capline-bold.rounded-b-3xs {
+  border-bottom-left-radius: var(--lk-base-3xs);
+  border-bottom-right-radius: var(--lk-base-3xs);
+}
+
 .rounded-b-2xs {
+  border-bottom-left-radius: var(--lk-base-2xs);
+  border-bottom-right-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-b-2xs,
+.display2.rounded-b-2xs,
+.title1.rounded-b-2xs,
+.title2.rounded-b-2xs,
+.title3.rounded-b-2xs,
+.heading.rounded-b-2xs,
+.body.rounded-b-2xs,
+.callout.rounded-b-2xs,
+.subheading.rounded-b-2xs,
+.label.rounded-b-2xs,
+.caption.rounded-b-2xs,
+.capline.rounded-b-2xs,
+.display1-bold.rounded-b-2xs,
+.display2-bold.rounded-b-2xs,
+.title1-bold.rounded-b-2xs,
+.title2-bold.rounded-b-2xs,
+.title3-bold.rounded-b-2xs,
+.heading-bold.rounded-b-2xs,
+.body-bold.rounded-b-2xs,
+.callout-bold.rounded-b-2xs,
+.subheading-bold.rounded-b-2xs,
+.label-bold.rounded-b-2xs,
+.caption-bold.rounded-b-2xs,
+.capline-bold.rounded-b-2xs {
   border-bottom-left-radius: var(--lk-base-2xs);
   border-bottom-right-radius: var(--lk-base-2xs);
 }
@@ -184,7 +1236,63 @@
   border-bottom-right-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-b-xs,
+.display2.rounded-b-xs,
+.title1.rounded-b-xs,
+.title2.rounded-b-xs,
+.title3.rounded-b-xs,
+.heading.rounded-b-xs,
+.body.rounded-b-xs,
+.callout.rounded-b-xs,
+.subheading.rounded-b-xs,
+.label.rounded-b-xs,
+.caption.rounded-b-xs,
+.capline.rounded-b-xs,
+.display1-bold.rounded-b-xs,
+.display2-bold.rounded-b-xs,
+.title1-bold.rounded-b-xs,
+.title2-bold.rounded-b-xs,
+.title3-bold.rounded-b-xs,
+.heading-bold.rounded-b-xs,
+.body-bold.rounded-b-xs,
+.callout-bold.rounded-b-xs,
+.subheading-bold.rounded-b-xs,
+.label-bold.rounded-b-xs,
+.caption-bold.rounded-b-xs,
+.capline-bold.rounded-b-xs {
+  border-bottom-left-radius: var(--lk-base-xs);
+  border-bottom-right-radius: var(--lk-base-xs);
+}
+
 .rounded-b-sm {
+  border-bottom-left-radius: var(--lk-base-sm);
+  border-bottom-right-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-b-sm,
+.display2.rounded-b-sm,
+.title1.rounded-b-sm,
+.title2.rounded-b-sm,
+.title3.rounded-b-sm,
+.heading.rounded-b-sm,
+.body.rounded-b-sm,
+.callout.rounded-b-sm,
+.subheading.rounded-b-sm,
+.label.rounded-b-sm,
+.caption.rounded-b-sm,
+.capline.rounded-b-sm,
+.display1-bold.rounded-b-sm,
+.display2-bold.rounded-b-sm,
+.title1-bold.rounded-b-sm,
+.title2-bold.rounded-b-sm,
+.title3-bold.rounded-b-sm,
+.heading-bold.rounded-b-sm,
+.body-bold.rounded-b-sm,
+.callout-bold.rounded-b-sm,
+.subheading-bold.rounded-b-sm,
+.label-bold.rounded-b-sm,
+.caption-bold.rounded-b-sm,
+.capline-bold.rounded-b-sm {
   border-bottom-left-radius: var(--lk-base-sm);
   border-bottom-right-radius: var(--lk-base-sm);
 }
@@ -194,7 +1302,63 @@
   border-bottom-right-radius: var(--lk-base-md);
 }
 
+.display1.rounded-b-md,
+.display2.rounded-b-md,
+.title1.rounded-b-md,
+.title2.rounded-b-md,
+.title3.rounded-b-md,
+.heading.rounded-b-md,
+.body.rounded-b-md,
+.callout.rounded-b-md,
+.subheading.rounded-b-md,
+.label.rounded-b-md,
+.caption.rounded-b-md,
+.capline.rounded-b-md,
+.display1-bold.rounded-b-md,
+.display2-bold.rounded-b-md,
+.title1-bold.rounded-b-md,
+.title2-bold.rounded-b-md,
+.title3-bold.rounded-b-md,
+.heading-bold.rounded-b-md,
+.body-bold.rounded-b-md,
+.callout-bold.rounded-b-md,
+.subheading-bold.rounded-b-md,
+.label-bold.rounded-b-md,
+.caption-bold.rounded-b-md,
+.capline-bold.rounded-b-md {
+  border-bottom-left-radius: var(--lk-base-md);
+  border-bottom-right-radius: var(--lk-base-md);
+}
+
 .rounded-b-lg {
+  border-bottom-left-radius: var(--lk-base-lg);
+  border-bottom-right-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-b-lg,
+.display2.rounded-b-lg,
+.title1.rounded-b-lg,
+.title2.rounded-b-lg,
+.title3.rounded-b-lg,
+.heading.rounded-b-lg,
+.body.rounded-b-lg,
+.callout.rounded-b-lg,
+.subheading.rounded-b-lg,
+.label.rounded-b-lg,
+.caption.rounded-b-lg,
+.capline.rounded-b-lg,
+.display1-bold.rounded-b-lg,
+.display2-bold.rounded-b-lg,
+.title1-bold.rounded-b-lg,
+.title2-bold.rounded-b-lg,
+.title3-bold.rounded-b-lg,
+.heading-bold.rounded-b-lg,
+.body-bold.rounded-b-lg,
+.callout-bold.rounded-b-lg,
+.subheading-bold.rounded-b-lg,
+.label-bold.rounded-b-lg,
+.caption-bold.rounded-b-lg,
+.capline-bold.rounded-b-lg {
   border-bottom-left-radius: var(--lk-base-lg);
   border-bottom-right-radius: var(--lk-base-lg);
 }
@@ -204,7 +1368,63 @@
   border-bottom-right-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-b-xl,
+.display2.rounded-b-xl,
+.title1.rounded-b-xl,
+.title2.rounded-b-xl,
+.title3.rounded-b-xl,
+.heading.rounded-b-xl,
+.body.rounded-b-xl,
+.callout.rounded-b-xl,
+.subheading.rounded-b-xl,
+.label.rounded-b-xl,
+.caption.rounded-b-xl,
+.capline.rounded-b-xl,
+.display1-bold.rounded-b-xl,
+.display2-bold.rounded-b-xl,
+.title1-bold.rounded-b-xl,
+.title2-bold.rounded-b-xl,
+.title3-bold.rounded-b-xl,
+.heading-bold.rounded-b-xl,
+.body-bold.rounded-b-xl,
+.callout-bold.rounded-b-xl,
+.subheading-bold.rounded-b-xl,
+.label-bold.rounded-b-xl,
+.caption-bold.rounded-b-xl,
+.capline-bold.rounded-b-xl {
+  border-bottom-left-radius: var(--lk-base-xl);
+  border-bottom-right-radius: var(--lk-base-xl);
+}
+
 .rounded-b-2xl {
+  border-bottom-left-radius: var(--lk-base-2xl);
+  border-bottom-right-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-b-2xl,
+.display2.rounded-b-2xl,
+.title1.rounded-b-2xl,
+.title2.rounded-b-2xl,
+.title3.rounded-b-2xl,
+.heading.rounded-b-2xl,
+.body.rounded-b-2xl,
+.callout.rounded-b-2xl,
+.subheading.rounded-b-2xl,
+.label.rounded-b-2xl,
+.caption.rounded-b-2xl,
+.capline.rounded-b-2xl,
+.display1-bold.rounded-b-2xl,
+.display2-bold.rounded-b-2xl,
+.title1-bold.rounded-b-2xl,
+.title2-bold.rounded-b-2xl,
+.title3-bold.rounded-b-2xl,
+.heading-bold.rounded-b-2xl,
+.body-bold.rounded-b-2xl,
+.callout-bold.rounded-b-2xl,
+.subheading-bold.rounded-b-2xl,
+.label-bold.rounded-b-2xl,
+.caption-bold.rounded-b-2xl,
+.capline-bold.rounded-b-2xl {
   border-bottom-left-radius: var(--lk-base-2xl);
   border-bottom-right-radius: var(--lk-base-2xl);
 }
@@ -214,7 +1434,63 @@
   border-bottom-right-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-b-3xl,
+.display2.rounded-b-3xl,
+.title1.rounded-b-3xl,
+.title2.rounded-b-3xl,
+.title3.rounded-b-3xl,
+.heading.rounded-b-3xl,
+.body.rounded-b-3xl,
+.callout.rounded-b-3xl,
+.subheading.rounded-b-3xl,
+.label.rounded-b-3xl,
+.caption.rounded-b-3xl,
+.capline.rounded-b-3xl,
+.display1-bold.rounded-b-3xl,
+.display2-bold.rounded-b-3xl,
+.title1-bold.rounded-b-3xl,
+.title2-bold.rounded-b-3xl,
+.title3-bold.rounded-b-3xl,
+.heading-bold.rounded-b-3xl,
+.body-bold.rounded-b-3xl,
+.callout-bold.rounded-b-3xl,
+.subheading-bold.rounded-b-3xl,
+.label-bold.rounded-b-3xl,
+.caption-bold.rounded-b-3xl,
+.capline-bold.rounded-b-3xl {
+  border-bottom-left-radius: var(--lk-base-3xl);
+  border-bottom-right-radius: var(--lk-base-3xl);
+}
+
 .rounded-b-4xl {
+  border-bottom-left-radius: var(--lk-base-4xl);
+  border-bottom-right-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-b-4xl,
+.display2.rounded-b-4xl,
+.title1.rounded-b-4xl,
+.title2.rounded-b-4xl,
+.title3.rounded-b-4xl,
+.heading.rounded-b-4xl,
+.body.rounded-b-4xl,
+.callout.rounded-b-4xl,
+.subheading.rounded-b-4xl,
+.label.rounded-b-4xl,
+.caption.rounded-b-4xl,
+.capline.rounded-b-4xl,
+.display1-bold.rounded-b-4xl,
+.display2-bold.rounded-b-4xl,
+.title1-bold.rounded-b-4xl,
+.title2-bold.rounded-b-4xl,
+.title3-bold.rounded-b-4xl,
+.heading-bold.rounded-b-4xl,
+.body-bold.rounded-b-4xl,
+.callout-bold.rounded-b-4xl,
+.subheading-bold.rounded-b-4xl,
+.label-bold.rounded-b-4xl,
+.caption-bold.rounded-b-4xl,
+.capline-bold.rounded-b-4xl {
   border-bottom-left-radius: var(--lk-base-4xl);
   border-bottom-right-radius: var(--lk-base-4xl);
 }
@@ -224,7 +1500,63 @@
   border-bottom-right-radius: 100em;
 }
 
+.display1.rounded-b-circle,
+.display2.rounded-b-circle,
+.title1.rounded-b-circle,
+.title2.rounded-b-circle,
+.title3.rounded-b-circle,
+.heading.rounded-b-circle,
+.body.rounded-b-circle,
+.callout.rounded-b-circle,
+.subheading.rounded-b-circle,
+.label.rounded-b-circle,
+.caption.rounded-b-circle,
+.capline.rounded-b-circle,
+.display1-bold.rounded-b-circle,
+.display2-bold.rounded-b-circle,
+.title1-bold.rounded-b-circle,
+.title2-bold.rounded-b-circle,
+.title3-bold.rounded-b-circle,
+.heading-bold.rounded-b-circle,
+.body-bold.rounded-b-circle,
+.callout-bold.rounded-b-circle,
+.subheading-bold.rounded-b-circle,
+.label-bold.rounded-b-circle,
+.caption-bold.rounded-b-circle,
+.capline-bold.rounded-b-circle {
+  border-bottom-left-radius: 100em;
+  border-bottom-right-radius: 100em;
+}
+
 .rounded-b-0 {
+  border-bottom-left-radius: 0em;
+  border-bottom-right-radius: 0em;
+}
+
+.display1.rounded-b-0,
+.display2.rounded-b-0,
+.title1.rounded-b-0,
+.title2.rounded-b-0,
+.title3.rounded-b-0,
+.heading.rounded-b-0,
+.body.rounded-b-0,
+.callout.rounded-b-0,
+.subheading.rounded-b-0,
+.label.rounded-b-0,
+.caption.rounded-b-0,
+.capline.rounded-b-0,
+.display1-bold.rounded-b-0,
+.display2-bold.rounded-b-0,
+.title1-bold.rounded-b-0,
+.title2-bold.rounded-b-0,
+.title3-bold.rounded-b-0,
+.heading-bold.rounded-b-0,
+.body-bold.rounded-b-0,
+.callout-bold.rounded-b-0,
+.subheading-bold.rounded-b-0,
+.label-bold.rounded-b-0,
+.caption-bold.rounded-b-0,
+.capline-bold.rounded-b-0 {
   border-bottom-left-radius: 0em;
   border-bottom-right-radius: 0em;
 }
@@ -234,7 +1566,63 @@
   border-bottom-left-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-l-3xs,
+.display2.rounded-l-3xs,
+.title1.rounded-l-3xs,
+.title2.rounded-l-3xs,
+.title3.rounded-l-3xs,
+.heading.rounded-l-3xs,
+.body.rounded-l-3xs,
+.callout.rounded-l-3xs,
+.subheading.rounded-l-3xs,
+.label.rounded-l-3xs,
+.caption.rounded-l-3xs,
+.capline.rounded-l-3xs,
+.display1-bold.rounded-l-3xs,
+.display2-bold.rounded-l-3xs,
+.title1-bold.rounded-l-3xs,
+.title2-bold.rounded-l-3xs,
+.title3-bold.rounded-l-3xs,
+.heading-bold.rounded-l-3xs,
+.body-bold.rounded-l-3xs,
+.callout-bold.rounded-l-3xs,
+.subheading-bold.rounded-l-3xs,
+.label-bold.rounded-l-3xs,
+.caption-bold.rounded-l-3xs,
+.capline-bold.rounded-l-3xs {
+  border-top-left-radius: var(--lk-base-3xs);
+  border-bottom-left-radius: var(--lk-base-3xs);
+}
+
 .rounded-l-2xs {
+  border-top-left-radius: var(--lk-base-2xs);
+  border-bottom-left-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-l-2xs,
+.display2.rounded-l-2xs,
+.title1.rounded-l-2xs,
+.title2.rounded-l-2xs,
+.title3.rounded-l-2xs,
+.heading.rounded-l-2xs,
+.body.rounded-l-2xs,
+.callout.rounded-l-2xs,
+.subheading.rounded-l-2xs,
+.label.rounded-l-2xs,
+.caption.rounded-l-2xs,
+.capline.rounded-l-2xs,
+.display1-bold.rounded-l-2xs,
+.display2-bold.rounded-l-2xs,
+.title1-bold.rounded-l-2xs,
+.title2-bold.rounded-l-2xs,
+.title3-bold.rounded-l-2xs,
+.heading-bold.rounded-l-2xs,
+.body-bold.rounded-l-2xs,
+.callout-bold.rounded-l-2xs,
+.subheading-bold.rounded-l-2xs,
+.label-bold.rounded-l-2xs,
+.caption-bold.rounded-l-2xs,
+.capline-bold.rounded-l-2xs {
   border-top-left-radius: var(--lk-base-2xs);
   border-bottom-left-radius: var(--lk-base-2xs);
 }
@@ -244,7 +1632,63 @@
   border-bottom-left-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-l-xs,
+.display2.rounded-l-xs,
+.title1.rounded-l-xs,
+.title2.rounded-l-xs,
+.title3.rounded-l-xs,
+.heading.rounded-l-xs,
+.body.rounded-l-xs,
+.callout.rounded-l-xs,
+.subheading.rounded-l-xs,
+.label.rounded-l-xs,
+.caption.rounded-l-xs,
+.capline.rounded-l-xs,
+.display1-bold.rounded-l-xs,
+.display2-bold.rounded-l-xs,
+.title1-bold.rounded-l-xs,
+.title2-bold.rounded-l-xs,
+.title3-bold.rounded-l-xs,
+.heading-bold.rounded-l-xs,
+.body-bold.rounded-l-xs,
+.callout-bold.rounded-l-xs,
+.subheading-bold.rounded-l-xs,
+.label-bold.rounded-l-xs,
+.caption-bold.rounded-l-xs,
+.capline-bold.rounded-l-xs {
+  border-top-left-radius: var(--lk-base-xs);
+  border-bottom-left-radius: var(--lk-base-xs);
+}
+
 .rounded-l-sm {
+  border-top-left-radius: var(--lk-base-sm);
+  border-bottom-left-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-l-sm,
+.display2.rounded-l-sm,
+.title1.rounded-l-sm,
+.title2.rounded-l-sm,
+.title3.rounded-l-sm,
+.heading.rounded-l-sm,
+.body.rounded-l-sm,
+.callout.rounded-l-sm,
+.subheading.rounded-l-sm,
+.label.rounded-l-sm,
+.caption.rounded-l-sm,
+.capline.rounded-l-sm,
+.display1-bold.rounded-l-sm,
+.display2-bold.rounded-l-sm,
+.title1-bold.rounded-l-sm,
+.title2-bold.rounded-l-sm,
+.title3-bold.rounded-l-sm,
+.heading-bold.rounded-l-sm,
+.body-bold.rounded-l-sm,
+.callout-bold.rounded-l-sm,
+.subheading-bold.rounded-l-sm,
+.label-bold.rounded-l-sm,
+.caption-bold.rounded-l-sm,
+.capline-bold.rounded-l-sm {
   border-top-left-radius: var(--lk-base-sm);
   border-bottom-left-radius: var(--lk-base-sm);
 }
@@ -254,7 +1698,63 @@
   border-bottom-left-radius: var(--lk-base-md);
 }
 
+.display1.rounded-l-md,
+.display2.rounded-l-md,
+.title1.rounded-l-md,
+.title2.rounded-l-md,
+.title3.rounded-l-md,
+.heading.rounded-l-md,
+.body.rounded-l-md,
+.callout.rounded-l-md,
+.subheading.rounded-l-md,
+.label.rounded-l-md,
+.caption.rounded-l-md,
+.capline.rounded-l-md,
+.display1-bold.rounded-l-md,
+.display2-bold.rounded-l-md,
+.title1-bold.rounded-l-md,
+.title2-bold.rounded-l-md,
+.title3-bold.rounded-l-md,
+.heading-bold.rounded-l-md,
+.body-bold.rounded-l-md,
+.callout-bold.rounded-l-md,
+.subheading-bold.rounded-l-md,
+.label-bold.rounded-l-md,
+.caption-bold.rounded-l-md,
+.capline-bold.rounded-l-md {
+  border-top-left-radius: var(--lk-base-md);
+  border-bottom-left-radius: var(--lk-base-md);
+}
+
 .rounded-l-lg {
+  border-top-left-radius: var(--lk-base-lg);
+  border-bottom-left-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-l-lg,
+.display2.rounded-l-lg,
+.title1.rounded-l-lg,
+.title2.rounded-l-lg,
+.title3.rounded-l-lg,
+.heading.rounded-l-lg,
+.body.rounded-l-lg,
+.callout.rounded-l-lg,
+.subheading.rounded-l-lg,
+.label.rounded-l-lg,
+.caption.rounded-l-lg,
+.capline.rounded-l-lg,
+.display1-bold.rounded-l-lg,
+.display2-bold.rounded-l-lg,
+.title1-bold.rounded-l-lg,
+.title2-bold.rounded-l-lg,
+.title3-bold.rounded-l-lg,
+.heading-bold.rounded-l-lg,
+.body-bold.rounded-l-lg,
+.callout-bold.rounded-l-lg,
+.subheading-bold.rounded-l-lg,
+.label-bold.rounded-l-lg,
+.caption-bold.rounded-l-lg,
+.capline-bold.rounded-l-lg {
   border-top-left-radius: var(--lk-base-lg);
   border-bottom-left-radius: var(--lk-base-lg);
 }
@@ -264,7 +1764,63 @@
   border-bottom-left-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-l-xl,
+.display2.rounded-l-xl,
+.title1.rounded-l-xl,
+.title2.rounded-l-xl,
+.title3.rounded-l-xl,
+.heading.rounded-l-xl,
+.body.rounded-l-xl,
+.callout.rounded-l-xl,
+.subheading.rounded-l-xl,
+.label.rounded-l-xl,
+.caption.rounded-l-xl,
+.capline.rounded-l-xl,
+.display1-bold.rounded-l-xl,
+.display2-bold.rounded-l-xl,
+.title1-bold.rounded-l-xl,
+.title2-bold.rounded-l-xl,
+.title3-bold.rounded-l-xl,
+.heading-bold.rounded-l-xl,
+.body-bold.rounded-l-xl,
+.callout-bold.rounded-l-xl,
+.subheading-bold.rounded-l-xl,
+.label-bold.rounded-l-xl,
+.caption-bold.rounded-l-xl,
+.capline-bold.rounded-l-xl {
+  border-top-left-radius: var(--lk-base-xl);
+  border-bottom-left-radius: var(--lk-base-xl);
+}
+
 .rounded-l-2xl {
+  border-top-left-radius: var(--lk-base-2xl);
+  border-bottom-left-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-l-2xl,
+.display2.rounded-l-2xl,
+.title1.rounded-l-2xl,
+.title2.rounded-l-2xl,
+.title3.rounded-l-2xl,
+.heading.rounded-l-2xl,
+.body.rounded-l-2xl,
+.callout.rounded-l-2xl,
+.subheading.rounded-l-2xl,
+.label.rounded-l-2xl,
+.caption.rounded-l-2xl,
+.capline.rounded-l-2xl,
+.display1-bold.rounded-l-2xl,
+.display2-bold.rounded-l-2xl,
+.title1-bold.rounded-l-2xl,
+.title2-bold.rounded-l-2xl,
+.title3-bold.rounded-l-2xl,
+.heading-bold.rounded-l-2xl,
+.body-bold.rounded-l-2xl,
+.callout-bold.rounded-l-2xl,
+.subheading-bold.rounded-l-2xl,
+.label-bold.rounded-l-2xl,
+.caption-bold.rounded-l-2xl,
+.capline-bold.rounded-l-2xl {
   border-top-left-radius: var(--lk-base-2xl);
   border-bottom-left-radius: var(--lk-base-2xl);
 }
@@ -274,7 +1830,63 @@
   border-bottom-left-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-l-3xl,
+.display2.rounded-l-3xl,
+.title1.rounded-l-3xl,
+.title2.rounded-l-3xl,
+.title3.rounded-l-3xl,
+.heading.rounded-l-3xl,
+.body.rounded-l-3xl,
+.callout.rounded-l-3xl,
+.subheading.rounded-l-3xl,
+.label.rounded-l-3xl,
+.caption.rounded-l-3xl,
+.capline.rounded-l-3xl,
+.display1-bold.rounded-l-3xl,
+.display2-bold.rounded-l-3xl,
+.title1-bold.rounded-l-3xl,
+.title2-bold.rounded-l-3xl,
+.title3-bold.rounded-l-3xl,
+.heading-bold.rounded-l-3xl,
+.body-bold.rounded-l-3xl,
+.callout-bold.rounded-l-3xl,
+.subheading-bold.rounded-l-3xl,
+.label-bold.rounded-l-3xl,
+.caption-bold.rounded-l-3xl,
+.capline-bold.rounded-l-3xl {
+  border-top-left-radius: var(--lk-base-3xl);
+  border-bottom-left-radius: var(--lk-base-3xl);
+}
+
 .rounded-l-4xl {
+  border-top-left-radius: var(--lk-base-4xl);
+  border-bottom-left-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-l-4xl,
+.display2.rounded-l-4xl,
+.title1.rounded-l-4xl,
+.title2.rounded-l-4xl,
+.title3.rounded-l-4xl,
+.heading.rounded-l-4xl,
+.body.rounded-l-4xl,
+.callout.rounded-l-4xl,
+.subheading.rounded-l-4xl,
+.label.rounded-l-4xl,
+.caption.rounded-l-4xl,
+.capline.rounded-l-4xl,
+.display1-bold.rounded-l-4xl,
+.display2-bold.rounded-l-4xl,
+.title1-bold.rounded-l-4xl,
+.title2-bold.rounded-l-4xl,
+.title3-bold.rounded-l-4xl,
+.heading-bold.rounded-l-4xl,
+.body-bold.rounded-l-4xl,
+.callout-bold.rounded-l-4xl,
+.subheading-bold.rounded-l-4xl,
+.label-bold.rounded-l-4xl,
+.caption-bold.rounded-l-4xl,
+.capline-bold.rounded-l-4xl {
   border-top-left-radius: var(--lk-base-4xl);
   border-bottom-left-radius: var(--lk-base-4xl);
 }
@@ -284,7 +1896,63 @@
   border-bottom-left-radius: 100em;
 }
 
+.display1.rounded-l-circle,
+.display2.rounded-l-circle,
+.title1.rounded-l-circle,
+.title2.rounded-l-circle,
+.title3.rounded-l-circle,
+.heading.rounded-l-circle,
+.body.rounded-l-circle,
+.callout.rounded-l-circle,
+.subheading.rounded-l-circle,
+.label.rounded-l-circle,
+.caption.rounded-l-circle,
+.capline.rounded-l-circle,
+.display1-bold.rounded-l-circle,
+.display2-bold.rounded-l-circle,
+.title1-bold.rounded-l-circle,
+.title2-bold.rounded-l-circle,
+.title3-bold.rounded-l-circle,
+.heading-bold.rounded-l-circle,
+.body-bold.rounded-l-circle,
+.callout-bold.rounded-l-circle,
+.subheading-bold.rounded-l-circle,
+.label-bold.rounded-l-circle,
+.caption-bold.rounded-l-circle,
+.capline-bold.rounded-l-circle {
+  border-top-left-radius: 100em;
+  border-bottom-left-radius: 100em;
+}
+
 .rounded-l-0 {
+  border-top-left-radius: 0em;
+  border-bottom-left-radius: 0em;
+}
+
+.display1.rounded-l-0,
+.display2.rounded-l-0,
+.title1.rounded-l-0,
+.title2.rounded-l-0,
+.title3.rounded-l-0,
+.heading.rounded-l-0,
+.body.rounded-l-0,
+.callout.rounded-l-0,
+.subheading.rounded-l-0,
+.label.rounded-l-0,
+.caption.rounded-l-0,
+.capline.rounded-l-0,
+.display1-bold.rounded-l-0,
+.display2-bold.rounded-l-0,
+.title1-bold.rounded-l-0,
+.title2-bold.rounded-l-0,
+.title3-bold.rounded-l-0,
+.heading-bold.rounded-l-0,
+.body-bold.rounded-l-0,
+.callout-bold.rounded-l-0,
+.subheading-bold.rounded-l-0,
+.label-bold.rounded-l-0,
+.caption-bold.rounded-l-0,
+.capline-bold.rounded-l-0 {
   border-top-left-radius: 0em;
   border-bottom-left-radius: 0em;
 }
@@ -295,7 +1963,61 @@
   border-top-left-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-tl-3xs,
+.display2.rounded-tl-3xs,
+.title1.rounded-tl-3xs,
+.title2.rounded-tl-3xs,
+.title3.rounded-tl-3xs,
+.heading.rounded-tl-3xs,
+.body.rounded-tl-3xs,
+.callout.rounded-tl-3xs,
+.subheading.rounded-tl-3xs,
+.label.rounded-tl-3xs,
+.caption.rounded-tl-3xs,
+.capline.rounded-tl-3xs,
+.display1-bold.rounded-tl-3xs,
+.display2-bold.rounded-tl-3xs,
+.title1-bold.rounded-tl-3xs,
+.title2-bold.rounded-tl-3xs,
+.title3-bold.rounded-tl-3xs,
+.heading-bold.rounded-tl-3xs,
+.body-bold.rounded-tl-3xs,
+.callout-bold.rounded-tl-3xs,
+.subheading-bold.rounded-tl-3xs,
+.label-bold.rounded-tl-3xs,
+.caption-bold.rounded-tl-3xs,
+.capline-bold.rounded-tl-3xs {
+  border-top-left-radius: var(--lk-base-3xs);
+}
+
 .rounded-tl-2xs {
+  border-top-left-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-tl-2xs,
+.display2.rounded-tl-2xs,
+.title1.rounded-tl-2xs,
+.title2.rounded-tl-2xs,
+.title3.rounded-tl-2xs,
+.heading.rounded-tl-2xs,
+.body.rounded-tl-2xs,
+.callout.rounded-tl-2xs,
+.subheading.rounded-tl-2xs,
+.label.rounded-tl-2xs,
+.caption.rounded-tl-2xs,
+.capline.rounded-tl-2xs,
+.display1-bold.rounded-tl-2xs,
+.display2-bold.rounded-tl-2xs,
+.title1-bold.rounded-tl-2xs,
+.title2-bold.rounded-tl-2xs,
+.title3-bold.rounded-tl-2xs,
+.heading-bold.rounded-tl-2xs,
+.body-bold.rounded-tl-2xs,
+.callout-bold.rounded-tl-2xs,
+.subheading-bold.rounded-tl-2xs,
+.label-bold.rounded-tl-2xs,
+.caption-bold.rounded-tl-2xs,
+.capline-bold.rounded-tl-2xs {
   border-top-left-radius: var(--lk-base-2xs);
 }
 
@@ -303,7 +2025,61 @@
   border-top-left-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-tl-xs,
+.display2.rounded-tl-xs,
+.title1.rounded-tl-xs,
+.title2.rounded-tl-xs,
+.title3.rounded-tl-xs,
+.heading.rounded-tl-xs,
+.body.rounded-tl-xs,
+.callout.rounded-tl-xs,
+.subheading.rounded-tl-xs,
+.label.rounded-tl-xs,
+.caption.rounded-tl-xs,
+.capline.rounded-tl-xs,
+.display1-bold.rounded-tl-xs,
+.display2-bold.rounded-tl-xs,
+.title1-bold.rounded-tl-xs,
+.title2-bold.rounded-tl-xs,
+.title3-bold.rounded-tl-xs,
+.heading-bold.rounded-tl-xs,
+.body-bold.rounded-tl-xs,
+.callout-bold.rounded-tl-xs,
+.subheading-bold.rounded-tl-xs,
+.label-bold.rounded-tl-xs,
+.caption-bold.rounded-tl-xs,
+.capline-bold.rounded-tl-xs {
+  border-top-left-radius: var(--lk-base-xs);
+}
+
 .rounded-tl-sm {
+  border-top-left-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-tl-sm,
+.display2.rounded-tl-sm,
+.title1.rounded-tl-sm,
+.title2.rounded-tl-sm,
+.title3.rounded-tl-sm,
+.heading.rounded-tl-sm,
+.body.rounded-tl-sm,
+.callout.rounded-tl-sm,
+.subheading.rounded-tl-sm,
+.label.rounded-tl-sm,
+.caption.rounded-tl-sm,
+.capline.rounded-tl-sm,
+.display1-bold.rounded-tl-sm,
+.display2-bold.rounded-tl-sm,
+.title1-bold.rounded-tl-sm,
+.title2-bold.rounded-tl-sm,
+.title3-bold.rounded-tl-sm,
+.heading-bold.rounded-tl-sm,
+.body-bold.rounded-tl-sm,
+.callout-bold.rounded-tl-sm,
+.subheading-bold.rounded-tl-sm,
+.label-bold.rounded-tl-sm,
+.caption-bold.rounded-tl-sm,
+.capline-bold.rounded-tl-sm {
   border-top-left-radius: var(--lk-base-sm);
 }
 
@@ -311,7 +2087,61 @@
   border-top-left-radius: var(--lk-base-md);
 }
 
+.display1.rounded-tl-md,
+.display2.rounded-tl-md,
+.title1.rounded-tl-md,
+.title2.rounded-tl-md,
+.title3.rounded-tl-md,
+.heading.rounded-tl-md,
+.body.rounded-tl-md,
+.callout.rounded-tl-md,
+.subheading.rounded-tl-md,
+.label.rounded-tl-md,
+.caption.rounded-tl-md,
+.capline.rounded-tl-md,
+.display1-bold.rounded-tl-md,
+.display2-bold.rounded-tl-md,
+.title1-bold.rounded-tl-md,
+.title2-bold.rounded-tl-md,
+.title3-bold.rounded-tl-md,
+.heading-bold.rounded-tl-md,
+.body-bold.rounded-tl-md,
+.callout-bold.rounded-tl-md,
+.subheading-bold.rounded-tl-md,
+.label-bold.rounded-tl-md,
+.caption-bold.rounded-tl-md,
+.capline-bold.rounded-tl-md {
+  border-top-left-radius: var(--lk-base-md);
+}
+
 .rounded-tl-lg {
+  border-top-left-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-tl-lg,
+.display2.rounded-tl-lg,
+.title1.rounded-tl-lg,
+.title2.rounded-tl-lg,
+.title3.rounded-tl-lg,
+.heading.rounded-tl-lg,
+.body.rounded-tl-lg,
+.callout.rounded-tl-lg,
+.subheading.rounded-tl-lg,
+.label.rounded-tl-lg,
+.caption.rounded-tl-lg,
+.capline.rounded-tl-lg,
+.display1-bold.rounded-tl-lg,
+.display2-bold.rounded-tl-lg,
+.title1-bold.rounded-tl-lg,
+.title2-bold.rounded-tl-lg,
+.title3-bold.rounded-tl-lg,
+.heading-bold.rounded-tl-lg,
+.body-bold.rounded-tl-lg,
+.callout-bold.rounded-tl-lg,
+.subheading-bold.rounded-tl-lg,
+.label-bold.rounded-tl-lg,
+.caption-bold.rounded-tl-lg,
+.capline-bold.rounded-tl-lg {
   border-top-left-radius: var(--lk-base-lg);
 }
 
@@ -319,7 +2149,61 @@
   border-top-left-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-tl-xl,
+.display2.rounded-tl-xl,
+.title1.rounded-tl-xl,
+.title2.rounded-tl-xl,
+.title3.rounded-tl-xl,
+.heading.rounded-tl-xl,
+.body.rounded-tl-xl,
+.callout.rounded-tl-xl,
+.subheading.rounded-tl-xl,
+.label.rounded-tl-xl,
+.caption.rounded-tl-xl,
+.capline.rounded-tl-xl,
+.display1-bold.rounded-tl-xl,
+.display2-bold.rounded-tl-xl,
+.title1-bold.rounded-tl-xl,
+.title2-bold.rounded-tl-xl,
+.title3-bold.rounded-tl-xl,
+.heading-bold.rounded-tl-xl,
+.body-bold.rounded-tl-xl,
+.callout-bold.rounded-tl-xl,
+.subheading-bold.rounded-tl-xl,
+.label-bold.rounded-tl-xl,
+.caption-bold.rounded-tl-xl,
+.capline-bold.rounded-tl-xl {
+  border-top-left-radius: var(--lk-base-xl);
+}
+
 .rounded-tl-2xl {
+  border-top-left-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-tl-2xl,
+.display2.rounded-tl-2xl,
+.title1.rounded-tl-2xl,
+.title2.rounded-tl-2xl,
+.title3.rounded-tl-2xl,
+.heading.rounded-tl-2xl,
+.body.rounded-tl-2xl,
+.callout.rounded-tl-2xl,
+.subheading.rounded-tl-2xl,
+.label.rounded-tl-2xl,
+.caption.rounded-tl-2xl,
+.capline.rounded-tl-2xl,
+.display1-bold.rounded-tl-2xl,
+.display2-bold.rounded-tl-2xl,
+.title1-bold.rounded-tl-2xl,
+.title2-bold.rounded-tl-2xl,
+.title3-bold.rounded-tl-2xl,
+.heading-bold.rounded-tl-2xl,
+.body-bold.rounded-tl-2xl,
+.callout-bold.rounded-tl-2xl,
+.subheading-bold.rounded-tl-2xl,
+.label-bold.rounded-tl-2xl,
+.caption-bold.rounded-tl-2xl,
+.capline-bold.rounded-tl-2xl {
   border-top-left-radius: var(--lk-base-2xl);
 }
 
@@ -327,7 +2211,61 @@
   border-top-left-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-tl-3xl,
+.display2.rounded-tl-3xl,
+.title1.rounded-tl-3xl,
+.title2.rounded-tl-3xl,
+.title3.rounded-tl-3xl,
+.heading.rounded-tl-3xl,
+.body.rounded-tl-3xl,
+.callout.rounded-tl-3xl,
+.subheading.rounded-tl-3xl,
+.label.rounded-tl-3xl,
+.caption.rounded-tl-3xl,
+.capline.rounded-tl-3xl,
+.display1-bold.rounded-tl-3xl,
+.display2-bold.rounded-tl-3xl,
+.title1-bold.rounded-tl-3xl,
+.title2-bold.rounded-tl-3xl,
+.title3-bold.rounded-tl-3xl,
+.heading-bold.rounded-tl-3xl,
+.body-bold.rounded-tl-3xl,
+.callout-bold.rounded-tl-3xl,
+.subheading-bold.rounded-tl-3xl,
+.label-bold.rounded-tl-3xl,
+.caption-bold.rounded-tl-3xl,
+.capline-bold.rounded-tl-3xl {
+  border-top-left-radius: var(--lk-base-3xl);
+}
+
 .rounded-tl-4xl {
+  border-top-left-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-tl-4xl,
+.display2.rounded-tl-4xl,
+.title1.rounded-tl-4xl,
+.title2.rounded-tl-4xl,
+.title3.rounded-tl-4xl,
+.heading.rounded-tl-4xl,
+.body.rounded-tl-4xl,
+.callout.rounded-tl-4xl,
+.subheading.rounded-tl-4xl,
+.label.rounded-tl-4xl,
+.caption.rounded-tl-4xl,
+.capline.rounded-tl-4xl,
+.display1-bold.rounded-tl-4xl,
+.display2-bold.rounded-tl-4xl,
+.title1-bold.rounded-tl-4xl,
+.title2-bold.rounded-tl-4xl,
+.title3-bold.rounded-tl-4xl,
+.heading-bold.rounded-tl-4xl,
+.body-bold.rounded-tl-4xl,
+.callout-bold.rounded-tl-4xl,
+.subheading-bold.rounded-tl-4xl,
+.label-bold.rounded-tl-4xl,
+.caption-bold.rounded-tl-4xl,
+.capline-bold.rounded-tl-4xl {
   border-top-left-radius: var(--lk-base-4xl);
 }
 
@@ -335,7 +2273,61 @@
   border-top-left-radius: 100em;
 }
 
+.display1.rounded-tl-circle,
+.display2.rounded-tl-circle,
+.title1.rounded-tl-circle,
+.title2.rounded-tl-circle,
+.title3.rounded-tl-circle,
+.heading.rounded-tl-circle,
+.body.rounded-tl-circle,
+.callout.rounded-tl-circle,
+.subheading.rounded-tl-circle,
+.label.rounded-tl-circle,
+.caption.rounded-tl-circle,
+.capline.rounded-tl-circle,
+.display1-bold.rounded-tl-circle,
+.display2-bold.rounded-tl-circle,
+.title1-bold.rounded-tl-circle,
+.title2-bold.rounded-tl-circle,
+.title3-bold.rounded-tl-circle,
+.heading-bold.rounded-tl-circle,
+.body-bold.rounded-tl-circle,
+.callout-bold.rounded-tl-circle,
+.subheading-bold.rounded-tl-circle,
+.label-bold.rounded-tl-circle,
+.caption-bold.rounded-tl-circle,
+.capline-bold.rounded-tl-circle {
+  border-top-left-radius: 100em;
+}
+
 .rounded-tl-0 {
+  border-top-left-radius: 0em;
+}
+
+.display1.rounded-tl-0,
+.display2.rounded-tl-0,
+.title1.rounded-tl-0,
+.title2.rounded-tl-0,
+.title3.rounded-tl-0,
+.heading.rounded-tl-0,
+.body.rounded-tl-0,
+.callout.rounded-tl-0,
+.subheading.rounded-tl-0,
+.label.rounded-tl-0,
+.caption.rounded-tl-0,
+.capline.rounded-tl-0,
+.display1-bold.rounded-tl-0,
+.display2-bold.rounded-tl-0,
+.title1-bold.rounded-tl-0,
+.title2-bold.rounded-tl-0,
+.title3-bold.rounded-tl-0,
+.heading-bold.rounded-tl-0,
+.body-bold.rounded-tl-0,
+.callout-bold.rounded-tl-0,
+.subheading-bold.rounded-tl-0,
+.label-bold.rounded-tl-0,
+.caption-bold.rounded-tl-0,
+.capline-bold.rounded-tl-0 {
   border-top-left-radius: 0em;
 }
 
@@ -343,7 +2335,61 @@
   border-top-right-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-tr-3xs,
+.display2.rounded-tr-3xs,
+.title1.rounded-tr-3xs,
+.title2.rounded-tr-3xs,
+.title3.rounded-tr-3xs,
+.heading.rounded-tr-3xs,
+.body.rounded-tr-3xs,
+.callout.rounded-tr-3xs,
+.subheading.rounded-tr-3xs,
+.label.rounded-tr-3xs,
+.caption.rounded-tr-3xs,
+.capline.rounded-tr-3xs,
+.display1-bold.rounded-tr-3xs,
+.display2-bold.rounded-tr-3xs,
+.title1-bold.rounded-tr-3xs,
+.title2-bold.rounded-tr-3xs,
+.title3-bold.rounded-tr-3xs,
+.heading-bold.rounded-tr-3xs,
+.body-bold.rounded-tr-3xs,
+.callout-bold.rounded-tr-3xs,
+.subheading-bold.rounded-tr-3xs,
+.label-bold.rounded-tr-3xs,
+.caption-bold.rounded-tr-3xs,
+.capline-bold.rounded-tr-3xs {
+  border-top-right-radius: var(--lk-base-3xs);
+}
+
 .rounded-tr-2xs {
+  border-top-right-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-tr-2xs,
+.display2.rounded-tr-2xs,
+.title1.rounded-tr-2xs,
+.title2.rounded-tr-2xs,
+.title3.rounded-tr-2xs,
+.heading.rounded-tr-2xs,
+.body.rounded-tr-2xs,
+.callout.rounded-tr-2xs,
+.subheading.rounded-tr-2xs,
+.label.rounded-tr-2xs,
+.caption.rounded-tr-2xs,
+.capline.rounded-tr-2xs,
+.display1-bold.rounded-tr-2xs,
+.display2-bold.rounded-tr-2xs,
+.title1-bold.rounded-tr-2xs,
+.title2-bold.rounded-tr-2xs,
+.title3-bold.rounded-tr-2xs,
+.heading-bold.rounded-tr-2xs,
+.body-bold.rounded-tr-2xs,
+.callout-bold.rounded-tr-2xs,
+.subheading-bold.rounded-tr-2xs,
+.label-bold.rounded-tr-2xs,
+.caption-bold.rounded-tr-2xs,
+.capline-bold.rounded-tr-2xs {
   border-top-right-radius: var(--lk-base-2xs);
 }
 
@@ -351,7 +2397,61 @@
   border-top-right-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-tr-xs,
+.display2.rounded-tr-xs,
+.title1.rounded-tr-xs,
+.title2.rounded-tr-xs,
+.title3.rounded-tr-xs,
+.heading.rounded-tr-xs,
+.body.rounded-tr-xs,
+.callout.rounded-tr-xs,
+.subheading.rounded-tr-xs,
+.label.rounded-tr-xs,
+.caption.rounded-tr-xs,
+.capline.rounded-tr-xs,
+.display1-bold.rounded-tr-xs,
+.display2-bold.rounded-tr-xs,
+.title1-bold.rounded-tr-xs,
+.title2-bold.rounded-tr-xs,
+.title3-bold.rounded-tr-xs,
+.heading-bold.rounded-tr-xs,
+.body-bold.rounded-tr-xs,
+.callout-bold.rounded-tr-xs,
+.subheading-bold.rounded-tr-xs,
+.label-bold.rounded-tr-xs,
+.caption-bold.rounded-tr-xs,
+.capline-bold.rounded-tr-xs {
+  border-top-right-radius: var(--lk-base-xs);
+}
+
 .rounded-tr-sm {
+  border-top-right-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-tr-sm,
+.display2.rounded-tr-sm,
+.title1.rounded-tr-sm,
+.title2.rounded-tr-sm,
+.title3.rounded-tr-sm,
+.heading.rounded-tr-sm,
+.body.rounded-tr-sm,
+.callout.rounded-tr-sm,
+.subheading.rounded-tr-sm,
+.label.rounded-tr-sm,
+.caption.rounded-tr-sm,
+.capline.rounded-tr-sm,
+.display1-bold.rounded-tr-sm,
+.display2-bold.rounded-tr-sm,
+.title1-bold.rounded-tr-sm,
+.title2-bold.rounded-tr-sm,
+.title3-bold.rounded-tr-sm,
+.heading-bold.rounded-tr-sm,
+.body-bold.rounded-tr-sm,
+.callout-bold.rounded-tr-sm,
+.subheading-bold.rounded-tr-sm,
+.label-bold.rounded-tr-sm,
+.caption-bold.rounded-tr-sm,
+.capline-bold.rounded-tr-sm {
   border-top-right-radius: var(--lk-base-sm);
 }
 
@@ -359,7 +2459,61 @@
   border-top-right-radius: var(--lk-base-md);
 }
 
+.display1.rounded-tr-md,
+.display2.rounded-tr-md,
+.title1.rounded-tr-md,
+.title2.rounded-tr-md,
+.title3.rounded-tr-md,
+.heading.rounded-tr-md,
+.body.rounded-tr-md,
+.callout.rounded-tr-md,
+.subheading.rounded-tr-md,
+.label.rounded-tr-md,
+.caption.rounded-tr-md,
+.capline.rounded-tr-md,
+.display1-bold.rounded-tr-md,
+.display2-bold.rounded-tr-md,
+.title1-bold.rounded-tr-md,
+.title2-bold.rounded-tr-md,
+.title3-bold.rounded-tr-md,
+.heading-bold.rounded-tr-md,
+.body-bold.rounded-tr-md,
+.callout-bold.rounded-tr-md,
+.subheading-bold.rounded-tr-md,
+.label-bold.rounded-tr-md,
+.caption-bold.rounded-tr-md,
+.capline-bold.rounded-tr-md {
+  border-top-right-radius: var(--lk-base-md);
+}
+
 .rounded-tr-lg {
+  border-top-right-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-tr-lg,
+.display2.rounded-tr-lg,
+.title1.rounded-tr-lg,
+.title2.rounded-tr-lg,
+.title3.rounded-tr-lg,
+.heading.rounded-tr-lg,
+.body.rounded-tr-lg,
+.callout.rounded-tr-lg,
+.subheading.rounded-tr-lg,
+.label.rounded-tr-lg,
+.caption.rounded-tr-lg,
+.capline.rounded-tr-lg,
+.display1-bold.rounded-tr-lg,
+.display2-bold.rounded-tr-lg,
+.title1-bold.rounded-tr-lg,
+.title2-bold.rounded-tr-lg,
+.title3-bold.rounded-tr-lg,
+.heading-bold.rounded-tr-lg,
+.body-bold.rounded-tr-lg,
+.callout-bold.rounded-tr-lg,
+.subheading-bold.rounded-tr-lg,
+.label-bold.rounded-tr-lg,
+.caption-bold.rounded-tr-lg,
+.capline-bold.rounded-tr-lg {
   border-top-right-radius: var(--lk-base-lg);
 }
 
@@ -367,7 +2521,61 @@
   border-top-right-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-tr-xl,
+.display2.rounded-tr-xl,
+.title1.rounded-tr-xl,
+.title2.rounded-tr-xl,
+.title3.rounded-tr-xl,
+.heading.rounded-tr-xl,
+.body.rounded-tr-xl,
+.callout.rounded-tr-xl,
+.subheading.rounded-tr-xl,
+.label.rounded-tr-xl,
+.caption.rounded-tr-xl,
+.capline.rounded-tr-xl,
+.display1-bold.rounded-tr-xl,
+.display2-bold.rounded-tr-xl,
+.title1-bold.rounded-tr-xl,
+.title2-bold.rounded-tr-xl,
+.title3-bold.rounded-tr-xl,
+.heading-bold.rounded-tr-xl,
+.body-bold.rounded-tr-xl,
+.callout-bold.rounded-tr-xl,
+.subheading-bold.rounded-tr-xl,
+.label-bold.rounded-tr-xl,
+.caption-bold.rounded-tr-xl,
+.capline-bold.rounded-tr-xl {
+  border-top-right-radius: var(--lk-base-xl);
+}
+
 .rounded-tr-2xl {
+  border-top-right-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-tr-2xl,
+.display2.rounded-tr-2xl,
+.title1.rounded-tr-2xl,
+.title2.rounded-tr-2xl,
+.title3.rounded-tr-2xl,
+.heading.rounded-tr-2xl,
+.body.rounded-tr-2xl,
+.callout.rounded-tr-2xl,
+.subheading.rounded-tr-2xl,
+.label.rounded-tr-2xl,
+.caption.rounded-tr-2xl,
+.capline.rounded-tr-2xl,
+.display1-bold.rounded-tr-2xl,
+.display2-bold.rounded-tr-2xl,
+.title1-bold.rounded-tr-2xl,
+.title2-bold.rounded-tr-2xl,
+.title3-bold.rounded-tr-2xl,
+.heading-bold.rounded-tr-2xl,
+.body-bold.rounded-tr-2xl,
+.callout-bold.rounded-tr-2xl,
+.subheading-bold.rounded-tr-2xl,
+.label-bold.rounded-tr-2xl,
+.caption-bold.rounded-tr-2xl,
+.capline-bold.rounded-tr-2xl {
   border-top-right-radius: var(--lk-base-2xl);
 }
 
@@ -375,7 +2583,61 @@
   border-top-right-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-tr-3xl,
+.display2.rounded-tr-3xl,
+.title1.rounded-tr-3xl,
+.title2.rounded-tr-3xl,
+.title3.rounded-tr-3xl,
+.heading.rounded-tr-3xl,
+.body.rounded-tr-3xl,
+.callout.rounded-tr-3xl,
+.subheading.rounded-tr-3xl,
+.label.rounded-tr-3xl,
+.caption.rounded-tr-3xl,
+.capline.rounded-tr-3xl,
+.display1-bold.rounded-tr-3xl,
+.display2-bold.rounded-tr-3xl,
+.title1-bold.rounded-tr-3xl,
+.title2-bold.rounded-tr-3xl,
+.title3-bold.rounded-tr-3xl,
+.heading-bold.rounded-tr-3xl,
+.body-bold.rounded-tr-3xl,
+.callout-bold.rounded-tr-3xl,
+.subheading-bold.rounded-tr-3xl,
+.label-bold.rounded-tr-3xl,
+.caption-bold.rounded-tr-3xl,
+.capline-bold.rounded-tr-3xl {
+  border-top-right-radius: var(--lk-base-3xl);
+}
+
 .rounded-tr-4xl {
+  border-top-right-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-tr-4xl,
+.display2.rounded-tr-4xl,
+.title1.rounded-tr-4xl,
+.title2.rounded-tr-4xl,
+.title3.rounded-tr-4xl,
+.heading.rounded-tr-4xl,
+.body.rounded-tr-4xl,
+.callout.rounded-tr-4xl,
+.subheading.rounded-tr-4xl,
+.label.rounded-tr-4xl,
+.caption.rounded-tr-4xl,
+.capline.rounded-tr-4xl,
+.display1-bold.rounded-tr-4xl,
+.display2-bold.rounded-tr-4xl,
+.title1-bold.rounded-tr-4xl,
+.title2-bold.rounded-tr-4xl,
+.title3-bold.rounded-tr-4xl,
+.heading-bold.rounded-tr-4xl,
+.body-bold.rounded-tr-4xl,
+.callout-bold.rounded-tr-4xl,
+.subheading-bold.rounded-tr-4xl,
+.label-bold.rounded-tr-4xl,
+.caption-bold.rounded-tr-4xl,
+.capline-bold.rounded-tr-4xl {
   border-top-right-radius: var(--lk-base-4xl);
 }
 
@@ -383,7 +2645,61 @@
   border-top-right-radius: 100em;
 }
 
+.display1.rounded-tr-circle,
+.display2.rounded-tr-circle,
+.title1.rounded-tr-circle,
+.title2.rounded-tr-circle,
+.title3.rounded-tr-circle,
+.heading.rounded-tr-circle,
+.body.rounded-tr-circle,
+.callout.rounded-tr-circle,
+.subheading.rounded-tr-circle,
+.label.rounded-tr-circle,
+.caption.rounded-tr-circle,
+.capline.rounded-tr-circle,
+.display1-bold.rounded-tr-circle,
+.display2-bold.rounded-tr-circle,
+.title1-bold.rounded-tr-circle,
+.title2-bold.rounded-tr-circle,
+.title3-bold.rounded-tr-circle,
+.heading-bold.rounded-tr-circle,
+.body-bold.rounded-tr-circle,
+.callout-bold.rounded-tr-circle,
+.subheading-bold.rounded-tr-circle,
+.label-bold.rounded-tr-circle,
+.caption-bold.rounded-tr-circle,
+.capline-bold.rounded-tr-circle {
+  border-top-right-radius: 100em;
+}
+
 .rounded-tr-0 {
+  border-top-right-radius: 0em;
+}
+
+.display1.rounded-tr-0,
+.display2.rounded-tr-0,
+.title1.rounded-tr-0,
+.title2.rounded-tr-0,
+.title3.rounded-tr-0,
+.heading.rounded-tr-0,
+.body.rounded-tr-0,
+.callout.rounded-tr-0,
+.subheading.rounded-tr-0,
+.label.rounded-tr-0,
+.caption.rounded-tr-0,
+.capline.rounded-tr-0,
+.display1-bold.rounded-tr-0,
+.display2-bold.rounded-tr-0,
+.title1-bold.rounded-tr-0,
+.title2-bold.rounded-tr-0,
+.title3-bold.rounded-tr-0,
+.heading-bold.rounded-tr-0,
+.body-bold.rounded-tr-0,
+.callout-bold.rounded-tr-0,
+.subheading-bold.rounded-tr-0,
+.label-bold.rounded-tr-0,
+.caption-bold.rounded-tr-0,
+.capline-bold.rounded-tr-0 {
   border-top-right-radius: 0em;
 }
 
@@ -391,7 +2707,61 @@
   border-bottom-right-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-br-3xs,
+.display2.rounded-br-3xs,
+.title1.rounded-br-3xs,
+.title2.rounded-br-3xs,
+.title3.rounded-br-3xs,
+.heading.rounded-br-3xs,
+.body.rounded-br-3xs,
+.callout.rounded-br-3xs,
+.subheading.rounded-br-3xs,
+.label.rounded-br-3xs,
+.caption.rounded-br-3xs,
+.capline.rounded-br-3xs,
+.display1-bold.rounded-br-3xs,
+.display2-bold.rounded-br-3xs,
+.title1-bold.rounded-br-3xs,
+.title2-bold.rounded-br-3xs,
+.title3-bold.rounded-br-3xs,
+.heading-bold.rounded-br-3xs,
+.body-bold.rounded-br-3xs,
+.callout-bold.rounded-br-3xs,
+.subheading-bold.rounded-br-3xs,
+.label-bold.rounded-br-3xs,
+.caption-bold.rounded-br-3xs,
+.capline-bold.rounded-br-3xs {
+  border-bottom-right-radius: var(--lk-base-3xs);
+}
+
 .rounded-br-2xs {
+  border-bottom-right-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-br-2xs,
+.display2.rounded-br-2xs,
+.title1.rounded-br-2xs,
+.title2.rounded-br-2xs,
+.title3.rounded-br-2xs,
+.heading.rounded-br-2xs,
+.body.rounded-br-2xs,
+.callout.rounded-br-2xs,
+.subheading.rounded-br-2xs,
+.label.rounded-br-2xs,
+.caption.rounded-br-2xs,
+.capline.rounded-br-2xs,
+.display1-bold.rounded-br-2xs,
+.display2-bold.rounded-br-2xs,
+.title1-bold.rounded-br-2xs,
+.title2-bold.rounded-br-2xs,
+.title3-bold.rounded-br-2xs,
+.heading-bold.rounded-br-2xs,
+.body-bold.rounded-br-2xs,
+.callout-bold.rounded-br-2xs,
+.subheading-bold.rounded-br-2xs,
+.label-bold.rounded-br-2xs,
+.caption-bold.rounded-br-2xs,
+.capline-bold.rounded-br-2xs {
   border-bottom-right-radius: var(--lk-base-2xs);
 }
 
@@ -399,7 +2769,61 @@
   border-bottom-right-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-br-xs,
+.display2.rounded-br-xs,
+.title1.rounded-br-xs,
+.title2.rounded-br-xs,
+.title3.rounded-br-xs,
+.heading.rounded-br-xs,
+.body.rounded-br-xs,
+.callout.rounded-br-xs,
+.subheading.rounded-br-xs,
+.label.rounded-br-xs,
+.caption.rounded-br-xs,
+.capline.rounded-br-xs,
+.display1-bold.rounded-br-xs,
+.display2-bold.rounded-br-xs,
+.title1-bold.rounded-br-xs,
+.title2-bold.rounded-br-xs,
+.title3-bold.rounded-br-xs,
+.heading-bold.rounded-br-xs,
+.body-bold.rounded-br-xs,
+.callout-bold.rounded-br-xs,
+.subheading-bold.rounded-br-xs,
+.label-bold.rounded-br-xs,
+.caption-bold.rounded-br-xs,
+.capline-bold.rounded-br-xs {
+  border-bottom-right-radius: var(--lk-base-xs);
+}
+
 .rounded-br-sm {
+  border-bottom-right-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-br-sm,
+.display2.rounded-br-sm,
+.title1.rounded-br-sm,
+.title2.rounded-br-sm,
+.title3.rounded-br-sm,
+.heading.rounded-br-sm,
+.body.rounded-br-sm,
+.callout.rounded-br-sm,
+.subheading.rounded-br-sm,
+.label.rounded-br-sm,
+.caption.rounded-br-sm,
+.capline.rounded-br-sm,
+.display1-bold.rounded-br-sm,
+.display2-bold.rounded-br-sm,
+.title1-bold.rounded-br-sm,
+.title2-bold.rounded-br-sm,
+.title3-bold.rounded-br-sm,
+.heading-bold.rounded-br-sm,
+.body-bold.rounded-br-sm,
+.callout-bold.rounded-br-sm,
+.subheading-bold.rounded-br-sm,
+.label-bold.rounded-br-sm,
+.caption-bold.rounded-br-sm,
+.capline-bold.rounded-br-sm {
   border-bottom-right-radius: var(--lk-base-sm);
 }
 
@@ -407,7 +2831,61 @@
   border-bottom-right-radius: var(--lk-base-md);
 }
 
+.display1.rounded-br-md,
+.display2.rounded-br-md,
+.title1.rounded-br-md,
+.title2.rounded-br-md,
+.title3.rounded-br-md,
+.heading.rounded-br-md,
+.body.rounded-br-md,
+.callout.rounded-br-md,
+.subheading.rounded-br-md,
+.label.rounded-br-md,
+.caption.rounded-br-md,
+.capline.rounded-br-md,
+.display1-bold.rounded-br-md,
+.display2-bold.rounded-br-md,
+.title1-bold.rounded-br-md,
+.title2-bold.rounded-br-md,
+.title3-bold.rounded-br-md,
+.heading-bold.rounded-br-md,
+.body-bold.rounded-br-md,
+.callout-bold.rounded-br-md,
+.subheading-bold.rounded-br-md,
+.label-bold.rounded-br-md,
+.caption-bold.rounded-br-md,
+.capline-bold.rounded-br-md {
+  border-bottom-right-radius: var(--lk-base-md);
+}
+
 .rounded-br-lg {
+  border-bottom-right-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-br-lg,
+.display2.rounded-br-lg,
+.title1.rounded-br-lg,
+.title2.rounded-br-lg,
+.title3.rounded-br-lg,
+.heading.rounded-br-lg,
+.body.rounded-br-lg,
+.callout.rounded-br-lg,
+.subheading.rounded-br-lg,
+.label.rounded-br-lg,
+.caption.rounded-br-lg,
+.capline.rounded-br-lg,
+.display1-bold.rounded-br-lg,
+.display2-bold.rounded-br-lg,
+.title1-bold.rounded-br-lg,
+.title2-bold.rounded-br-lg,
+.title3-bold.rounded-br-lg,
+.heading-bold.rounded-br-lg,
+.body-bold.rounded-br-lg,
+.callout-bold.rounded-br-lg,
+.subheading-bold.rounded-br-lg,
+.label-bold.rounded-br-lg,
+.caption-bold.rounded-br-lg,
+.capline-bold.rounded-br-lg {
   border-bottom-right-radius: var(--lk-base-lg);
 }
 
@@ -415,7 +2893,61 @@
   border-bottom-right-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-br-xl,
+.display2.rounded-br-xl,
+.title1.rounded-br-xl,
+.title2.rounded-br-xl,
+.title3.rounded-br-xl,
+.heading.rounded-br-xl,
+.body.rounded-br-xl,
+.callout.rounded-br-xl,
+.subheading.rounded-br-xl,
+.label.rounded-br-xl,
+.caption.rounded-br-xl,
+.capline.rounded-br-xl,
+.display1-bold.rounded-br-xl,
+.display2-bold.rounded-br-xl,
+.title1-bold.rounded-br-xl,
+.title2-bold.rounded-br-xl,
+.title3-bold.rounded-br-xl,
+.heading-bold.rounded-br-xl,
+.body-bold.rounded-br-xl,
+.callout-bold.rounded-br-xl,
+.subheading-bold.rounded-br-xl,
+.label-bold.rounded-br-xl,
+.caption-bold.rounded-br-xl,
+.capline-bold.rounded-br-xl {
+  border-bottom-right-radius: var(--lk-base-xl);
+}
+
 .rounded-br-2xl {
+  border-bottom-right-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-br-2xl,
+.display2.rounded-br-2xl,
+.title1.rounded-br-2xl,
+.title2.rounded-br-2xl,
+.title3.rounded-br-2xl,
+.heading.rounded-br-2xl,
+.body.rounded-br-2xl,
+.callout.rounded-br-2xl,
+.subheading.rounded-br-2xl,
+.label.rounded-br-2xl,
+.caption.rounded-br-2xl,
+.capline.rounded-br-2xl,
+.display1-bold.rounded-br-2xl,
+.display2-bold.rounded-br-2xl,
+.title1-bold.rounded-br-2xl,
+.title2-bold.rounded-br-2xl,
+.title3-bold.rounded-br-2xl,
+.heading-bold.rounded-br-2xl,
+.body-bold.rounded-br-2xl,
+.callout-bold.rounded-br-2xl,
+.subheading-bold.rounded-br-2xl,
+.label-bold.rounded-br-2xl,
+.caption-bold.rounded-br-2xl,
+.capline-bold.rounded-br-2xl {
   border-bottom-right-radius: var(--lk-base-2xl);
 }
 
@@ -423,7 +2955,61 @@
   border-bottom-right-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-br-3xl,
+.display2.rounded-br-3xl,
+.title1.rounded-br-3xl,
+.title2.rounded-br-3xl,
+.title3.rounded-br-3xl,
+.heading.rounded-br-3xl,
+.body.rounded-br-3xl,
+.callout.rounded-br-3xl,
+.subheading.rounded-br-3xl,
+.label.rounded-br-3xl,
+.caption.rounded-br-3xl,
+.capline.rounded-br-3xl,
+.display1-bold.rounded-br-3xl,
+.display2-bold.rounded-br-3xl,
+.title1-bold.rounded-br-3xl,
+.title2-bold.rounded-br-3xl,
+.title3-bold.rounded-br-3xl,
+.heading-bold.rounded-br-3xl,
+.body-bold.rounded-br-3xl,
+.callout-bold.rounded-br-3xl,
+.subheading-bold.rounded-br-3xl,
+.label-bold.rounded-br-3xl,
+.caption-bold.rounded-br-3xl,
+.capline-bold.rounded-br-3xl {
+  border-bottom-right-radius: var(--lk-base-3xl);
+}
+
 .rounded-br-4xl {
+  border-bottom-right-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-br-4xl,
+.display2.rounded-br-4xl,
+.title1.rounded-br-4xl,
+.title2.rounded-br-4xl,
+.title3.rounded-br-4xl,
+.heading.rounded-br-4xl,
+.body.rounded-br-4xl,
+.callout.rounded-br-4xl,
+.subheading.rounded-br-4xl,
+.label.rounded-br-4xl,
+.caption.rounded-br-4xl,
+.capline.rounded-br-4xl,
+.display1-bold.rounded-br-4xl,
+.display2-bold.rounded-br-4xl,
+.title1-bold.rounded-br-4xl,
+.title2-bold.rounded-br-4xl,
+.title3-bold.rounded-br-4xl,
+.heading-bold.rounded-br-4xl,
+.body-bold.rounded-br-4xl,
+.callout-bold.rounded-br-4xl,
+.subheading-bold.rounded-br-4xl,
+.label-bold.rounded-br-4xl,
+.caption-bold.rounded-br-4xl,
+.capline-bold.rounded-br-4xl {
   border-bottom-right-radius: var(--lk-base-4xl);
 }
 
@@ -431,7 +3017,61 @@
   border-bottom-right-radius: 100em;
 }
 
+.display1.rounded-br-circle,
+.display2.rounded-br-circle,
+.title1.rounded-br-circle,
+.title2.rounded-br-circle,
+.title3.rounded-br-circle,
+.heading.rounded-br-circle,
+.body.rounded-br-circle,
+.callout.rounded-br-circle,
+.subheading.rounded-br-circle,
+.label.rounded-br-circle,
+.caption.rounded-br-circle,
+.capline.rounded-br-circle,
+.display1-bold.rounded-br-circle,
+.display2-bold.rounded-br-circle,
+.title1-bold.rounded-br-circle,
+.title2-bold.rounded-br-circle,
+.title3-bold.rounded-br-circle,
+.heading-bold.rounded-br-circle,
+.body-bold.rounded-br-circle,
+.callout-bold.rounded-br-circle,
+.subheading-bold.rounded-br-circle,
+.label-bold.rounded-br-circle,
+.caption-bold.rounded-br-circle,
+.capline-bold.rounded-br-circle {
+  border-bottom-right-radius: 100em;
+}
+
 .rounded-br-0 {
+  border-bottom-right-radius: 0em;
+}
+
+.display1.rounded-br-0,
+.display2.rounded-br-0,
+.title1.rounded-br-0,
+.title2.rounded-br-0,
+.title3.rounded-br-0,
+.heading.rounded-br-0,
+.body.rounded-br-0,
+.callout.rounded-br-0,
+.subheading.rounded-br-0,
+.label.rounded-br-0,
+.caption.rounded-br-0,
+.capline.rounded-br-0,
+.display1-bold.rounded-br-0,
+.display2-bold.rounded-br-0,
+.title1-bold.rounded-br-0,
+.title2-bold.rounded-br-0,
+.title3-bold.rounded-br-0,
+.heading-bold.rounded-br-0,
+.body-bold.rounded-br-0,
+.callout-bold.rounded-br-0,
+.subheading-bold.rounded-br-0,
+.label-bold.rounded-br-0,
+.caption-bold.rounded-br-0,
+.capline-bold.rounded-br-0 {
   border-bottom-right-radius: 0em;
 }
 
@@ -439,7 +3079,61 @@
   border-bottom-left-radius: var(--lk-base-3xs);
 }
 
+.display1.rounded-bl-3xs,
+.display2.rounded-bl-3xs,
+.title1.rounded-bl-3xs,
+.title2.rounded-bl-3xs,
+.title3.rounded-bl-3xs,
+.heading.rounded-bl-3xs,
+.body.rounded-bl-3xs,
+.callout.rounded-bl-3xs,
+.subheading.rounded-bl-3xs,
+.label.rounded-bl-3xs,
+.caption.rounded-bl-3xs,
+.capline.rounded-bl-3xs,
+.display1-bold.rounded-bl-3xs,
+.display2-bold.rounded-bl-3xs,
+.title1-bold.rounded-bl-3xs,
+.title2-bold.rounded-bl-3xs,
+.title3-bold.rounded-bl-3xs,
+.heading-bold.rounded-bl-3xs,
+.body-bold.rounded-bl-3xs,
+.callout-bold.rounded-bl-3xs,
+.subheading-bold.rounded-bl-3xs,
+.label-bold.rounded-bl-3xs,
+.caption-bold.rounded-bl-3xs,
+.capline-bold.rounded-bl-3xs {
+  border-bottom-left-radius: var(--lk-base-3xs);
+}
+
 .rounded-bl-2xs {
+  border-bottom-left-radius: var(--lk-base-2xs);
+}
+
+.display1.rounded-bl-2xs,
+.display2.rounded-bl-2xs,
+.title1.rounded-bl-2xs,
+.title2.rounded-bl-2xs,
+.title3.rounded-bl-2xs,
+.heading.rounded-bl-2xs,
+.body.rounded-bl-2xs,
+.callout.rounded-bl-2xs,
+.subheading.rounded-bl-2xs,
+.label.rounded-bl-2xs,
+.caption.rounded-bl-2xs,
+.capline.rounded-bl-2xs,
+.display1-bold.rounded-bl-2xs,
+.display2-bold.rounded-bl-2xs,
+.title1-bold.rounded-bl-2xs,
+.title2-bold.rounded-bl-2xs,
+.title3-bold.rounded-bl-2xs,
+.heading-bold.rounded-bl-2xs,
+.body-bold.rounded-bl-2xs,
+.callout-bold.rounded-bl-2xs,
+.subheading-bold.rounded-bl-2xs,
+.label-bold.rounded-bl-2xs,
+.caption-bold.rounded-bl-2xs,
+.capline-bold.rounded-bl-2xs {
   border-bottom-left-radius: var(--lk-base-2xs);
 }
 
@@ -447,7 +3141,61 @@
   border-bottom-left-radius: var(--lk-base-xs);
 }
 
+.display1.rounded-bl-xs,
+.display2.rounded-bl-xs,
+.title1.rounded-bl-xs,
+.title2.rounded-bl-xs,
+.title3.rounded-bl-xs,
+.heading.rounded-bl-xs,
+.body.rounded-bl-xs,
+.callout.rounded-bl-xs,
+.subheading.rounded-bl-xs,
+.label.rounded-bl-xs,
+.caption.rounded-bl-xs,
+.capline.rounded-bl-xs,
+.display1-bold.rounded-bl-xs,
+.display2-bold.rounded-bl-xs,
+.title1-bold.rounded-bl-xs,
+.title2-bold.rounded-bl-xs,
+.title3-bold.rounded-bl-xs,
+.heading-bold.rounded-bl-xs,
+.body-bold.rounded-bl-xs,
+.callout-bold.rounded-bl-xs,
+.subheading-bold.rounded-bl-xs,
+.label-bold.rounded-bl-xs,
+.caption-bold.rounded-bl-xs,
+.capline-bold.rounded-bl-xs {
+  border-bottom-left-radius: var(--lk-base-xs);
+}
+
 .rounded-bl-sm {
+  border-bottom-left-radius: var(--lk-base-sm);
+}
+
+.display1.rounded-bl-sm,
+.display2.rounded-bl-sm,
+.title1.rounded-bl-sm,
+.title2.rounded-bl-sm,
+.title3.rounded-bl-sm,
+.heading.rounded-bl-sm,
+.body.rounded-bl-sm,
+.callout.rounded-bl-sm,
+.subheading.rounded-bl-sm,
+.label.rounded-bl-sm,
+.caption.rounded-bl-sm,
+.capline.rounded-bl-sm,
+.display1-bold.rounded-bl-sm,
+.display2-bold.rounded-bl-sm,
+.title1-bold.rounded-bl-sm,
+.title2-bold.rounded-bl-sm,
+.title3-bold.rounded-bl-sm,
+.heading-bold.rounded-bl-sm,
+.body-bold.rounded-bl-sm,
+.callout-bold.rounded-bl-sm,
+.subheading-bold.rounded-bl-sm,
+.label-bold.rounded-bl-sm,
+.caption-bold.rounded-bl-sm,
+.capline-bold.rounded-bl-sm {
   border-bottom-left-radius: var(--lk-base-sm);
 }
 
@@ -455,7 +3203,61 @@
   border-bottom-left-radius: var(--lk-base-md);
 }
 
+.display1.rounded-bl-md,
+.display2.rounded-bl-md,
+.title1.rounded-bl-md,
+.title2.rounded-bl-md,
+.title3.rounded-bl-md,
+.heading.rounded-bl-md,
+.body.rounded-bl-md,
+.callout.rounded-bl-md,
+.subheading.rounded-bl-md,
+.label.rounded-bl-md,
+.caption.rounded-bl-md,
+.capline.rounded-bl-md,
+.display1-bold.rounded-bl-md,
+.display2-bold.rounded-bl-md,
+.title1-bold.rounded-bl-md,
+.title2-bold.rounded-bl-md,
+.title3-bold.rounded-bl-md,
+.heading-bold.rounded-bl-md,
+.body-bold.rounded-bl-md,
+.callout-bold.rounded-bl-md,
+.subheading-bold.rounded-bl-md,
+.label-bold.rounded-bl-md,
+.caption-bold.rounded-bl-md,
+.capline-bold.rounded-bl-md {
+  border-bottom-left-radius: var(--lk-base-md);
+}
+
 .rounded-bl-lg {
+  border-bottom-left-radius: var(--lk-base-lg);
+}
+
+.display1.rounded-bl-lg,
+.display2.rounded-bl-lg,
+.title1.rounded-bl-lg,
+.title2.rounded-bl-lg,
+.title3.rounded-bl-lg,
+.heading.rounded-bl-lg,
+.body.rounded-bl-lg,
+.callout.rounded-bl-lg,
+.subheading.rounded-bl-lg,
+.label.rounded-bl-lg,
+.caption.rounded-bl-lg,
+.capline.rounded-bl-lg,
+.display1-bold.rounded-bl-lg,
+.display2-bold.rounded-bl-lg,
+.title1-bold.rounded-bl-lg,
+.title2-bold.rounded-bl-lg,
+.title3-bold.rounded-bl-lg,
+.heading-bold.rounded-bl-lg,
+.body-bold.rounded-bl-lg,
+.callout-bold.rounded-bl-lg,
+.subheading-bold.rounded-bl-lg,
+.label-bold.rounded-bl-lg,
+.caption-bold.rounded-bl-lg,
+.capline-bold.rounded-bl-lg {
   border-bottom-left-radius: var(--lk-base-lg);
 }
 
@@ -463,7 +3265,61 @@
   border-bottom-left-radius: var(--lk-base-xl);
 }
 
+.display1.rounded-bl-xl,
+.display2.rounded-bl-xl,
+.title1.rounded-bl-xl,
+.title2.rounded-bl-xl,
+.title3.rounded-bl-xl,
+.heading.rounded-bl-xl,
+.body.rounded-bl-xl,
+.callout.rounded-bl-xl,
+.subheading.rounded-bl-xl,
+.label.rounded-bl-xl,
+.caption.rounded-bl-xl,
+.capline.rounded-bl-xl,
+.display1-bold.rounded-bl-xl,
+.display2-bold.rounded-bl-xl,
+.title1-bold.rounded-bl-xl,
+.title2-bold.rounded-bl-xl,
+.title3-bold.rounded-bl-xl,
+.heading-bold.rounded-bl-xl,
+.body-bold.rounded-bl-xl,
+.callout-bold.rounded-bl-xl,
+.subheading-bold.rounded-bl-xl,
+.label-bold.rounded-bl-xl,
+.caption-bold.rounded-bl-xl,
+.capline-bold.rounded-bl-xl {
+  border-bottom-left-radius: var(--lk-base-xl);
+}
+
 .rounded-bl-2xl {
+  border-bottom-left-radius: var(--lk-base-2xl);
+}
+
+.display1.rounded-bl-2xl,
+.display2.rounded-bl-2xl,
+.title1.rounded-bl-2xl,
+.title2.rounded-bl-2xl,
+.title3.rounded-bl-2xl,
+.heading.rounded-bl-2xl,
+.body.rounded-bl-2xl,
+.callout.rounded-bl-2xl,
+.subheading.rounded-bl-2xl,
+.label.rounded-bl-2xl,
+.caption.rounded-bl-2xl,
+.capline.rounded-bl-2xl,
+.display1-bold.rounded-bl-2xl,
+.display2-bold.rounded-bl-2xl,
+.title1-bold.rounded-bl-2xl,
+.title2-bold.rounded-bl-2xl,
+.title3-bold.rounded-bl-2xl,
+.heading-bold.rounded-bl-2xl,
+.body-bold.rounded-bl-2xl,
+.callout-bold.rounded-bl-2xl,
+.subheading-bold.rounded-bl-2xl,
+.label-bold.rounded-bl-2xl,
+.caption-bold.rounded-bl-2xl,
+.capline-bold.rounded-bl-2xl {
   border-bottom-left-radius: var(--lk-base-2xl);
 }
 
@@ -471,7 +3327,61 @@
   border-bottom-left-radius: var(--lk-base-3xl);
 }
 
+.display1.rounded-bl-3xl,
+.display2.rounded-bl-3xl,
+.title1.rounded-bl-3xl,
+.title2.rounded-bl-3xl,
+.title3.rounded-bl-3xl,
+.heading.rounded-bl-3xl,
+.body.rounded-bl-3xl,
+.callout.rounded-bl-3xl,
+.subheading.rounded-bl-3xl,
+.label.rounded-bl-3xl,
+.caption.rounded-bl-3xl,
+.capline.rounded-bl-3xl,
+.display1-bold.rounded-bl-3xl,
+.display2-bold.rounded-bl-3xl,
+.title1-bold.rounded-bl-3xl,
+.title2-bold.rounded-bl-3xl,
+.title3-bold.rounded-bl-3xl,
+.heading-bold.rounded-bl-3xl,
+.body-bold.rounded-bl-3xl,
+.callout-bold.rounded-bl-3xl,
+.subheading-bold.rounded-bl-3xl,
+.label-bold.rounded-bl-3xl,
+.caption-bold.rounded-bl-3xl,
+.capline-bold.rounded-bl-3xl {
+  border-bottom-left-radius: var(--lk-base-3xl);
+}
+
 .rounded-bl-4xl {
+  border-bottom-left-radius: var(--lk-base-4xl);
+}
+
+.display1.rounded-bl-4xl,
+.display2.rounded-bl-4xl,
+.title1.rounded-bl-4xl,
+.title2.rounded-bl-4xl,
+.title3.rounded-bl-4xl,
+.heading.rounded-bl-4xl,
+.body.rounded-bl-4xl,
+.callout.rounded-bl-4xl,
+.subheading.rounded-bl-4xl,
+.label.rounded-bl-4xl,
+.caption.rounded-bl-4xl,
+.capline.rounded-bl-4xl,
+.display1-bold.rounded-bl-4xl,
+.display2-bold.rounded-bl-4xl,
+.title1-bold.rounded-bl-4xl,
+.title2-bold.rounded-bl-4xl,
+.title3-bold.rounded-bl-4xl,
+.heading-bold.rounded-bl-4xl,
+.body-bold.rounded-bl-4xl,
+.callout-bold.rounded-bl-4xl,
+.subheading-bold.rounded-bl-4xl,
+.label-bold.rounded-bl-4xl,
+.caption-bold.rounded-bl-4xl,
+.capline-bold.rounded-bl-4xl {
   border-bottom-left-radius: var(--lk-base-4xl);
 }
 
@@ -479,6 +3389,60 @@
   border-bottom-left-radius: 100em;
 }
 
+.display1.rounded-bl-circle,
+.display2.rounded-bl-circle,
+.title1.rounded-bl-circle,
+.title2.rounded-bl-circle,
+.title3.rounded-bl-circle,
+.heading.rounded-bl-circle,
+.body.rounded-bl-circle,
+.callout.rounded-bl-circle,
+.subheading.rounded-bl-circle,
+.label.rounded-bl-circle,
+.caption.rounded-bl-circle,
+.capline.rounded-bl-circle,
+.display1-bold.rounded-bl-circle,
+.display2-bold.rounded-bl-circle,
+.title1-bold.rounded-bl-circle,
+.title2-bold.rounded-bl-circle,
+.title3-bold.rounded-bl-circle,
+.heading-bold.rounded-bl-circle,
+.body-bold.rounded-bl-circle,
+.callout-bold.rounded-bl-circle,
+.subheading-bold.rounded-bl-circle,
+.label-bold.rounded-bl-circle,
+.caption-bold.rounded-bl-circle,
+.capline-bold.rounded-bl-circle {
+  border-bottom-left-radius: 100em;
+}
+
 .rounded-bl-0 {
+  border-bottom-left-radius: 0em;
+}
+
+.display1.rounded-bl-0,
+.display2.rounded-bl-0,
+.title1.rounded-bl-0,
+.title2.rounded-bl-0,
+.title3.rounded-bl-0,
+.heading.rounded-bl-0,
+.body.rounded-bl-0,
+.callout.rounded-bl-0,
+.subheading.rounded-bl-0,
+.label.rounded-bl-0,
+.caption.rounded-bl-0,
+.capline.rounded-bl-0,
+.display1-bold.rounded-bl-0,
+.display2-bold.rounded-bl-0,
+.title1-bold.rounded-bl-0,
+.title2-bold.rounded-bl-0,
+.title3-bold.rounded-bl-0,
+.heading-bold.rounded-bl-0,
+.body-bold.rounded-bl-0,
+.callout-bold.rounded-bl-0,
+.subheading-bold.rounded-bl-0,
+.label-bold.rounded-bl-0,
+.caption-bold.rounded-bl-0,
+.capline-bold.rounded-bl-0 {
   border-bottom-left-radius: 0em;
 }
