@@ -1,6 +1,7 @@
 import { getCategoryFor, googleFamilyParam } from "./font-catalog";
 import { FAMILY_2_FALLBACK, MONOSPACE_FALLBACK } from "./defaults";
 import {
+  STANDARD_FONT_SIZES,
   buildFontClassOverrideRules,
   buildFontSizeRules,
 } from "./font-class-tokens";
@@ -10,6 +11,7 @@ import type {
   CssFramework,
   ColorScheme,
   FontAssignments,
+  FontClassGroup,
   FontClassOverrides,
   FontFamilies,
   FontSizeSteps,
@@ -111,6 +113,68 @@ export function buildScaleRules(scale: ScaleSettings, indent: string = "  "): st
     rules.push(`${indent}--lk-base-font-size: var(--lk-fluid-font-size);`);
   }
   return rules.join("\n");
+}
+
+/**
+ * Every semantic color token (the LkColor type, less `transparent`, which Tailwind already has), in the order the type
+ * lists them. Each one is defined as `--lk-{name}` in liftkit-core.css.
+ */
+const LK_COLOR_TOKENS = [
+  "primary", "onprimary", "primarycontainer", "onprimarycontainer",
+  "secondary", "onsecondary", "secondarycontainer", "onsecondarycontainer",
+  "tertiary", "ontertiary", "tertiarycontainer", "ontertiarycontainer",
+  "error", "onerror", "errorcontainer", "onerrorcontainer",
+  "surface", "onsurface", "onsurfacelow", "onsurfacelowest", "surfacevariant", "onsurfacevariant",
+  "shadow", "inversesurface", "scrim", "inverseonsurface", "inverseprimary",
+  "success", "onsuccess", "successcontainer", "onsuccesscontainer",
+  "warning", "onwarning", "warningcontainer", "onwarningcontainer",
+  "info", "oninfo", "infocontainer", "oninfocontainer",
+  "primaryfixed", "onprimaryfixed", "primaryfixeddim", "onprimaryfixedvariant",
+  "secondaryfixed", "onsecondaryfixed", "secondaryfixeddim", "onsecondaryfixedvariant",
+  "tertiaryfixed", "ontertiaryfixed", "tertiaryfixeddim", "ontertiaryfixedvariant",
+  "surfacedim", "surfacebright",
+  "surfacecontainerlowest", "surfacecontainerlow", "surfacecontainer", "surfacecontainerhigh", "surfacecontainerhighest",
+  "outline", "outlinevariant",
+] as const satisfies readonly LkColor[];
+
+/**
+ * The Tailwind output: an `@theme inline` block that adds every semantic color to Tailwind's color namespace
+ * (`bg-surface`, `text-onsurface`, `border-outlinevariant`...). `inline` makes each utility use `var(--lk-{name})`
+ * directly, so the colors still follow the light and dark schemes. Tailwind's own spacing scale is left alone: the
+ * `--lk-base-*` sizes aren't mapped into it. Tailwind v4 only: the block is for the exported file (Tailwind reads it),
+ * not for the stylesheet the docs inject.
+ */
+export function buildTailwindThemeBlock(): string {
+  const colors = LK_COLOR_TOKENS.map((name) => `  --color-${name}: var(--lk-${name});`).join("\n");
+  return `@theme inline {\n${colors}\n}`;
+}
+
+/**
+ * The Tailwind output's font classes: an `@utility` block for each of the 36 LiftKit classes (display1 through capline,
+ * each as regular, -bold and -mono), so they work as Tailwind classes with variants (`md:title1`) and sit in Tailwind's
+ * utilities layer. Each sets what typography.css sets (size, line height, letter spacing, weight, family) from the same
+ * `--lk-{class}-*` tokens, so the panel's changes follow. Unlike typography.css it does not rebase the `--lk-base-*`
+ * spacing sizes on the class's line height; that isn't supported in Tailwind mode yet.
+ */
+export function buildTailwindFontClassUtilities(): string {
+  const groups = Object.keys(STANDARD_FONT_SIZES) as FontClassGroup[];
+  const block = (name: string, group: string, weight: string, family: string) =>
+    `@utility ${name} {\n` +
+    `  font-family: ${family};\n` +
+    `  font-size: var(--lk-${group}-font-size);\n` +
+    `  font-weight: var(--lk-${group}-${weight}font-weight);\n` +
+    `  line-height: var(--lk-${group}-line-height);\n` +
+    `  letter-spacing: var(--lk-${group}-letter-spacing);\n` +
+    // typography.css sets this on every capline class (regular, -bold and -mono)
+    (group === "capline" ? `  text-transform: uppercase;\n` : "") +
+    `}`;
+  return groups
+    .flatMap((group) => [
+      block(group, group, "", `var(--lk-${group}-font-family)`),
+      block(`${group}-bold`, group, "bold-", `var(--lk-${group}-font-family)`),
+      block(`${group}-mono`, group, "mono-", "var(--lk-font-family-3, monospace)"),
+    ])
+    .join("\n\n");
 }
 
 /**
