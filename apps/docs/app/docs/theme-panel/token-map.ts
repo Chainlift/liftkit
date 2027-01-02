@@ -84,11 +84,11 @@ export const TOKEN_MAP: Record<string, TokenGroup> = {
   neutral: {
     seedRole: "neutral",
     tokens: {
-      surface:                 { cssVar: "surface",                 displayName: "Surface",                   description: "Default surface for components",                              defaultTone: { light: 100, dark: 6 } },
+      surface:                 { cssVar: "surface",                 displayName: "Surface",                   description: "Default surface for components",                              defaultTone: { light: 98, dark: 6 } },
       onSurface:               { cssVar: "onsurface",               displayName: "On Surface",                description: "Foreground color when background is Surface",                 defaultTone: { light: 10, dark: 90 } },
       surfaceDim:              { cssVar: "surfacedim",              displayName: "Surface Dim",               description: "A dimmer surface for recessed areas",                         defaultTone: { light: 87, dark: 6 } },
       surfaceBright:           { cssVar: "surfacebright",           displayName: "Surface Bright",            description: "A brighter surface for raised areas and inputs",              defaultTone: { light: 100, dark: 24 } },
-      surfaceContainerLowest:  { cssVar: "surfacecontainerlowest",  displayName: "Surface Container Lowest",  description: "Lowest-contrast surface container",                           defaultTone: { light: 98, dark: 4 } },
+      surfaceContainerLowest:  { cssVar: "surfacecontainerlowest",  displayName: "Surface Container Lowest",  description: "Lowest-contrast surface container",                           defaultTone: { light: 100, dark: 4 } },
       surfaceContainerLow:     { cssVar: "surfacecontainerlow",     displayName: "Surface Container Low",     description: "Low-contrast surface container",                              defaultTone: { light: 96, dark: 10 } },
       surfaceContainer:        { cssVar: "surfacecontainer",        displayName: "Surface Container",         description: "Mid-contrast surface container",                              defaultTone: { light: 94, dark: 12 } },
       surfaceContainerHigh:    { cssVar: "surfacecontainerhigh",    displayName: "Surface Container High",    description: "High-contrast surface container",                             defaultTone: { light: 92, dark: 17 } },
