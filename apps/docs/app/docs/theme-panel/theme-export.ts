@@ -151,8 +151,18 @@ export function exportThemeCSS(state: ThemeState): string {
   const resolved = resolveTheme(state);
 
   let css = `/* LiftKit custom theme, made with LiftKit Customize.\n`;
-  css += `   Import this file once, in your app's root file, in place of "liftkit/styles.css": it loads that stylesheet\n`;
-  css += `   first, then replaces the values below. To edit it later, open Customize and use Load theme CSS. */\n`;
+  if (state.cssFramework === "tailwind") {
+    // Tailwind only reads @theme and @utility from CSS it compiles, so the file has to be imported from its entry stylesheet
+    css += `   Import this file once, in place of "liftkit/styles.css", from the stylesheet that imports Tailwind\n`;
+    css += `   (Tailwind only reads the @theme and @utility rules below from CSS it compiles), like this:\n`;
+    css += `     @import "tailwindcss";\n`;
+    css += `     @import "./custom-theme.css";\n`;
+    css += `   It loads liftkit/styles.css first, then replaces the values below. To edit it later, open Customize and use\n`;
+    css += `   Load theme CSS. */\n`;
+  } else {
+    css += `   Import this file once, in your app's root file, in place of "liftkit/styles.css": it loads that stylesheet\n`;
+    css += `   first, then replaces the values below. To edit it later, open Customize and use Load theme CSS. */\n`;
+  }
   css += `@import "liftkit/styles.css";\n`;
   // A Google Fonts @import (when there are families) must come before any rule; it ends with a blank line
   css += buildFontsImport(state.fontFamilies) || "\n";

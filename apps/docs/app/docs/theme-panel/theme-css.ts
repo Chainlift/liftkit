@@ -169,6 +169,8 @@ export function buildTailwindFontClassUtilities(): string {
     `  font-weight: var(--lk-${group}-${weight}font-weight);\n` +
     `  line-height: var(--lk-${group}-line-height);\n` +
     `  letter-spacing: var(--lk-${group}-letter-spacing);\n` +
+    // typography.css sets this on every capline class (regular, -bold and -mono)
+    (group === "capline" ? `  text-transform: uppercase;\n` : "") +
     `}`;
   return groups
     .flatMap((group) => [
