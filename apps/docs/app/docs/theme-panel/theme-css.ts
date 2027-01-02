@@ -137,20 +137,16 @@ const LK_COLOR_TOKENS = [
   "outline", "outlinevariant",
 ] as const satisfies readonly LkColor[];
 
-/** The size steps of the `--lk-base-*` length tokens (liftkit-core.css), smallest to largest. The unitless variants aren't lengths, so they aren't here. */
-const LK_BASE_SEMANTIC_SIZES = ["5xs", "4xs", "3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl"] as const;
-
 /**
  * The Tailwind output: an `@theme inline` block that adds every semantic color to Tailwind's color namespace
- * (`bg-surface`, `text-onsurface`, `border-outlinevariant`...) and every `--lk-base-*` size to its spacing namespace
- * (`p-md`, `gap-xl`, `mt-3xs`, `w-2xl`...). `inline` makes each utility use `var(--lk-{name})` directly, so the colors
- * still follow the light and dark schemes and the sizes the theme's scale. Tailwind v4 only: the block is for the
- * exported file (Tailwind reads it), not for the stylesheet the docs inject.
+ * (`bg-surface`, `text-onsurface`, `border-outlinevariant`...). `inline` makes each utility use `var(--lk-{name})`
+ * directly, so the colors still follow the light and dark schemes. Tailwind's own spacing scale is left alone: the
+ * `--lk-base-*` sizes aren't mapped into it. Tailwind v4 only: the block is for the exported file (Tailwind reads it),
+ * not for the stylesheet the docs inject.
  */
 export function buildTailwindThemeBlock(): string {
   const colors = LK_COLOR_TOKENS.map((name) => `  --color-${name}: var(--lk-${name});`).join("\n");
-  const spacing = LK_BASE_SEMANTIC_SIZES.map((size) => `  --spacing-${size}: var(--lk-base-${size});`).join("\n");
-  return `@theme inline {\n${colors}\n\n${spacing}\n}`;
+  return `@theme inline {\n${colors}\n}`;
 }
 
 /**
